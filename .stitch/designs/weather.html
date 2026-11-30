@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Public+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "surface-container-lowest": "#0b0e15",
+        "on-secondary": "#07305f",
+        "surface-container-low": "#181c23",
+        "on-error-container": "#ffdad6",
+        "on-secondary-fixed": "#001b3d",
+        "primary": "#aac7ff",
+        "on-primary-fixed-variant": "#00458d",
+        "error-container": "#93000a",
+        "secondary-fixed-dim": "#a9c8ff",
+        "outline-variant": "#414754",
+        "surface-container": "#1c2027",
+        "inverse-surface": "#e0e2ec",
+        "tertiary-fixed": "#ffdbcb",
+        "on-secondary-container": "#97b6ed",
+        "secondary-fixed": "#d6e3ff",
+        "surface-bright": "#363941",
+        "on-secondary-fixed-variant": "#264777",
+        "surface-tint": "#aac7ff",
+        "on-tertiary-container": "#4a1b00",
+        "surface": "#10131a",
+        "on-tertiary-fixed-variant": "#793100",
+        "outline": "#8b91a0",
+        "secondary": "#a9c8ff",
+        "inverse-primary": "#005db8",
+        "tertiary-fixed-dim": "#ffb691",
+        "surface-dim": "#10131a",
+        "surface-container-highest": "#31353d",
+        "on-primary-fixed": "#001b3e",
+        "secondary-container": "#264777",
+        "surface-variant": "#31353d",
+        "on-primary": "#002f64",
+        "tertiary": "#ffb691",
+        "on-surface-variant": "#c1c6d6",
+        "tertiary-container": "#eb6a12",
+        "primary-container": "#3e90ff",
+        "on-error": "#690005",
+        "on-tertiary-fixed": "#341100",
+        "primary-fixed-dim": "#aac7ff",
+        "surface-container-high": "#272a32",
+        "on-primary-container": "#002958",
+        "background": "#10131a",
+        "on-tertiary": "#552000",
+        "on-surface": "#e0e2ec",
+        "error": "#ffb4ab",
+        "primary-fixed": "#d6e3ff",
+        "on-background": "#e0e2ec",
+        "inverse-on-surface": "#2d3038"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "space-md": "1rem",
+        "space-xs": "0.25rem",
+        "margin": "1.5rem",
+        "space-sm": "0.5rem",
+        "space-xl": "2rem",
+        "space-lg": "1.5rem",
+        "gutter": "1rem"
+      },
+      "fontFamily": {
+        "headline-sm": ["Inter"],
+        "label-md": ["Public Sans"],
+        "body-md": ["Inter"],
+        "body-sm": ["Inter"],
+        "headline-lg-mobile": ["Inter"],
+        "label-lg": ["Public Sans"],
+        "headline-md": ["Inter"],
+        "label-sm": ["Public Sans"],
+        "headline-lg": ["Inter"],
+        "body-lg": ["Inter"]
+      },
+      "fontSize": {
+        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}],
+        "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+      }
+    }
+  }
+}</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface min-h-screen relative selection:bg-primary-container selection:text-on-primary-container"><div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(62,144,255,0.12),rgba(11,14,21,0.85))]"></div><header class="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none"><div class="pointer-events-auto h-16 w-full max-w-4xl bg-surface/90 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.65)] rounded-b-3xl px-6 flex items-center justify-between transition-all duration-300"><div class="flex items-center gap-space-sm"><nav class="flex items-center gap-1 bg-surface-container-lowest/60 p-1 rounded-full" data-active-classes="bg-surface-container-high text-primary font-bold"><a aria-current="page" class="px-3 py-1.5 rounded-full transition-colors flex items-center gap-1.5 bg-surface-container-high text-primary font-bold" data-path="weather-overview" href="#"><span class="material-symbols-outlined text-[16px]">home</span><span>桌面</span></a><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5" data-path="apps-shelf" href="#"><span class="material-symbols-outlined text-[16px]">grid_view</span><span>应用</span></a><a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5" data-path="file-vault" href="#"><span class="material-symbols-outlined text-[16px]">folder</span><span>文件</span></a></nav></div><div class="flex items-center gap-space-sm"><div class="h-5 w-24 bg-surface-container-lowest/90 rounded-full flex items-center justify-center gap-1.5 px-2"><div class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></div><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">opennook</span></div><div class="h-5 px-2.5 rounded-full bg-surface-container-low flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-tertiary">thermostat</span><span class="font-label-sm text-label-sm">24°C</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><span class="h-2 w-2 rounded-full bg-tertiary"></span><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">10 天气</span></div><a class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors" data-path="environment-settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative z-10 w-full pt-16 px-margin pb-space-xl flex flex-col items-center"><div class="flex flex-col w-full items-center justify-start max-w-6xl mx-auto">
+<!-- Expanded Native macOS Notch Island Panel -->
+<div class="w-full bg-surface/95 backdrop-blur-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] rounded-b-[32px] overflow-hidden -mt-4 transition-all duration-300">
+<!-- Island Top Flush Bezel & Hardware Notch Exclusion Zone -->
+<div class="w-full flex items-center justify-between px-6 pt-3 pb-2 bg-surface-container-lowest/60">
+<!-- Left Segmented Control / Quick Switches -->
+<div class="flex items-center gap-1.5">
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm transition-all hover:bg-surface-bright">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<span>10 天气</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+<span>雷达</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>24小时预报</span>
+</button>
+</div>
+<!-- Center Notch Alignment Status Sensor -->
+<div class="flex items-center gap-2 px-3 py-0.5 rounded-full bg-surface-container-lowest/80">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-mono">BERLIN · SENSOR LIVE</span>
+</div>
+<!-- Right Utility Quick Actions -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">my_location</span>
+<span>柏林市中心</span>
+</span>
+<div class="h-3 w-px bg-outline-variant/40 mx-0.5"></div>
+<button class="w-7 h-7 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all" title="刷新气象数据">
+<span class="material-symbols-outlined text-[15px]">sync</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-all" title="小部件设置">
+<span class="material-symbols-outlined text-[15px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Main Compact Panoramic Sky Weather Stage -->
+<div class="p-4 sm:p-5">
+<div class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-r from-[#070a12] via-[#0b1220] to-[#0a0f1d] shadow-2xl p-6 sm:p-8 flex flex-col md:flex-row items-stretch justify-between gap-6">
+<!-- Ambient Scenic Night Elements (Vector Stars, Nebula & Glowing Crescent Moon) -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden select-none">
+<!-- Subtle Deep Twilight Radial Glows -->
+<div class="absolute -top-12 left-1/3 w-96 h-64 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 right-1/4 w-80 h-48 bg-secondary-container/15 rounded-full blur-2xl"></div>
+<!-- Celestial Starfield Vector -->
+<svg class="absolute inset-0 w-full h-full opacity-65" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialgradient cx="50%" cy="50%" id="star-glow" r="50%">
+<stop offset="0%" stop-color="#aac7ff" stop-opacity="0.9"></stop>
+<stop offset="100%" stop-color="#aac7ff" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<!-- Twinkling Micro Star Points -->
+<circle class="animate-pulse" cx="18%" cy="22%" fill="#aac7ff" r="1"></circle>
+<circle cx="32%" cy="48%" fill="#ffffff" opacity="0.6" r="0.75"></circle>
+<circle cx="45%" cy="18%" fill="#aac7ff" opacity="0.8" r="1.5"></circle>
+<circle cx="58%" cy="62%" fill="#e0e2ec" opacity="0.4" r="0.75"></circle>
+<circle class="animate-pulse" cx="68%" cy="28%" fill="#aac7ff" r="1.2"></circle>
+<circle cx="78%" cy="72%" fill="#ffffff" opacity="0.5" r="0.8"></circle>
+<circle cx="85%" cy="16%" fill="#aac7ff" opacity="0.7" r="1"></circle>
+<circle cx="28%" cy="76%" fill="#ffffff" opacity="0.4" r="1.5"></circle>
+<circle cx="52%" cy="84%" fill="#e0e2ec" opacity="0.3" r="0.8"></circle>
+<circle cx="63%" cy="38%" fill="#ffffff" opacity="0.5" r="0.6"></circle>
+<!-- Starburst Accent -->
+<path d="M490 60 L492 68 L500 70 L492 72 L490 80 L488 72 L480 70 L488 68 Z" fill="#d6e3ff" opacity="0.45"></path>
+</svg>
+<!-- Photorealistic Vector Stylized Crescent Moon -->
+<div class="absolute right-[28%] top-1/2 -translate-y-1/2 hidden lg:flex items-center justify-center">
+<div class="relative w-36 h-36 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full bg-secondary/10 blur-xl"></div>
+<svg class="w-28 h-28 drop-shadow-[0_0_24px_rgba(170,199,255,0.45)]" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="moonGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="60%" stop-color="#d6e3ff"></stop>
+<stop offset="100%" stop-color="#7298d8"></stop>
+</lineargradient>
+<filter height="140%" id="craterSoft" width="140%" x="-20%" y="-20%">
+<fegaussianblur stddeviation="0.6"></fegaussianblur>
+</filter>
+</defs>
+<!-- Crescent Path with subtle crater shadows -->
+<path d="M50 8 A42 42 0 1 0 92 50 A36 36 0 0 1 50 8 Z" fill="url(#moonGlow)"></path>
+<!-- Subtle Crater relief on crescent rim -->
+<circle cx="42" cy="32" fill="#6985b9" filter="url(#craterSoft)" opacity="0.25" r="3"></circle>
+<circle cx="36" cy="48" fill="#6985b9" filter="url(#craterSoft)" opacity="0.2" r="4.5"></circle>
+<circle cx="44" cy="66" fill="#6985b9" filter="url(#craterSoft)" opacity="0.25" r="3.5"></circle>
+<circle cx="58" cy="78" fill="#6985b9" filter="url(#craterSoft)" opacity="0.3" r="2.5"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Left Core Metric Column: Giant Temperature & Conditions -->
+<div class="relative z-10 flex flex-col justify-between max-w-sm">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">CURRENT OVERVIEW</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-[88px] leading-none tracking-tighter text-on-surface font-extrabold select-none">5</span>
+<span class="font-headline-lg text-[48px] leading-none font-light text-primary">°C</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-2 tracking-tight">晴朗夜晚 · 柏林</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">体感温度 3° · 空气质量优 (AQI 22)</p>
+</div>
+<!-- High / Low Muted Tabular Indicators & Daylight Arch summary -->
+<div class="pt-6 mt-4 flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-high/60 backdrop-blur-md">
+<span class="material-symbols-outlined text-[15px] text-tertiary">arrow_upward</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">最高</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">7°</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-high/60 backdrop-blur-md">
+<span class="material-symbols-outlined text-[15px] text-primary">arrow_downward</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">最低</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">1°</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm pl-1">
+<span class="material-symbols-outlined text-[14px] text-outline">wb_twilight</span>
+<span>日出 07:18</span>
+</div>
+</div>
+</div>
+<!-- Center Panoramic Horizon Graphic & Mini Sparkline Indicator -->
+<div class="relative z-10 flex-1 hidden md:flex flex-col justify-end items-center px-4 pb-2">
+<!-- Dynamic Atmospheric Dew & Pressure Card Overlay -->
+<div class="w-full max-w-md bg-surface-container-lowest/60 backdrop-blur-md p-3.5 rounded-xl mb-1 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">compress</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">气压趋势</span>
+<span class="font-label-md text-label-md text-on-surface">1024 hPa · 稳定</span>
+</div>
+</div>
+<!-- Mini Inset SVG Atmospheric Sparkline -->
+<svg class="w-24 h-6 overflow-visible" viewbox="0 0 96 24">
+<path d="M0,16 Q20,18 40,12 T80,8 T96,6" fill="none" stroke="#aac7ff" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="96" cy="6" fill="#aac7ff" r="3"></circle>
+</svg>
+</div>
+<!-- Micro Hourly Dots Bar -->
+<div class="w-full max-w-md flex items-center justify-between text-center pt-2 px-1">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-[10px] text-outline">现在</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">5°</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-[10px] text-outline">01:00</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4°</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-[10px] text-outline">03:00</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3°</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-[10px] text-outline">05:00</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2°</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-[10px] text-outline">07:00</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary">2°</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-[10px] text-outline">09:00</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5°</span>
+</div>
+</div>
+</div>
+<!-- Right Narrow Structured Vertical Metrics Column -->
+<div class="relative z-10 w-full md:w-52 flex flex-col justify-between gap-2.5">
+<!-- Metric 1: Wind -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-high/50 hover:bg-surface-container-high/80 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest/80 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[17px]">air</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">WIND 风速</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">8 km/h</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+<span>微风</span>
+</span>
+</div>
+<!-- Metric 2: Humidity -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-high/50 hover:bg-surface-container-high/80 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest/80 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[17px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">HUMIDITY 湿度</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">80%</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">露点 2°</span>
+</div>
+<!-- Metric 3: UV Index -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-high/50 hover:bg-surface-container-high/80 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest/80 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[17px]">wb_sunny</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">UV 指数</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">0</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">无辐射</span>
+</div>
+<!-- Metric 4: Visibility / Cloud Cover -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-high/50 hover:bg-surface-container-high/80 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest/80 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">能见度</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">10 km</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">极佳</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Island Bottom Minimal Grabber / Dock Handle -->
+<div class="w-full flex items-center justify-center pb-2.5 pt-0">
+<div class="w-12 h-1 rounded-full bg-outline-variant/50 hover:bg-outline/80 transition-colors cursor-pointer" title="点击或滑动收起岛屿"></div>
+</div>
+</div>
+</div></main><footer class="relative z-10 w-full py-space-md flex items-center justify-center text-on-surface-variant font-label-sm text-label-sm opacity-60"><div class="flex items-center gap-space-md"><span>openNook OS • 10 天气 Utility Hub</span><span>macOS Native Island Interface</span></div></footer></body></html>

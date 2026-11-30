@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>05 应用 · 全屏启动器</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons & Lucide Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#10131a',
+            'surface-dim': '#0b0e15',
+            'surface-bright': '#232732',
+            'surface-card': 'rgba(24, 28, 35, 0.72)',
+            'surface-container': '#181c23',
+            'surface-container-high': '#222731',
+            accent: '#0e84ff',
+            'accent-glow': 'rgba(14, 132, 255, 0.35)',
+            status: {
+              active: '#10b981',
+              warning: '#f59e0b',
+              error: '#ef4444'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            'glow-blue': '0 0 24px -2px rgba(14, 132, 255, 0.4)',
+            'island': '0 20px 50px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0e15;
+      color: #e2e8f0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .backdrop-blur-hud {
+      backdrop-filter: blur(48px) saturate(190%);
+      -webkit-backdrop-filter: blur(48px) saturate(190%);
+    }
+    .app-icon-squircle {
+      border-radius: 22.37%;
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-icon-squircle:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 18px 30px -6px rgba(14, 132, 255, 0.3), 0 0 0 1px rgba(14, 132, 255, 0.4) inset;
+    }
+    .category-chip {
+      transition: all 0.15s ease-out;
+    }
+    .category-chip.active {
+      background: rgba(14, 132, 255, 0.18);
+      border-color: rgba(14, 132, 255, 0.5);
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body class="w-[1440px] h-[900px] overflow-hidden flex flex-col justify-between relative bg-[#090b10]">
+
+  <!-- Subtle Ambient Glow Background -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-[20%] left-1/2 -translate-x-1/2 w-[880px] h-[550px] bg-blue-600/10 rounded-full blur-[140px]"></div>
+    <div class="absolute bottom-[-10%] right-[15%] w-[500px] h-[400px] bg-cyan-600/5 rounded-full blur-[120px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(9,11,16,0.85)_100%)]"></div>
+  </div>
+
+  <!-- macOS Top Native Status Bar (Matching Screen 2 openNook style) -->
+  <header class="relative z-30 h-7 w-full px-4 flex items-center justify-between text-xs text-slate-400 border-b border-white/[0.05] bg-[#0c0f16]/90 backdrop-blur-md">
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-1.5 font-medium text-slate-200">
+        <i class="fa-brands fa-apple text-sm mr-0.5 text-slate-300"></i>
+        <span class="font-semibold text-slate-100 tracking-tight">openNook</span>
+      </div>
+      <div class="flex items-center space-x-3.5 text-slate-400">
+        <span class="hover:text-slate-200 cursor-pointer transition">文件</span>
+        <span class="hover:text-slate-200 cursor-pointer transition">编辑</span>
+        <span class="hover:text-slate-200 cursor-pointer transition">视图</span>
+        <span class="hover:text-slate-200 cursor-pointer transition">窗口</span>
+        <span class="hover:text-slate-200 cursor-pointer transition">帮助</span>
+      </div>
+    </div>
+
+    <!-- Center Mode Pill -->
+    <div class="flex items-center bg-black/40 border border-white/[0.06] rounded-full px-2.5 py-0.5 space-x-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+    </div>
+
+    <div class="flex items-center space-x-3.5 font-mono text-[11px] text-slate-400">
+      <div class="flex items-center space-x-1 text-slate-400">
+        <i class="fa-solid fa-bolt text-[10px] text-emerald-400"></i>
+        <span>82%</span>
+      </div>
+      <div class="flex items-center space-x-1 hover:text-slate-200 cursor-pointer">
+        <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+      </div>
+      <div class="flex items-center space-x-1 hover:text-slate-200 cursor-pointer">
+        <i class="fa-solid fa-sliders text-[11px]"></i>
+      </div>
+      <span class="text-slate-300 font-sans font-medium text-xs">周三 16:09</span>
+    </div>
+  </header>
+
+  <!-- Fullscreen Launcher Main Body -->
+  <main class="relative z-20 flex-1 flex flex-col items-center justify-between px-16 pt-5 pb-6">
+
+    <!-- Top Floating Header Bar inside Launcher Canvas -->
+    <div class="w-full flex items-center justify-between max-w-[1312px]">
+      <!-- Left: Navigation Mode Switcher -->
+      <div class="flex items-center bg-[#141822]/90 border border-white/[0.08] p-1 rounded-xl shadow-lg backdrop-blur-hud">
+        <button class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition text-xs font-medium">
+          <i class="fa-solid fa-house text-xs"></i>
+          <span>首页</span>
+        </button>
+        <button class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-blue-400 bg-blue-500/15 border border-blue-500/25 shadow-sm text-xs font-semibold">
+          <i class="fa-solid fa-grip text-xs"></i>
+          <span>应用库</span>
+        </button>
+        <button class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition text-xs font-medium">
+          <i class="fa-regular fa-folder text-xs"></i>
+          <span>工作区</span>
+        </button>
+      </div>
+
+      <!-- Center Search Field (Focused State) -->
+      <div class="relative w-[480px]">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+          <i class="fa-solid fa-magnifying-glass text-sm text-blue-400"></i>
+        </div>
+        <input 
+          type="text" 
+          value="" 
+          placeholder="搜索已安装的应用、指令或工具 (按 / 或 ⌥ Space)..." 
+          class="w-full h-10 pl-10 pr-20 bg-[#161a24]/90 border border-blue-500/50 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none shadow-[0_0_20px_rgba(14,132,255,0.22)] backdrop-blur-hud transition"
+        >
+        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center space-x-1 text-slate-500">
+          <span class="text-[10px] font-mono border border-white/10 bg-white/[0.05] px-1.5 py-0.5 rounded text-slate-400">⌘K</span>
+          <span class="text-[10px] font-mono border border-white/10 bg-white/[0.05] px-1.5 py-0.5 rounded text-slate-400">ESC</span>
+        </div>
+      </div>
+
+      <!-- Right Controls & Exit Fullscreen -->
+      <div class="flex items-center space-x-3">
+        <!-- Filter count badge -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1.5 bg-[#141822]/80 border border-white/[0.06] rounded-lg text-xs text-slate-400 font-mono">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>42 个应用</span>
+        </div>
+
+        <!-- Exit Fullscreen Button -->
+        <button class="group flex items-center space-x-1.5 px-3 py-1.5 bg-[#161b26] hover:bg-[#1f2533] border border-white/[0.08] hover:border-white/20 rounded-xl text-xs text-slate-300 transition shadow-sm" title="退出全屏启动器 (ESC)">
+          <i class="fa-solid fa-compress text-slate-400 group-hover:text-blue-400 transition"></i>
+          <span class="font-medium">退出全屏</span>
+          <span class="text-[10px] text-slate-500 font-mono ml-0.5">⎋</span>
+        </button>
+
+        <button class="p-2 bg-[#161b26] hover:bg-[#1f2533] border border-white/[0.08] rounded-xl text-slate-400 hover:text-slate-200 transition" title="启动器偏好设置">
+          <i class="fa-solid fa-gear text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Row -->
+    <div class="flex items-center justify-center space-x-2 my-2">
+      <button class="category-chip active px-3.5 py-1 rounded-full text-xs font-medium border border-blue-500/40 bg-blue-500/15 text-blue-400 shadow-sm">
+        全部应用 (42)
+      </button>
+      <button class="category-chip px-3 py-1 rounded-full text-xs font-medium border border-white/[0.06] bg-[#141822]/70 text-slate-400 hover:text-slate-200 hover:border-white/15">
+        开发工具 (11)
+      </button>
+      <button class="category-chip px-3 py-1 rounded-full text-xs font-medium border border-white/[0.06] bg-[#141822]/70 text-slate-400 hover:text-slate-200 hover:border-white/15">
+        AI & 模型 (8)
+      </button>
+      <button class="category-chip px-3 py-1 rounded-full text-xs font-medium border border-white/[0.06] bg-[#141822]/70 text-slate-400 hover:text-slate-200 hover:border-white/15">
+        生产效率 (9)
+      </button>
+      <button class="category-chip px-3 py-1 rounded-full text-xs font-medium border border-white/[0.06] bg-[#141822]/70 text-slate-400 hover:text-slate-200 hover:border-white/15">
+        系统与监测 (6)
+      </button>
+      <button class="category-chip px-3 py-1 rounded-full text-xs font-medium border border-white/[0.06] bg-[#141822]/70 text-slate-400 hover:text-slate-200 hover:border-white/15">
+        多媒体 (8)
+      </button>
+    </div>
+
+    <!-- Seven Columns Application Grid (7 Columns × 3 Roomy Rows = 21 Visible Apps per Page) -->
+    <div class="w-full max-w-[1312px] grid grid-cols-7 gap-y-7 gap-x-6 px-4 py-2">
+
+      <!-- Row 1 -->
+      <!-- App 1: Codex IDE / AI Terminal -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#020617] flex items-center justify-center relative p-3.5 border border-white/10 group-hover:border-blue-500/50">
+          <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 group-hover:scale-110 transition">
+            <i class="fa-solid fa-robot text-2xl"></i>
+          </div>
+          <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0f172a]"></span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Codex Pro</span>
+        <span class="text-[10px] text-slate-500 font-mono">v3.4.1 · 在线</span>
+      </div>
+
+      <!-- App 2: Visual Studio Code -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#0066b8] to-[#003d73] flex items-center justify-center relative p-3.5 border border-blue-400/20">
+          <i class="fa-solid fa-code text-white text-3xl group-hover:scale-110 transition drop-shadow"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">VS Code</span>
+        <span class="text-[10px] text-slate-500 font-mono">开发工具</span>
+      </div>
+
+      <!-- App 3: Terminal / Warp -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#18181b] to-[#09090b] flex items-center justify-center relative p-3.5 border border-white/10">
+          <div class="w-full h-full rounded-lg bg-black/60 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-lg">
+            <span>&gt;_</span>
+          </div>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Warp 终端</span>
+        <span class="text-[10px] text-slate-500 font-mono">系统终端</span>
+      </div>
+
+      <!-- App 4: Docker Desktop -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#0284c7] to-[#0369a1] flex items-center justify-center relative p-3.5 border border-cyan-400/20">
+          <i class="fa-brands fa-docker text-white text-3xl group-hover:scale-110 transition drop-shadow"></i>
+          <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0369a1]"></span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Docker</span>
+        <span class="text-[10px] text-slate-500 font-mono">6 容器运行</span>
+      </div>
+
+      <!-- App 5: MAP 多模型调度池 -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#2e1065] via-[#1e1b4b] to-[#090a14] flex items-center justify-center relative p-3.5 border border-purple-500/30">
+          <div class="relative flex items-center justify-center">
+            <i class="fa-solid fa-network-wired text-purple-400 text-2xl group-hover:scale-110 transition"></i>
+            <span class="absolute -bottom-1 -right-1 w-2 h-2 rounded-full bg-blue-400"></span>
+          </div>
+          <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#1e1b4b]"></span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">MAP 调度池</span>
+        <span class="text-[10px] text-slate-500 font-mono">2 在线节点</span>
+      </div>
+
+      <!-- App 6: Claude 桌面客户端 -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#d97706] to-[#78350f] flex items-center justify-center relative p-3.5 border border-amber-500/30">
+          <i class="fa-solid fa-brain text-amber-100 text-3xl group-hover:scale-110 transition drop-shadow"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Claude</span>
+        <span class="text-[10px] text-slate-500 font-mono">Anthropic</span>
+      </div>
+
+      <!-- App 7: ChatGPT -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#0f766e] to-[#042f2e] flex items-center justify-center relative p-3.5 border border-teal-500/30">
+          <i class="fa-solid fa-asterisk text-teal-200 text-3xl group-hover:scale-110 transition"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">ChatGPT</span>
+        <span class="text-[10px] text-slate-500 font-mono">OpenAI</span>
+      </div>
+
+      <!-- Row 2 -->
+      <!-- App 8: Apple Music -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#fa2d48] to-[#b91c1c] flex items-center justify-center relative p-3.5 border border-rose-400/30">
+          <i class="fa-solid fa-music text-white text-3xl group-hover:scale-110 transition drop-shadow"></i>
+          <span class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#b91c1c]"></span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Apple 音乐</span>
+        <span class="text-[10px] text-slate-500 font-mono">播放中</span>
+      </div>
+
+      <!-- App 9: Spotify -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#15803d] to-[#052e16] flex items-center justify-center relative p-3.5 border border-emerald-500/30">
+          <i class="fa-brands fa-spotify text-emerald-300 text-3xl group-hover:scale-110 transition"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Spotify</span>
+        <span class="text-[10px] text-slate-500 font-mono">多媒体</span>
+      </div>
+
+      <!-- App 10: Figma -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#27272a] to-[#18181b] flex items-center justify-center relative p-3.5 border border-white/10">
+          <i class="fa-brands fa-figma text-purple-400 text-3xl group-hover:scale-110 transition drop-shadow"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Figma</span>
+        <span class="text-[10px] text-slate-500 font-mono">UI 设计</span>
+      </div>
+
+      <!-- App 11: Notion -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-[#ffffff] flex items-center justify-center relative p-3.5 border border-slate-300">
+          <span class="font-serif font-black text-black text-3xl group-hover:scale-110 transition">N</span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Notion</span>
+        <span class="text-[10px] text-slate-500 font-mono">知识库</span>
+      </div>
+
+      <!-- App 12: 系统遥测 Monitor -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#1e293b] to-[#0f172a] flex items-center justify-center relative p-3 border border-cyan-500/30">
+          <div class="w-10 h-10 rounded-full border-2 border-dashed border-cyan-400/80 flex items-center justify-center text-cyan-300">
+            <i class="fa-solid fa-gauge-high text-lg"></i>
+          </div>
+          <span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0f172a]"></span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">系统遥测</span>
+        <span class="text-[10px] text-slate-500 font-mono">M3 Max · 93%</span>
+      </div>
+
+      <!-- App 13: 流量卫士 Network -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#0369a1] to-[#082f49] flex items-center justify-center relative p-3.5 border border-sky-400/30">
+          <i class="fa-solid fa-wifi text-sky-200 text-2xl group-hover:scale-110 transition"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">网络与速率</span>
+        <span class="text-[10px] text-slate-500 font-mono">↑1.4 ↓4.6 MB/s</span>
+      </div>
+
+      <!-- App 14: GitHub Desktop -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#334155] to-[#1e293b] flex items-center justify-center relative p-3.5 border border-white/10">
+          <i class="fa-brands fa-github text-slate-100 text-3xl group-hover:scale-110 transition"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">GitHub</span>
+        <span class="text-[10px] text-slate-500 font-mono">代码版本</span>
+      </div>
+
+      <!-- Row 3 -->
+      <!-- App 15: Google Chrome -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#1e293b] to-[#0f172a] flex items-center justify-center relative p-3.5 border border-white/10">
+          <i class="fa-brands fa-chrome text-yellow-400 text-3xl group-hover:scale-110 transition drop-shadow"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Chrome 浏览器</span>
+        <span class="text-[10px] text-slate-500 font-mono">网页浏览</span>
+      </div>
+
+      <!-- App 16: Arc Browser -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#ec4899] via-[#8b5cf6] to-[#3b82f6] flex items-center justify-center relative p-3.5 border border-pink-400/30">
+          <i class="fa-solid fa-compass text-white text-3xl group-hover:scale-110 transition drop-shadow"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Arc 浏览器</span>
+        <span class="text-[10px] text-slate-500 font-mono">现代工作流</span>
+      </div>
+
+      <!-- App 17: Slack -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#4a154b] to-[#2d0c2e] flex items-center justify-center relative p-3.5 border border-purple-400/30">
+          <i class="fa-brands fa-slack text-purple-200 text-3xl group-hover:scale-110 transition"></i>
+          <span class="absolute top-1 right-1 px-1.5 py-0.2 bg-rose-500 text-[9px] font-bold text-white rounded-full">3</span>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Slack</span>
+        <span class="text-[10px] text-rose-400 font-mono">3 条未读</span>
+      </div>
+
+      <!-- App 18: 快捷启动配置 Quick Launcher -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#1e293b] to-[#111827] flex items-center justify-center relative p-3.5 border border-amber-400/30">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 group-hover:scale-110 transition">
+            <i class="fa-solid fa-bolt text-2xl"></i>
+          </div>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">快捷启动</span>
+        <span class="text-[10px] text-slate-500 font-mono">5 个快捷槽</span>
+      </div>
+
+      <!-- App 19: Postman -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#ea580c] to-[#9a3412] flex items-center justify-center relative p-3.5 border border-orange-400/30">
+          <i class="fa-solid fa-paper-plane text-orange-100 text-2xl group-hover:scale-110 transition drop-shadow"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">Postman</span>
+        <span class="text-[10px] text-slate-500 font-mono">API 调试</span>
+      </div>
+
+      <!-- App 20: 电池与电量管家 -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#065f46] to-[#022c22] flex items-center justify-center relative p-3.5 border border-emerald-500/30">
+          <i class="fa-solid fa-battery-full text-emerald-300 text-3xl group-hover:scale-110 transition"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">电源管理</span>
+        <span class="text-[10px] text-emerald-400 font-mono">100% · 已连接</span>
+      </div>
+
+      <!-- App 21: 设置与偏好 Preferences -->
+      <div class="group flex flex-col items-center cursor-pointer">
+        <div class="w-[76px] h-[76px] app-icon-squircle bg-gradient-to-br from-[#334155] to-[#1e293b] flex items-center justify-center relative p-3.5 border border-white/10">
+          <i class="fa-solid fa-sliders text-slate-300 text-3xl group-hover:rotate-45 transition duration-300"></i>
+        </div>
+        <span class="mt-2.5 text-xs font-medium text-slate-200 group-hover:text-blue-400 transition tracking-tight">系统设置</span>
+        <span class="text-[10px] text-slate-500 font-mono">openNook 核心</span>
+      </div>
+
+    </div>
+
+    <!-- Centered Bottom Pagination Dots & Tips -->
+    <div class="flex flex-col items-center space-y-3 pt-2">
+      <!-- Pagination Dots -->
+      <div class="flex items-center space-x-2.5 px-4 py-2 bg-[#121620]/80 border border-white/[0.06] rounded-full backdrop-blur-md">
+        <button class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6] cursor-pointer transition transform scale-125" title="第 1 页"></button>
+        <button class="w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-400 cursor-pointer transition" title="第 2 页"></button>
+        <button class="w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-400 cursor-pointer transition" title="第 3 页"></button>
+      </div>
+
+      <!-- Keyboard shortcuts & Island State Guide Bar -->
+      <div class="flex items-center space-x-4 text-[11px] text-slate-500 font-mono">
+        <span class="flex items-center space-x-1">
+          <kbd class="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-slate-400">←</kbd>
+          <kbd class="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-slate-400">→</kbd>
+          <span>切换页面</span>
+        </span>
+        <span class="text-slate-700">•</span>
+        <span class="flex items-center space-x-1">
+          <kbd class="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-slate-400">⏎</kbd>
+          <span>运行应用</span>
+        </span>
+        <span class="text-slate-700">•</span>
+        <span class="flex items-center space-x-1">
+          <kbd class="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/10 text-slate-400">⌥ + 空格</kbd>
+          <span>切换常驻收起状态</span>
+        </span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- macOS Bottom Invisible Dock Area Indicator (Clean native bezel look) -->
+  <div class="relative z-10 h-2 w-full flex justify-center items-center pb-2">
+    <div class="w-32 h-1 bg-white/10 rounded-full"></div>
+  </div>
+
+</body>
+</html>

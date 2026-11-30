@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>19 设置 · 系统状态</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0b0e15;
+      color: #e5e7eb;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body class="w-[1440px] h-[900px] flex items-center justify-center overflow-hidden bg-[#0b0e15] select-none">
+
+  <!-- Native macOS Settings Window (880 x 640) -->
+  <div class="w-[880px] h-[640px] rounded-2xl bg-[#10131a] border border-[#262a34] shadow-2xl flex overflow-hidden ring-1 ring-white/5 relative">
+    
+    <!-- Left Sidebar (190px) -->
+    <aside class="w-[190px] h-full bg-[#141720]/90 border-r border-[#232733] flex flex-col justify-between shrink-0">
+      <div class="p-4 pt-5">
+        <!-- macOS Traffic Lights -->
+        <div class="flex items-center space-x-2 mb-6 pl-1">
+          <div class="w-3 h-3 rounded-full bg-[#ff5f57] border border-[#e0443e]/50 shadow-inner"></div>
+          <div class="w-3 h-3 rounded-full bg-[#febc2e] border border-[#d89e24]/50 shadow-inner"></div>
+          <div class="w-3 h-3 rounded-full bg-[#28c840] border border-[#1aab29]/50 shadow-inner"></div>
+        </div>
+
+        <!-- App Brand Header -->
+        <div class="px-2 mb-4">
+          <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-1.5">
+            <span class="text-white">openNook</span>
+          </h1>
+        </div>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav class="space-y-0.5 text-[13px]">
+          <!-- 小组件 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>小组件</span>
+          </div>
+
+          <!-- 通用 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>通用</span>
+          </div>
+
+          <!-- 外观 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 10 10 0 0 0 0-20"></path>
+            </svg>
+            <span>外观</span>
+          </div>
+
+          <!-- 系统状态 (Active) -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#0e84ff] text-white font-medium shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>系统状态</span>
+          </div>
+
+          <!-- 笔记与剪贴板 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            <span>笔记与剪贴板</span>
+          </div>
+
+          <!-- 常用应用 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+              <circle cx="12" cy="19" r="1"></circle>
+              <circle cx="19" cy="19" r="1"></circle>
+              <circle cx="5" cy="19" r="1"></circle>
+              <circle cx="12" cy="5" r="1"></circle>
+              <circle cx="19" cy="5" r="1"></circle>
+              <circle cx="5" cy="5" r="1"></circle>
+            </svg>
+            <span>常用应用</span>
+          </div>
+
+          <!-- 权限 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>权限</span>
+          </div>
+
+          <!-- 模块管理 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>模块管理</span>
+          </div>
+
+          <!-- 自定义 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+            </svg>
+            <span>自定义</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- 关于 (Pinned bottom of sidebar) -->
+      <div class="p-3 border-t border-[#232733]/60 mb-2">
+        <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-neutral-400 hover:text-neutral-200 hover:bg-white/[0.04] cursor-pointer text-[13px] transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>关于</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="flex-1 h-full bg-[#10131a] flex flex-col overflow-hidden">
+      <!-- Content Header -->
+      <div class="px-8 pt-7 pb-5 flex items-center justify-between border-b border-[#1f232d]/60">
+        <div>
+          <h2 class="text-xl font-bold text-white tracking-tight">系统状态</h2>
+          <p class="text-xs text-neutral-400 mt-1">配置灵动岛系统硬件与电量遥测模块的数据源和显示逻辑</p>
+        </div>
+        <!-- macOS User Profile / Status Indicator -->
+        <div class="w-8 h-8 rounded-full bg-[#1c202a] border border-[#2b303c] flex items-center justify-center text-neutral-300 shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Settings Body -->
+      <div class="flex-1 px-8 py-6 overflow-y-auto space-y-6">
+        
+        <!-- Native Grouped Container -->
+        <div>
+          <div class="text-[11px] font-semibold tracking-wider uppercase text-neutral-400 px-1 mb-2.5">
+            硬件监控选项
+          </div>
+
+          <!-- Grouped Informational Rows Card -->
+          <div class="bg-[#161a22] rounded-xl border border-[#232732] divide-y divide-[#232732]/70 shadow-sm overflow-hidden">
+            
+            <!-- Row 1: CPU 与内存监控 -->
+            <div class="px-5 py-4 flex items-center justify-between hover:bg-white/[0.015] transition-colors">
+              <div class="flex items-start gap-3.5 pr-6">
+                <div class="w-9 h-9 rounded-lg bg-[#0e84ff]/10 border border-[#0e84ff]/25 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-[#0e84ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[13.5px] font-medium text-white tracking-tight">CPU 与内存监控</div>
+                  <div class="text-[12px] text-neutral-400 mt-0.5 leading-relaxed">实时显示处理器占用率与系统内存使用比</div>
+                </div>
+              </div>
+              
+              <!-- Static Status Preview Badge / Metrics -->
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#10131a] border border-[#262b37] text-neutral-300 text-xs">
+                  <span class="inline-block w-2 h-2 rounded-full bg-[#30d158] shadow-[0_0_6px_rgba(48,209,88,0.5)]"></span>
+                  <span class="font-mono text-neutral-300">CPU 14%</span>
+                  <span class="text-neutral-600">·</span>
+                  <span class="font-mono text-neutral-300">MEM 42%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: 磁盘剩余容量 -->
+            <div class="px-5 py-4 flex items-center justify-between hover:bg-white/[0.015] transition-colors">
+              <div class="flex items-start gap-3.5 pr-6">
+                <div class="w-9 h-9 rounded-lg bg-[#ff9f0a]/10 border border-[#ff9f0a]/25 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-[#ff9f0a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="12" x2="2" y2="12"></line>
+                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                    <line x1="6" y1="16" x2="6.01" y2="16"></line>
+                    <line x1="10" y1="16" x2="10.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[13.5px] font-medium text-white tracking-tight">磁盘剩余容量</div>
+                  <div class="text-[12px] text-neutral-400 mt-0.5 leading-relaxed">监控主分区可用存储空间与占用比例</div>
+                </div>
+              </div>
+
+              <!-- Static Status Preview Badge / Metrics -->
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#10131a] border border-[#262b37] text-neutral-300 text-xs">
+                  <span class="font-mono text-neutral-300">230 GB 可用</span>
+                  <span class="text-neutral-500 font-mono text-[11px]">(77% 已用)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: 电池与充电状态 -->
+            <div class="px-5 py-4 flex items-center justify-between hover:bg-white/[0.015] transition-colors">
+              <div class="flex items-start gap-3.5 pr-6">
+                <div class="w-9 h-9 rounded-lg bg-[#30d158]/10 border border-[#30d158]/25 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-[#30d158]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect>
+                    <line x1="23" y1="13" x2="23" y2="11"></line>
+                    <polyline points="11 8 8 13 12 13 9 16"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[13.5px] font-medium text-white tracking-tight">电池与充电状态</div>
+                  <div class="text-[12px] text-neutral-400 mt-0.5 leading-relaxed">显示当前电池电量百分比、充电指示与健康状态</div>
+                </div>
+              </div>
+
+              <!-- Static Status Preview Badge / Metrics -->
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#10131a] border border-[#262b37] text-neutral-300 text-xs">
+                  <svg class="w-3.5 h-3.5 text-[#0e84ff]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  </svg>
+                  <span class="font-mono text-[#30d158] font-medium">100%</span>
+                  <span class="text-neutral-500 text-[11px]">已连接电源</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Descriptive footer note maintaining tranquil macOS utility feel -->
+        <div class="pt-2 px-1">
+          <p class="text-[11.5px] text-neutral-500 leading-normal">
+            * 系统状态小组件将根据上述监控源自动在顶部常驻灵动岛中渲染环形指示器与数值条。
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Window Bottom Status Bar -->
+      <div class="h-9 px-8 bg-[#141720]/80 border-t border-[#232733] flex items-center justify-between text-[11px] text-neutral-400 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+          <span>系统遥测守护进程: 已就绪 (v26.0.0)</span>
+        </div>
+        <div class="font-mono text-neutral-400">
+          openNook Native Island · HUD v2.4
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

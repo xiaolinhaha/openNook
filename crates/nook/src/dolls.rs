@@ -676,12 +676,20 @@ pub fn view(s: &crate::island::Island) -> El {
             now,
             shown,
             opts.dolls_avoid_cursor,
+            s.notch.has,
         ));
     }
     cluster
 }
 
-fn doll_column(doll: &DollState, left: f32, now: Instant, shown: bool, avoid_cursor: bool) -> El {
+fn doll_column(
+    doll: &DollState,
+    left: f32,
+    now: Instant,
+    shown: bool,
+    avoid_cursor: bool,
+    has_notch: bool,
+) -> El {
     let id = doll.id;
     let ghosted = avoid_cursor && doll.hovered && !doll.dragging;
     let dropped = doll.is_dropped(now) && !ghosted;
@@ -743,13 +751,15 @@ fn doll_column(doll: &DollState, left: f32, now: Instant, shown: bool, avoid_cur
         body = body.child(msg);
     }
 
-    // Tuck peeking heads slightly behind the notch rim so only rounded cheeks + eyes poke out.
+    // Tuck peeking heads slightly behind the notch rim (and deeper on flat displays without a bezel).
     let slide_y = if !shown {
         -26.0
     } else if dropped {
         0.0
-    } else {
+    } else if has_notch {
         -4.0
+    } else {
+        -8.0
     };
 
     col()

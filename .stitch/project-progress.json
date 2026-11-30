@@ -1,0 +1,29 @@
+{
+  "createTime": "2026-11-25T08:08:02.392218Z",
+  "dataBoundary": "CONSUMER_3P",
+  "designTheme": {},
+  "deviceType": "DESKTOP",
+  "metadata": {
+    "userRole": "OWNER"
+  },
+  "name": "projects/7629676853865999007",
+  "origin": "MCP",
+  "projectType": "PROJECT_DESIGN",
+  "sharingSettings": {
+    "accessType": "RESTRICTED",
+    "permissions": [
+      {
+        "email": "zhangjialin1343234917@gmail.com",
+        "id": "320560386580",
+        "role": "OWNER"
+      }
+    ]
+  },
+  "thumbnailScreenshot": {
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDKqajSZX1JpLAjhwayo5dLXXhF4gBkjm23BZ2UwcEC--S_uIWlwRJrWnlIqsDe5-1iJLV3Z482TzYN7ubKJ7rETKAT7kWjvScwDy3u_6zM0eqYyfTRBddEdswEx39lj5kcSiRfCIxUIeKLPFdEhI81WDP5QMMmcx4OIsB20TVwQOTQ8ziC17PTt68eb0cjdzZfL7yLaltzcIkc84WPdR5l716QG6E-iTv6pbXg2og",
+    "name": "projects/7629676853865999007/files/0ad7557d273c4e7799a8c7feacd5aec4"
+  },
+  "title": "openNook",
+  "updateTime": "2026-11-25T08:16:33.267101Z",
+  "visibility": "PRIVATE"
+}

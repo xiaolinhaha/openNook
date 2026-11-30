@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>openNook - 灵动岛 · 刘海屏超迷你挂绳玩偶 (Hanging Dolls)</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-low": "#181c23",
+          "surface-container-high": "#272a32",
+          "surface-container": "#1c2027",
+          "surface-dim": "#10131a",
+          "surface": "#10131a",
+          "primary": "#38bdf8",
+          "amber-accent": "#f59e0b",
+          "indigo-accent": "#818cf8",
+        },
+        fontFamily: {
+          sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "PingFang SC", "Hiragino Sans GB", "sans-serif"],
+          mono: ["JetBrains Mono", "SF Mono", "Menlo", "monospace"],
+        }
+      }
+    }
+  };
+</script>
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Gentle life-like animations - purely vertical / facial, zero rotation */
+  @keyframes dollLegKick {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-1.5px); }
+  }
+  @keyframes dollEyeWink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes joyBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes armWave {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-1px); }
+  }
+  @keyframes zzzFloat {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    40% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(4px, -14px) scale(1.15); }
+  }
+  @keyframes thoughtPuffSoft {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-2px) scale(1.03); }
+  }
+  @keyframes sparkleTwinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.75); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  @keyframes ambientStars {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50% { opacity: 0.75; transform: scale(1.3); }
+  }
+
+  .anim-kick { animation: dollLegKick 0.8s ease-in-out infinite; }
+  .anim-wink { animation: dollEyeWink 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
+  .anim-bounce { animation: joyBounce 0.65s ease-in-out infinite; }
+  .anim-wave-l { animation: armWave 0.5s ease-in-out infinite alternate; }
+  .anim-wave-r { animation: armWave 0.5s ease-in-out infinite alternate-reverse; }
+  .anim-puff { animation: thoughtPuffSoft 2.4s ease-in-out infinite; }
+  .anim-zzz1 { animation: zzzFloat 2.6s infinite ease-out; }
+  .anim-zzz2 { animation: zzzFloat 2.6s infinite ease-out 0.85s; }
+  .anim-sparkle { animation: sparkleTwinkle 1.6s ease-in-out infinite; }
+</style>
+</head>
+<body class="bg-[#0b101b] text-slate-100 font-sans min-h-screen overflow-hidden relative select-none">
+<!-- ROOT DESKTOP WALLPAPER CANVAS -->
+<div class="relative w-screen h-screen overflow-hidden flex flex-col bg-gradient-to-b from-[#0c121e] via-[#101828] to-[#141d2e]">
+<!-- Soft Ambient Cosmic & Twilight Glow Spots -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-sky-500/5 rounded-full blur-3xl"></div>
+<div class="absolute top-1/3 right-1/4 w-[420px] h-[420px] bg-amber-500/5 rounded-full blur-3xl"></div>
+<div class="absolute top-12 left-1/2 -translate-x-1/2 w-[600px] h-[220px] bg-indigo-500/5 rounded-full blur-2xl"></div>
+<!-- Delicate Twinkling Starlight Points -->
+<div class="absolute top-24 left-[15%] text-sky-200/40 text-[10px]" style="animation: ambientStars 4s infinite 0.2s;">✦</div>
+<div class="absolute top-40 right-[20%] text-amber-200/30 text-[8px]" style="animation: ambientStars 5s infinite 1.2s;">✧</div>
+<div class="absolute top-16 right-[35%] text-indigo-200/40 text-[9px]" style="animation: ambientStars 3.8s infinite 0.8s;">✦</div>
+<div class="absolute top-36 left-[38%] text-sky-200/30 text-[7px]" style="animation: ambientStars 4.5s infinite 2.1s;">✧</div>
+</div>
+<!-- ======================================================== -->
+<!-- 1. TOP MACOS REALISTIC SYSTEM MENU BAR (y=0, h: 32px) -->
+<!-- ======================================================== -->
+<header class="w-full h-8 px-4 flex items-center justify-between text-[13px] font-sans text-slate-300 z-30 bg-[#0f1523]/75 backdrop-blur-2xl border-b border-white/[0.06] select-none shrink-0">
+<!-- Left: Apple logo & Clean Classic Menus -->
+<div class="flex items-center gap-4 text-[13px] font-normal tracking-tight">
+<svg class="w-3.5 h-3.5 fill-current text-slate-200 cursor-pointer hover:text-white transition-colors" viewbox="0 0 170 170">
+<path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.03-7.66-7.85-11.88-14.46-6.19-9.74-11.16-21.43-14.9-35.08-3.74-13.66-5.61-26.11-5.61-37.36 0-14.3 3.6-26.04 10.81-35.21 7.21-9.18 16.32-13.89 27.32-14.13 4.14 0 9.02 1.15 14.65 3.46 5.62 2.3 9.4 3.52 11.33 3.65 1.57-.13 5.48-1.39 11.73-3.78 6.25-2.39 11.14-3.46 14.67-3.21 11.22.61 20.31 4.54 27.26 11.8 7.37 7.76 11.53 17.02 12.48 27.79-9.87 5.95-14.67 14.32-14.4 25.11.27 8.5 3.4 15.54 9.4 21.13 6 5.59 13.06 8.92 21.18 9.99-2.45 7.15-5.63 14.54-9.54 22.18zM119.22 33.15c0-6.72 2.45-13.23 7.36-19.53 4.91-6.3 10.9-10.74 17.97-13.32.79 6.54-.7 13.05-4.47 19.53-3.77 6.48-9.36 10.96-16.78 13.44-.81-.04-2.14-.08-4.08-.12z"></path>
+</svg>
+<span class="font-semibold text-slate-100 cursor-pointer">openNook</span>
+<span class="text-slate-400 hover:text-slate-200 cursor-pointer hidden sm:inline">File</span>
+<span class="text-slate-400 hover:text-slate-200 cursor-pointer hidden sm:inline">Edit</span>
+<span class="text-slate-400 hover:text-slate-200 cursor-pointer hidden md:inline">View</span>
+<span class="text-slate-400 hover:text-slate-200 cursor-pointer hidden md:inline">Window</span>
+<span class="text-slate-400 hover:text-slate-200 cursor-pointer hidden lg:inline">Help</span>
+</div>
+<!-- Center clearance for notch -->
+<div class="w-[360px] pointer-events-none"></div>
+<!-- Right: macOS Native Status Items -->
+<div class="flex items-center gap-3.5 text-xs text-slate-400">
+<span class="material-symbols-outlined text-[15px] text-slate-300 cursor-pointer hover:text-white transition-colors">wifi</span>
+<div class="flex items-center gap-1 cursor-pointer hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined text-[15px]">battery_charging_full</span>
+<span class="font-mono text-[11px]">98%</span>
+</div>
+<span class="material-symbols-outlined text-[15px] cursor-pointer hover:text-white transition-colors">search</span>
+<span class="material-symbols-outlined text-[15px] cursor-pointer hover:text-white transition-colors">control_point_duplicate</span>
+<span class="text-slate-200 font-sans font-medium pl-1 text-[12px]">周三 10:42</span>
+</div>
+</header>
+<!-- ======================================================== -->
+<!-- 2. TRANQUIL MAC DESKTOP WALLPAPER VIEWPORT -->
+<!-- ======================================================== -->
+<main class="flex-1 relative overflow-hidden flex items-center justify-center pointer-events-none">
+<!-- Gentle Ambient Desktop Silhouette Typography -->
+<div class="text-center space-y-3 opacity-25 select-none transform -translate-y-8">
+<div class="text-4xl md:text-5xl font-light tracking-wide text-slate-300">openNook</div>
+<div class="text-xs md:text-sm tracking-widest text-slate-400 font-sans">刘海屏超迷你挂绳玩偶 · 桌面陪伴伴侣</div>
+</div>
+</main>
+<!-- ======================================================== -->
+<!-- 3. TOP MACBOOK NOTCH (320px wide, 32px height, pure black) -->
+<!-- ======================================================== -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out" id="macbookNotch" style="width: 360px; height: 32px;">
+<div class="w-full h-full bg-[#000000] rounded-b-[18px] border-b border-x border-white/10 px-3.5 flex items-center justify-between text-white relative">
+<!-- Left: Subtle Living Cyan Indicator -->
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+<span class="text-[10px] font-mono text-sky-200/80 tracking-tight">Codex</span>
+</div>
+<!-- Center: TrueDepth Camera & Tiny Green Sensor Light -->
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#060a12] ring-1 ring-white/10 flex items-center justify-center">
+<div class="w-1 h-1 rounded-full bg-[#1e293b]"></div>
+</div>
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Living Companion Ready"></div>
+</div>
+<!-- Right: Warm Amber Companion Dot -->
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-mono text-amber-200/80">MAP</span>
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+</div>
+</div>
+<!-- 3 Micro Hanging Cord Anchors flush directly on notch bottom rim -->
+<div class="absolute -bottom-1 left-0 right-0 pointer-events-none flex justify-center">
+<div class="relative w-full h-2">
+<div class="absolute top-0 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#525866] border border-[#272a32]" style="left: calc(50% - 130px);"></div>
+<div class="absolute top-0 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#525866] border border-[#272a32]" style="left: 50%;"></div>
+<div class="absolute top-0 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#525866] border border-[#272a32]" style="left: calc(50% + 130px);"></div>
+</div>
+</div>
+</div>
+<!-- ======================================================== -->
+<!-- 4. PURE LIVING HANGING BUDDIES STAGE (y: 32px) -->
+<!-- 100% Vertical Elastic Springs, ZERO Horizontal Rotation -->
+<!-- ======================================================== -->
+<div class="absolute top-[32px] left-0 right-0 h-[140px] pointer-events-none select-none z-40 transition-opacity duration-300" id="hangingBuddiesStage">
+<!-- Centered Stage Span -->
+<div class="absolute left-1/2 -translate-x-1/2 top-0 w-[460px] h-[140px]" id="buddiesCluster">
+<!-- ====================================================== -->
+<!-- BUDDY 1 (LEFT): Codex · Flat Cyan Pixel Bot (Thinking) -->
+<!-- ====================================================== -->
+<div class="absolute top-0 -translate-x-1/2 flex flex-col items-center pointer-events-auto cursor-pointer will-change-transform group" data-buddy="1" id="buddyWrap1" style="left: calc(50% - 130px); transform: translateY(0px);">
+<div class="w-[1px] bg-[#525866]" id="cord1" style="height: 26px;"></div>
+<div class="relative w-[28px] h-[28px] flex items-center justify-center select-none" id="spriteWrap1">
+<div class="absolute -top-2.5 left-[28px] pointer-events-none transition-all duration-300 ease-out whitespace-nowrap z-50" id="thoughtPuff1">
+<span class="text-[11px] font-mono font-bold tracking-tight text-[#e0f2fe]" id="thoughtText1" style="-webkit-text-stroke: 2.5px #0a0e17; paint-order: stroke fill;">想一想...</span>
+</div>
+<svg class="w-[26px] h-[26px] pixelated" fill="none" id="svgBuddy1" viewbox="0 0 16 16">
+<rect fill="#38bdf8" height="2" width="1" x="7.5" y="0.5"></rect>
+<rect fill="#7dd3fc" height="1" width="2" x="7" y="0"></rect>
+<rect fill="#38bdf8" height="8" rx="1" width="12" x="2" y="2"></rect>
+<rect fill="#0f172a" height="4.5" rx="0.5" width="8.5" x="3.75" y="3.8"></rect>
+<g class="anim-wink" id="eyes1">
+<rect fill="#ffffff" height="1.8" width="1.8" x="5" y="5"></rect>
+<rect fill="#ffffff" height="1.8" width="1.8" x="9.2" y="5"></rect>
+</g>
+<rect fill="#0284c7" height="3" rx="0.5" width="6" x="5" y="10"></rect>
+<rect fill="#38bdf8" height="2" width="1.2" x="3.2" y="10"></rect>
+<rect fill="#38bdf8" height="2" width="1.2" x="11.6" y="10"></rect>
+<g class="anim-kick" id="legs1">
+<rect fill="#0284c7" height="2.5" width="1.5" x="5.5" y="13"></rect>
+<rect fill="#0284c7" height="2.5" width="1.5" x="9" y="13"></rect>
+</g>
+</svg>
+<div class="absolute -top-2 left-[28px] text-[12px] font-bold text-amber-300 opacity-0 scale-50 transition-all pointer-events-none" id="exclamation1" style="-webkit-text-stroke: 2px #0a0e17; paint-order: stroke fill;">！</div>
+</div>
+</div>
+<!-- ====================================================== -->
+<!-- BUDDY 2 (CENTER): MAP · Flat Amber Pixel Bot (Done!) -->
+<!-- ====================================================== -->
+<div class="absolute top-0 -translate-x-1/2 flex flex-col items-center pointer-events-auto cursor-pointer will-change-transform group" data-buddy="2" id="buddyWrap2" style="left: 50%; transform: translateY(0px);">
+<div class="w-[1px] bg-[#525866]" id="cord2" style="height: 34px;"></div>
+<div class="relative w-[28px] h-[28px] flex items-center justify-center select-none anim-bounce" id="spriteWrap2">
+<div class="absolute -top-2.5 left-[28px] pointer-events-none transition-all duration-300 ease-out whitespace-nowrap z-50" id="speechWhisper2">
+<span class="text-[11px] font-mono font-bold tracking-tight text-[#fef08a]" id="whisperTitle2" style="-webkit-text-stroke: 2.5px #0a0e17; paint-order: stroke fill;">搞定啦！</span>
+<span class="text-[9.5px] font-mono font-normal text-amber-200/90 opacity-0 group-hover:opacity-100 transition-opacity ml-1" id="whisperSub2" style="-webkit-text-stroke: 2px #0a0e17; paint-order: stroke fill;">刚刚全测通~</span>
+</div>
+<svg class="w-[26px] h-[26px] pixelated" fill="none" id="svgBuddy2" viewbox="0 0 16 16">
+<rect fill="#f59e0b" height="1.5" width="1.5" x="4.5" y="0.5"></rect>
+<rect fill="#f59e0b" height="1.5" width="1.5" x="10" y="0.5"></rect>
+<rect fill="#f59e0b" height="8" rx="1" width="12" x="2" y="2"></rect>
+<rect fill="#181102" height="4.5" rx="0.5" width="8.5" x="3.75" y="3.8"></rect>
+<g id="eyes2">
+<path d="M4.8 5.8L5.8 4.6L6.8 5.8" stroke="#ffffff" stroke-linecap="square" stroke-width="1.1"></path>
+<path d="M9.2 5.8L10.2 4.6L11.2 5.8" stroke="#ffffff" stroke-linecap="square" stroke-width="1.1"></path>
+</g>
+<rect fill="#d97706" height="3" rx="0.5" width="6" x="5" y="10"></rect>
+<g class="anim-wave-l">
+<rect fill="#f59e0b" height="2" width="1.2" x="3.2" y="9.8"></rect>
+</g>
+<g class="anim-wave-r">
+<rect fill="#f59e0b" height="2" width="1.2" x="11.6" y="9.8"></rect>
+</g>
+<rect fill="#b45309" height="2.5" width="1.5" x="5.5" y="13"></rect>
+<rect fill="#b45309" height="2.5" width="1.5" x="9" y="13"></rect>
+</svg>
+<div class="absolute -top-2 left-[28px] text-[12px] font-bold text-amber-300 opacity-0 scale-50 transition-all pointer-events-none" id="exclamation2" style="-webkit-text-stroke: 2px #0a0e17; paint-order: stroke fill;">！</div>
+</div>
+</div>
+<!-- ====================================================== -->
+<!-- BUDDY 3 (RIGHT): Gemini · Flat Violet Pixel Bot (Zzz) -->
+<!-- ====================================================== -->
+<div class="absolute top-0 -translate-x-1/2 flex flex-col items-center pointer-events-auto cursor-pointer will-change-transform group" data-buddy="3" id="buddyWrap3" style="left: calc(50% + 130px); transform: translateY(0px);">
+<div class="w-[1px] bg-[#525866]" id="cord3" style="height: 14px;"></div>
+<div class="relative w-[28px] h-[28px] flex items-center justify-center select-none" id="spriteWrap3">
+<div class="absolute -top-2.5 left-[28px] pointer-events-none flex items-center font-mono font-bold select-none text-[#e0e7ff] z-50 whitespace-nowrap" id="zzzWrap3">
+<span class="anim-zzz1 text-[11px]" style="-webkit-text-stroke: 2px #0a0e17; paint-order: stroke fill;">Z</span>
+<span class="anim-zzz2 text-[8px] text-indigo-200 ml-0.5" style="-webkit-text-stroke: 1.5px #0a0e17; paint-order: stroke fill;">z</span>
+</div>
+<div class="absolute -top-2.5 left-[28px] pointer-events-none transition-all duration-300 opacity-0 scale-75 z-50 whitespace-nowrap" id="sleepPuff3">
+<span class="text-[11px] font-mono font-bold tracking-tight text-[#e0e7ff]" id="sleepText3" style="-webkit-text-stroke: 2.5px #0a0e17; paint-order: stroke fill;">被戳醒了!</span>
+</div>
+<svg class="w-[26px] h-[26px] pixelated" fill="none" id="svgBuddy3" viewbox="0 0 16 16">
+<polygon fill="#818cf8" points="4,2.5 5.5,0.8 7,2.5"></polygon>
+<polygon fill="#818cf8" points="9,2.5 10.5,0.8 12,2.5"></polygon>
+<rect fill="#818cf8" height="8" rx="1" width="12" x="2" y="2"></rect>
+<rect fill="#111827" height="4.5" rx="0.5" width="8.5" x="3.75" y="3.8"></rect>
+<g id="eyes3">
+<line stroke="#ffffff" stroke-linecap="square" stroke-width="1.2" x1="4.8" x2="6.8" y1="6" y2="6"></line>
+<line stroke="#ffffff" stroke-linecap="square" stroke-width="1.2" x1="9.2" x2="11.2" y1="6" y2="6"></line>
+</g>
+<rect fill="#6366f1" height="3" rx="0.5" width="6" x="5" y="10"></rect>
+<rect fill="#818cf8" height="2" width="1.2" x="3.2" y="10"></rect>
+<rect fill="#818cf8" height="2" width="1.2" x="11.6" y="10"></rect>
+<rect fill="#4f46e5" height="2.5" width="1.5" x="5.5" y="13"></rect>
+<rect fill="#4f46e5" height="2.5" width="1.5" x="9" y="13"></rect>
+</svg>
+<div class="absolute -top-2 left-[28px] text-[12px] font-bold text-indigo-300 opacity-0 scale-50 transition-all pointer-events-none" id="exclamation3" style="-webkit-text-stroke: 2px #0a0e17; paint-order: stroke fill;">！</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ======================================================== -->
+<!-- 5. MINIMALIST HUMAN-FRIENDLY BOTTOM PILL BAR -->
+<!-- Single frosted obsidian pill bar, warm amber/cyan glow -->
+<!-- ======================================================== -->
+<div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-50 w-full max-w-[620px] px-3 pointer-events-auto">
+<div class="w-full bg-[#0d121c]/90 backdrop-blur-2xl rounded-full px-4 py-2 border border-white/10 shadow-[0_16px_36px_rgba(0,0,0,0.7)] flex flex-col gap-1.5 transition-all">
+<!-- Top Row: Warm Preset Action Chips & Avoidance Toggle -->
+<div class="flex items-center justify-between gap-1 overflow-x-auto text-[11.5px] font-sans pb-0.5">
+<!-- Preset Moods -->
+<div class="flex items-center gap-1 shrink-0">
+<button class="px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-sky-950/70 text-sky-200 shadow-[0_0_10px_rgba(56,189,248,0.25)] border border-sky-400/40 hover:bg-sky-900/60" id="btnPresetThinking" title="进入思考状态">
+<span>💭</span>
+<span>思考中</span>
+</button>
+<button class="px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-amber-950/70 text-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.25)] border border-amber-400/40 hover:bg-amber-900/60" id="btnPresetDone" title="进入庆祝状态">
+<span>🎉</span>
+<span>搞定啦！</span>
+</button>
+<button class="px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-indigo-950/70 text-indigo-200 shadow-[0_0_10px_rgba(129,140,248,0.25)] border border-indigo-400/40 hover:bg-indigo-900/60" id="btnPresetSleep" title="小憩片刻">
+<span>💤</span>
+<span>打盹</span>
+</button>
+<button class="px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10" id="btnPresetPull" title="往下拉弹跳">
+<span>🪀</span>
+<span>拉一拉</span>
+</button>
+</div>
+<!-- Toggles: Avoidance & Layout -->
+<div class="flex items-center gap-1 shrink-0 pl-1 border-l border-white/10">
+<!-- Poke Mode vs Gentle Avoidance Toggle -->
+<button class="px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10" id="btnToggleAvoidance">
+<span id="avoidanceIcon">🍃</span>
+<span id="avoidanceLabel">靠近让路: 关</span>
+</button>
+<!-- Single Busy vs 3 Buddies Toggle -->
+<button class="px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10" id="btnToggleLayout">
+<span>👥</span>
+<span id="layoutLabel">三只小助手</span>
+</button>
+</div>
+</div>
+<!-- Bottom Hint Note: Updated Sweet Desk Buddy Tip -->
+<div class="text-center text-[10.5px] text-slate-400/90 font-sans tracking-tight pt-0.5 border-t border-white/5 flex items-center justify-center gap-1">
+<span class="text-amber-300">✨</span>
+<span>试着戳一戳小人，或往下拉绳子再松手~</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ======================================================== -->
+<!-- 6. 1D VERTICAL ELASTIC SPRING SIMULATION (NO ROTATION) -->
+<!-- ======================================================== -->
+<script>
+  // 1D Damped Spring parameters: purely vertical (0 deg rotation at all times)
+  const buddies = [
+    { 
+      id: 1, 
+      wrap: document.getElementById('buddyWrap1'), 
+      cord: document.getElementById('cord1'), 
+      currentLength: 26, 
+      targetLength: 26, 
+      baseRestLength: 26, 
+      velocity: 0, 
+      stiffness: 0.16, 
+      damping: 0.86, 
+      isDragging: false, 
+      startY: 0, 
+      startLength: 26, 
+      state: 'thinking' 
+    },
+    { 
+      id: 2, 
+      wrap: document.getElementById('buddyWrap2'), 
+      cord: document.getElementById('cord2'), 
+      currentLength: 34, 
+      targetLength: 34, 
+      baseRestLength: 34, 
+      velocity: 0, 
+      stiffness: 0.15, 
+      damping: 0.85, 
+      isDragging: false, 
+      startY: 0, 
+      startLength: 34, 
+      state: 'done' 
+    },
+    { 
+      id: 3, 
+      wrap: document.getElementById('buddyWrap3'), 
+      cord: document.getElementById('cord3'), 
+      currentLength: 14, 
+      targetLength: 14, 
+      baseRestLength: 14, 
+      velocity: 0, 
+      stiffness: 0.18, 
+      damping: 0.84, 
+      isDragging: false, 
+      startY: 0, 
+      startLength: 14, 
+      state: 'sleep' 
+    }
+  ];
+
+  let lastTime = performance.now();
+  let isAvoidanceModeActive = false;
+  let isSingleBuddyMode = false;
+
+  // 1D Damped Spring Simulation loop
+  function tickPhysics(time) {
+    const dt = Math.min((time - lastTime) / 16.66, 2.0);
+    lastTime = time;
+
+    buddies.forEach(b => {
+      if (!b.isDragging) {
+        // If in thinking/working state, add subtle 1.2px rhythmic bobbing
+        let dynamicTarget = b.targetLength;
+        if (b.state === 'thinking') {
+          dynamicTarget += Math.sin(time * 0.0035) * 1.2;
+        }
+
+        // Hooke's Law: F = -k * (x - rest) - damping * v
+        const displacement = b.currentLength - dynamicTarget;
+        const springForce = -b.stiffness * displacement;
+        const dampingForce = - (1.0 - b.damping) * 12 * b.velocity;
+        const accel = springForce + dampingForce;
+
+        b.velocity += accel * dt;
+        b.currentLength += b.velocity * dt;
+
+        // Clamp minimum length to prevent cord inversion
+        if (b.currentLength < 8) {
+          b.currentLength = 8;
+          b.velocity = 0;
+        }
+
+        // Apply purely vertical cord elongation (strictly translateY, 0 rotation)
+        b.cord.style.height = `${b.currentLength.toFixed(1)}px`;
+      }
+    });
+
+    requestAnimationFrame(tickPhysics);
+  }
+  requestAnimationFrame(tickPhysics);
+
+  // Pure vertical downward drag interaction
+  buddies.forEach(b => {
+    let hasMoved = false;
+
+    const onPointerDown = (e) => {
+      b.isDragging = true;
+      hasMoved = false;
+      b.startY = e.clientY;
+      b.startLength = b.currentLength;
+      b.velocity = 0;
+
+      const onPointerMove = (moveEvt) => {
+        if (!b.isDragging) return;
+        const dy = moveEvt.clientY - b.startY;
+        if (Math.abs(dy) > 3) hasMoved = true;
+
+        // Rubber-band resistance curve: stretch length clamped [10px, 80px]
+        let newLength;
+        if (dy > 0) {
+          newLength = b.startLength + dy * 0.75;
+        } else {
+          newLength = b.startLength + dy * 0.45;
+        }
+        b.currentLength = Math.max(10, Math.min(80, newLength));
+        b.cord.style.height = `${b.currentLength.toFixed(1)}px`;
+
+        // If stretched downward significantly, play stretch reaction
+        if (dy > 24) {
+          if (b.id === 1) showThoughtBubble(1, "绳子要被拉长啦~");
+          if (b.id === 2) showWhisper(2, "拉弹簧啦！", "准备起飞~");
+          if (b.id === 3) showSleepWakePuff(3, "拉痛我尾巴了~");
+        }
+      };
+
+      const onPointerUp = (upEvt) => {
+        b.isDragging = false;
+        const finalDy = upEvt.clientY - b.startY;
+        // Release elasticity snap
+        b.velocity = -finalDy * 0.22;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+
+        // If it was just a tap/click, trigger poke impulse
+        if (!hasMoved) {
+          pokeBuddy(b.id);
+        }
+      };
+
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+    };
+
+    b.wrap.addEventListener('pointerdown', onPointerDown);
+  });
+
+  // ========================================================
+  // "戳一戳小助手" (Poke / Click Interaction - Pure Vertical Impulse)
+  // ========================================================
+  let sleepWakeTimer = null;
+
+  function pokeBuddy(id) {
+    // Exclamation upward pop
+    const excl = document.getElementById(`exclamation${id}`);
+    if (excl) {
+      excl.style.opacity = '1';
+      excl.style.transform = 'translate(-50%, -10px) scale(1.3)';
+      setTimeout(() => {
+        excl.style.opacity = '0';
+        excl.style.transform = 'translate(-50%, 0) scale(0.5)';
+      }, 900);
+    }
+
+    // Pure vertical elastic impulse
+    const b = buddies[id - 1];
+    b.velocity = 14 + Math.random() * 6; // sharp downward spring impulse
+
+    // Specific Buddy Responses
+    if (id === 1) { // Codex (Thinking buddy)
+      const thinkingPhrases = ["在忙呢别闹~", "马上就算好了！", "正在思考第37步...", "嘘~灵感要跑啦"];
+      const picked = thinkingPhrases[Math.floor(Math.random() * thinkingPhrases.length)];
+      showThoughtBubble(1, picked);
+
+    } else if (id === 2) { // MAP (Happy succeeded buddy)
+      const happyPhrases = [
+        { t: "✨ 嘿嘿~", s: "刚刚把边界情况修好啦！" },
+        { t: "🎉 又戳我呀", s: "今天代码全跑通啦~" },
+        { t: "🌟 开心！", s: "全部测试绿油油的" }
+      ];
+      const picked = happyPhrases[Math.floor(Math.random() * happyPhrases.length)];
+      showWhisper(2, picked.t, picked.s);
+
+      // Neighbor buddy 1 glances over
+      showThoughtBubble(1, "👀 哇这么快！");
+
+    } else if (id === 3) { // Gemini (Sleeping buddy)
+      wakeUpSleepingBuddy();
+    }
+  }
+
+  function showThoughtBubble(id, text) {
+    const puff = document.getElementById(`thoughtPuff${id}`);
+    const textEl = document.getElementById(`thoughtText${id}`);
+    if (puff && textEl) {
+      textEl.textContent = text;
+      puff.style.opacity = '1';
+      puff.style.transform = 'translateY(-4px) scale(1.05)';
+      setTimeout(() => {
+        puff.style.transform = 'translateY(0) scale(1)';
+      }, 300);
+    }
+  }
+
+  function showWhisper(id, title, sub) {
+    const whisper = document.getElementById(`speechWhisper${id}`);
+    const titleEl = document.getElementById(`whisperTitle${id}`);
+    const subEl = document.getElementById(`whisperSub${id}`);
+    if (whisper && titleEl) {
+      titleEl.textContent = title;
+      if (subEl) subEl.textContent = sub;
+      whisper.style.opacity = '1';
+      whisper.style.transform = 'translateY(-4px) scale(1.05)';
+      setTimeout(() => {
+        whisper.style.transform = 'translateY(0) scale(1)';
+      }, 300);
+    }
+  }
+
+  function showSleepWakePuff(id, text) {
+    const puff = document.getElementById(`sleepPuff${id}`);
+    const textEl = document.getElementById(`sleepText${id}`);
+    if (puff && textEl) {
+      textEl.textContent = text;
+      puff.style.opacity = '1';
+      puff.style.transform = 'scale(1)';
+      setTimeout(() => {
+        puff.style.opacity = '0';
+        puff.style.transform = 'scale(0.75)';
+      }, 2400);
+    }
+  }
+
+  // Awake animation for sleeping buddy 3
+  function wakeUpSleepingBuddy() {
+    const zzzWrap = document.getElementById('zzzWrap3');
+    const sleepPuff = document.getElementById('sleepPuff3');
+    const sleepText = document.getElementById('sleepText3');
+    const eyes3 = document.getElementById('eyes3');
+
+    // Extend cord to active height (24px)
+    buddies[2].targetLength = 24;
+    buddies[2].velocity = 8;
+    buddies[2].state = 'awake';
+
+    // Hide Zzz, show crisp white open eyes
+    if (zzzWrap) zzzWrap.style.display = 'none';
+    if (eyes3) {
+      eyes3.innerHTML = `
+        <rect fill="#ffffff" height="1.8" width="1.8" x="5" y="5"></rect>
+        <rect fill="#ffffff" height="1.8" width="1.8" x="9.2" y="5"></rect>
+      `;
+    }
+
+    if (sleepPuff && sleepText) {
+      sleepText.textContent = "唔...被戳醒了！";
+      sleepPuff.style.opacity = '1';
+      sleepPuff.style.transform = 'scale(1)';
+    }
+
+    if (sleepWakeTimer) clearTimeout(sleepWakeTimer);
+    // Softly fall back asleep after 4 seconds
+    sleepWakeTimer = setTimeout(() => {
+      buddies[2].targetLength = 14;
+      buddies[2].state = 'sleep';
+      if (zzzWrap) zzzWrap.style.display = 'flex';
+      if (sleepPuff) {
+        sleepPuff.style.opacity = '0';
+        sleepPuff.style.transform = 'scale(0.75)';
+      }
+      if (eyes3) {
+        eyes3.innerHTML = `
+          <line stroke="#ffffff" stroke-linecap="square" stroke-width="1.2" x1="4.8" x2="6.8" y1="6" y2="6"></line>
+          <line stroke="#ffffff" stroke-linecap="square" stroke-width="1.2" x1="9.2" x2="11.2" y1="6" y2="6"></line>
+        `;
+      }
+    }, 4000);
+  }
+
+  // ========================================================
+  // "靠近让路" (GENTLE AVOIDANCE TOGGLE)
+  // Retracts cords vertically up and dims opacity
+  // ========================================================
+  const stageEl = document.getElementById('hangingBuddiesStage');
+  const btnToggleAvoidance = document.getElementById('btnToggleAvoidance');
+  const avoidanceLabel = document.getElementById('avoidanceLabel');
+  const avoidanceIcon = document.getElementById('avoidanceIcon');
+
+  function updateAvoidanceState(isNear) {
+    if (!isAvoidanceModeActive) return;
+
+    if (isNear) {
+      stageEl.style.opacity = '0.25';
+      stageEl.style.pointerEvents = 'none';
+      buddies.forEach(b => {
+        b.targetLength = 10;
+      });
+    } else {
+      stageEl.style.opacity = '1';
+      stageEl.style.pointerEvents = 'auto';
+      buddies.forEach(b => {
+        b.targetLength = b.baseRestLength;
+      });
+    }
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isAvoidanceModeActive) return;
+    const centerX = window.innerWidth / 2;
+    const distToCenter = Math.abs(e.clientX - centerX);
+    // If cursor enters top buddy neighborhood
+    if (e.clientY <= 90 && distToCenter < 150) {
+      updateAvoidanceState(true);
+    } else {
+      updateAvoidanceState(false);
+    }
+  });
+
+  btnToggleAvoidance.addEventListener('click', () => {
+    isAvoidanceModeActive = !isAvoidanceModeActive;
+    if (isAvoidanceModeActive) {
+      btnToggleAvoidance.className = 'px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-emerald-950/70 text-emerald-200 border border-emerald-400/50 shadow-[0_0_10px_rgba(16,185,129,0.3)]';
+      avoidanceLabel.textContent = '靠近让路: 开';
+      avoidanceIcon.textContent = '🛡️';
+    } else {
+      btnToggleAvoidance.className = 'px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+      avoidanceLabel.textContent = '靠近让路: 关';
+      avoidanceIcon.textContent = '🍃';
+      stageEl.style.opacity = '1';
+      stageEl.style.pointerEvents = 'auto';
+      buddies.forEach(b => {
+        b.targetLength = b.baseRestLength;
+      });
+    }
+  });
+
+  // ========================================================
+  // PRESET ACTION CHIPS
+  // ========================================================
+  document.getElementById('btnPresetThinking').addEventListener('click', () => {
+    buddies[0].state = 'thinking';
+    buddies[0].targetLength = 26;
+    buddies[0].velocity = 10;
+    pokeBuddy(1);
+  });
+
+  document.getElementById('btnPresetDone').addEventListener('click', () => {
+    buddies[1].state = 'done';
+    buddies[1].targetLength = 34;
+    buddies[1].velocity = 15;
+    pokeBuddy(2);
+  });
+
+  document.getElementById('btnPresetSleep').addEventListener('click', () => {
+    buddies[2].state = 'sleep';
+    buddies[2].targetLength = 14;
+    buddies[2].velocity = -8;
+    const zzzWrap = document.getElementById('zzzWrap3');
+    if (zzzWrap) zzzWrap.style.display = 'flex';
+    const eyes3 = document.getElementById('eyes3');
+    if (eyes3) {
+      eyes3.innerHTML = `
+        <line stroke="#ffffff" stroke-linecap="square" stroke-width="1.2" x1="4.8" x2="6.8" y1="6" y2="6"></line>
+        <line stroke="#ffffff" stroke-linecap="square" stroke-width="1.2" x1="9.2" x2="11.2" y1="6" y2="6"></line>
+      `;
+    }
+    showSleepWakePuff(3, "呼噜呼噜...💤");
+  });
+
+  // "🪀 拉一拉": sharp downward stretch impulse on all 3 buddies
+  document.getElementById('btnPresetPull').addEventListener('click', () => {
+    buddies.forEach((b, idx) => {
+      b.currentLength = Math.min(68, b.targetLength + 32 + idx * 4);
+      b.velocity = -12 - Math.random() * 6;
+      const excl = document.getElementById(`exclamation${b.id}`);
+      if (excl) {
+        excl.style.opacity = '1';
+        excl.style.transform = 'translate(-50%, -10px) scale(1.3)';
+        setTimeout(() => {
+          excl.style.opacity = '0';
+          excl.style.transform = 'translate(-50%, 0) scale(0.5)';
+        }, 1100);
+      }
+    });
+    showThoughtBubble(1, "哇！弹起来了！");
+    showWhisper(2, "咻~ 弹力十足！", "好高呀！");
+    wakeUpSleepingBuddy();
+  });
+
+  // ========================================================
+  // DISPLAY LAYOUT TOGGLE (3 BUDDIES vs SINGLE BUSY BUDDY)
+  // ========================================================
+  const btnToggleLayout = document.getElementById('btnToggleLayout');
+  const layoutLabel = document.getElementById('layoutLabel');
+
+  btnToggleLayout.addEventListener('click', () => {
+    isSingleBuddyMode = !isSingleBuddyMode;
+    const buddy1 = document.getElementById('buddyWrap1');
+    const buddy2 = document.getElementById('buddyWrap2');
+    const buddy3 = document.getElementById('buddyWrap3');
+
+    if (isSingleBuddyMode) {
+      layoutLabel.textContent = '只留忙的那只';
+      btnToggleLayout.className = 'px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-sky-950/70 text-sky-200 border border-sky-400/40 shadow-sm';
+      // Smoothly hide buddy 2 and 3, center buddy 1 (pure translateY/opacity, NO rotate)
+      buddy2.style.opacity = '0';
+      buddy2.style.transform = 'translateY(-20px)';
+      buddy3.style.opacity = '0';
+      buddy3.style.transform = 'translateY(-20px)';
+      buddy1.style.left = '50%';
+      showThoughtBubble(1, "今天就由我来陪你啦~");
+    } else {
+      layoutLabel.textContent = '三只小助手';
+      btnToggleLayout.className = 'px-2.5 py-1 rounded-full transition-all flex items-center gap-1 cursor-pointer bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+      buddy2.style.opacity = '1';
+      buddy2.style.transform = 'translateY(0px)';
+      buddy3.style.opacity = '1';
+      buddy3.style.transform = 'translateY(0px)';
+      buddy1.style.left = 'calc(50% - 130px)';
+      buddy2.style.left = '50%';
+      buddy3.style.left = 'calc(50% + 130px)';
+      showWhisper(2, "搞定啦！", "小伙伴们都在呢~");
+    }
+  });
+</script>
+</body></html>

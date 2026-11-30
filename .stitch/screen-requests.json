@@ -1,0 +1,274 @@
+{
+  "projectId": "7629676853865999007",
+  "screens": [
+    {
+      "slug": "home",
+      "title": "01 首页 · 小组件总览",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/dashboard/main.js",
+        "user screenshot"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “01 首页 · 小组件总览”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nReconstruct the user-provided home composition. Top left navigation 首页 (selected), grid icon, folder icon; gear at far right. Two compact content rows. Upper row: Codex card at left with robot icon, 已完成 badge, GPT-6.2 Sol, 5h 额度 37%, quota bar, 3 小时后重置 and chevron; adjacent MAP card with header and chevron, two inset rows GPT / 6.1 Sol / 空闲 and Gemini / 3.8 Flash High / 空闲. Next, freestanding weather + clock block 多云 / 16:09 / ▼2° ▲12°. To its right a seven-column calendar heatmap with weekday initials S M T W T F S and current Wednesday marker. Lower row: 网络 card with 68%, usage bar, ↓1420 and ↑4600; wider telemetry card with four small ring gauges CPU 93%, GPU 47%, 内存 94%, 存储 77%; battery card 100%, full level bar, charging symbol and 0:00; five app shortcut tiles including App Store, music, plus, lightning and grid. Keep all elements within the same wide, shallow island; clock and calendar have no extra enclosing card.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "home-edit",
+      "title": "02 首页 · 编辑布局",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/dashboard/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “02 首页 · 编辑布局”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nSame home card arrangement as 首页. Above the grid show the edit toolbar 按住卡片拖动，松手保存位置; 一键换肤 with 玻璃, 霓虹, 黑金, 哑光 choices; 重置 and 完成. Each card has a small skin selector tag and remove button. Show one card being dragged, its placeholder, and 添加 slots at row ends. Preserve both upper and lower rows and live-looking sample widgets. This is the existing edit mode.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "widget-picker",
+      "title": "03 首页 · 组件仓库",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/dashboard/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “03 首页 · 组件仓库”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nThe home widget picker replaces the dashboard body. Header 组件仓库 · 选择要添加到顶排的组件 and 返回首页. A row of compact preview cards for available music, notes/AI, clock/weather and telemetry widgets, with widget name, one-line purpose, skin tag and 放入首页 button. Existing home navigation and gear remain. Show available component choices, not a separate marketplace website.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "app-launcher",
+      "title": "04 应用 · 启动器",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/app-launcher/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “04 应用 · 启动器”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader 应用 tab selected. Centered search field 搜索应用 with search icon and trailing search-more icon, expand button at the right. Below, installed Mac applications in exactly seven columns with app icon above truncated name; two or three rows as space allows. Include Finder, Safari, App Store, Terminal, Code, Codex, MAP, Music, Notes, Calendar, System Settings, Chrome, Preview and Photos. Pagination dots centered below. This is the compact island app launcher.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "app-launcher-fullscreen",
+      "title": "05 应用 · 全屏启动器",
+      "kind": "standalone",
+      "sources": [
+        "crates/nook/mods/app-launcher/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “05 应用 · 全屏启动器”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A macOS desktop presentation canvas 1440×900 showing the existing openNook native utility state described below, with proportional native dimensions and quiet surrounding desktop. \n\nSCREEN CONTENT AND STRUCTURE:\nExisting fullscreen launcher mode: a full-display app grid with centered search field near top, exit-fullscreen control at top right, seven columns of large installed application icons with labels, multiple roomy rows and centered pagination dots at the bottom. Preserve the launcher behavior and content of the compact version; surrounding display is the launcher surface.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "file-shelf",
+      "title": "06 文件暂存",
+      "kind": "island",
+      "sources": [
+        "crates/nook/src/file_shelf.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “06 文件暂存”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nFolder tab selected. A compact scrollable grid of file tiles approximately 100 native pixels wide, at most two visible rows: design.png thumbnail, 项目说明.pdf, 截图.png, notes.txt, Assets folder and archive.zip. Show one selected file with selection check. Footer left selected filename and 2.4 MB · 刚刚; right controls 预览, 移出, 拖走全部 6, 多选, plus and ellipsis. Include a small empty drop slot with 拖入文件，随时取用. Native temporary file shelf, preserving drag-and-drop affordances.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "codex",
+      "title": "07 Codex · 状态与额度",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/codex/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “07 Codex · 状态与额度”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nStandalone Codex module. Header robot icon Codex and 已完成 status. Second line 模型：GPT-6.2 Sol with ↻ 刷新额度 action. Two equal quota tiles side by side labeled 5 小时 and 每周, showing 37% and 72% remaining with horizontal bars and respective reset information. Below, up to three compact session rows showing openNook, UI polish and workspace review; statuses 运行中 · 打开 or 打开会话. Footer 更新于 16:09. Keep this a compact module panel.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "system-monitor",
+      "title": "08 系统 · 状态监控",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/system-monitor/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “08 系统 · 状态监控”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nBody heading 系统状态 with 每 5 秒更新 on the right. Three stacked gauge rows: 处理器 43% with detail 31% 用户 · 12% 系统; 内存 68% with detail 21.8 GB / 32 GB; 磁盘 77% 已用 with detail 230 GB 可用 / 1 TB 总量. Each has label, tabular percentage, detail and horizontal progress meter. Preserve the source module’s sparse native layout, distinct from home circular gauges.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "now-playing",
+      "title": "09 正在播放",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/now-playing/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “09 正在播放”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader Now Playing with music tab selected. One short horizontal music player: album artwork at left (72 native points), middle track title 夜空中最亮的星 and artist 逃跑计划 — 世界, slim timeline with 1:24 at left and 4:12 at right. Right-aligned previous, pause and next controls. A small audio level meter belongs to the native activity language. No playlist or extra controls beyond the existing module.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "weather",
+      "title": "10 天气",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/weather/main.js",
+        "assets/screens/weather.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “10 天气”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader Weather and selected weather icon. Single panoramic sky card. Left big 5° with Clear night · Berlin below and H 7° L 1°. Middle sky contains subtle stars and a crescent moon. Right narrow vertical column has WIND 8 km/h, HUMIDITY 80%, UV 0 with matching line icons. Reproduce the existing screenshot’s compact wide aspect ratio.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "world-clock",
+      "title": "11 世界时钟",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/world-clock/main.js",
+        "assets/screens/world-clock.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “11 世界时钟”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader World Clock and clock tab selected. Large wide dot-matrix world map filling the body, with clear day/night terminator. Pin and time labels at San Francisco 12:35, New York 15:35, London 20:35, Berlin 21:35 and Tokyo 05:35. Each label has city name followed by time in a small floating capsule. Berlin has a current-location pin. No additional city cards, lists or sidebars.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "iss",
+      "title": "12 国际空间站",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/iss/main.js",
+        "assets/screens/iss.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “12 国际空间站”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader ISS with station tab selected. Body is panoramic dot-matrix world map shared with World Clock, containing day/night terminator, dotted orbit path across continents, current ISS position marker and local-location dot. Under map a single metrics row with four groups: OVER 31.2° N, 125.6° E; ALTITUDE 420 km; SPEED 27,580 km/h; FROM YOU 1,230 km. Preserve the module map-and-metrics layout.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "timer",
+      "title": "13 计时器",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/timer/main.js",
+        "assets/screens/timer.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “13 计时器”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader Timer with timer tab selected. Left a large circular countdown ring containing 5:00 and small 5 min label. Right a two-row three-column grid of capsule presets 1 min, 3 min, 5 min (selected), 10 min, 25 min, 1 h. Bottom of preset area has −1 min and +1 min controls on left and Start with play icon on right. Match the existing idle-ready state and proportions.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "herdr",
+      "title": "14 Herdr · Agent 会话",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/herdr/main.js",
+        "assets/screens/herdr.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “14 Herdr · Agent 会话”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHerdr module shows a compact priority-sorted list of six coding-agent sessions. Each row: product icon, agent/project title, working directory or short context, then status pill and relative time. Include needs input, working, done and idle examples for real products Claude Code, Codex and Gemini CLI. A small Open Herdr action sits at bottom right. Respect the existing list’s compact rows and jump-to-session behavior.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "containers",
+      "title": "15 Containers · 容器管理",
+      "kind": "island",
+      "sources": [
+        "crates/nook/mods/containers/main.js"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “15 Containers · 容器管理”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A native macOS notch-attached expanded island, top-centered on a 1440×900 presentation canvas. The utility panel is approximately 1200 pixels wide at 2× scale and only as tall as its content, with a flat top and bottom corner silhouette from the project design system. Header: compact page icon tabs at the left, broad central camera exclusion gap, page name and a settings gear at right. Leave surrounding desktop quiet. All controls and sample content belong inside this utility. \n\nSCREEN CONTENT AND STRUCTURE:\nHeader Containers with runtime status and compact system control. Three container rows/cards for api-server, postgres and redis showing image, running/stopped status, CPU and memory meters, uptime and exposed ports. Running rows have stop icon; stopped rows have start icon. Include builder row as enabled by existing showBuilder prop. Keep the existing native container overview, rather than a full cloud management dashboard.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-widgets",
+      "title": "16 设置 · 小组件",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “16 设置 · 小组件”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 小组件. Category filter chips 全部小组件, 音乐 (汽水音乐), 笔记与 AI, 时钟与天气, 系统状态与电量, 常用应用. Above component catalog show currently active widget tags with their skin names and remove controls. Below show compact preview cards for Codex, MAP, 汽水音乐, 时钟/天气, 电池, 网络 and four system rings, with add/remove choices and skin selector. Include the island preview where the existing window shows it.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-general",
+      "title": "17 设置 · 通用",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “17 设置 · 通用”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 通用. Grouped setting rows: 灵动岛展开方式 picker (悬停预览), 悬停触发延迟 slider with 0.12 秒, 显示器 picker (刘海屏), 全屏时隐藏 switch on with its explanatory subtitle, 触感反馈 switch on, 登录时启动 switch. Second group 定位 contains 这台 Mac 的位置 and 自选地点 choices and a place search field.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-appearance",
+      "title": "18 设置 · 外观",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “18 设置 · 外观”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 外观. Theme selector with graphite selected and six built-in theme options. 灵动岛背景 picker includes existing liquid/glass and opaque modes. 顶部黑色渐变 slider shown for liquid mode; 展开宽度 slider at 600 点; 展开内容留白 slider at 16 点. A compact island preview illustrates appearance. Preserve grouped settings rather than a full-page theme gallery.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-system",
+      "title": "19 设置 · 系统状态",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “19 设置 · 系统状态”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 系统状态. Three informational grouped rows only: CPU 与内存监控 / 实时显示处理器占用率与系统内存使用比; 磁盘剩余容量 / 监控主分区可用存储空间与占用比例; 电池与充电状态 / 显示当前电池电量百分比、充电指示与健康状态. These source rows are descriptive, not editable controls. Keep the rest of the panel quiet.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-notes",
+      "title": "20 设置 · 笔记与剪贴板",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “20 设置 · 笔记与剪贴板”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 笔记与剪贴板. Two informational grouped rows only: 便签备忘录 / 在灵动岛常驻显示临时备忘与待办清单; 剪贴板历史记录 / 保存最近复制的文本与代码片段，支持快捷点击回填. Each has its source icon and description. This is the existing informational category, with no invented note editor or clipboard list.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-launchers",
+      "title": "21 设置 · 常用应用",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “21 设置 · 常用应用”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 常用应用. Two informational grouped rows: 常用应用启动抽屉 / 在灵动岛底部快捷启动终端、代码助手与音乐播放器; 应用图标顺序 / 支持在 dashboard 模块中自由排列与自定义. Preserve the source screen as an informational settings category without adding unsupported app-management controls.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-permissions",
+      "title": "22 设置 · 权限",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “22 设置 · 权限”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 权限. Three permission rows with icon, purpose text and current status/action: 系统音频录制 (根据正在播放的声音显示音量，不会录制或保存音频内容), 定位服务 (天气、世界时钟和国际空间站地图会使用你的位置，也可手动指定地点), 自动化 (控制 Apple Music 和 Spotify). Include 已允许 status and 打开系统设置 action where appropriate. Only show these actual three permissions.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-mods",
+      "title": "23 设置 · 模块管理",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “23 设置 · 模块管理”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 模块管理. A grouped list of all shipped modules: 首页, 应用, Codex, 系统, Now Playing, Weather, World Clock, ISS, Timer, Herdr, Containers. Each row has its icon, one-line description and visibility toggle; 首页 and 应用 on, remaining modules off, consistent with checked-in layout.json. Bottom buttons 打开模块文件夹 and 打开 AGENTS.md 指南.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-custom",
+      "title": "24 设置 · 自定义",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “24 设置 · 自定义”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 自定义. Introduction openNook 由小型脚本模块组成。描述你希望在刘海屏显示什么，然后交给编程助手来创建。 Large 96-pixel-high text field placeholder 例如：显示我未合并的 GitHub PR 和番茄钟. Actions 复制任务说明, coding assistant picker, and optional 在 Herdr 中用 Codex 启动. Below, 配置编程助手 grouped row with 开始配置. Preserve the actual native task handoff interface.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "settings-about",
+      "title": "25 设置 · 关于",
+      "kind": "settings",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “25 设置 · 关于”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A centered 880×640 native macOS settings window on a 1440×900 canvas. Top-left traffic lights; 190-pixel sidebar with openNook and exactly these navigation entries: 小组件, 通用, 外观, 系统状态, 笔记与剪贴板, 常用应用, 权限, 模块管理, 自定义, 关于. Highlight only the category named by this screen. Content area has the category heading and grouped native rows. Preserve the existing controls, descriptive rows and hierarchy. \n\nSCREEN CONTENT AND STRUCTURE:\nSelected category: 关于. A compact grouped list: openNook with current version shown as 2.0 alpha; 源代码 with github.com/prodBirdy/openNook and 打开 button; openNook 数据目录 with ~/.config/opennook and 显示 button. Keep the source screen restrained, with substantial unused content space.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "island-compact",
+      "title": "26 灵动岛 · 收起状态",
+      "kind": "standalone",
+      "sources": [
+        "crates/nook/src/island.rs",
+        "assets/screens/closed.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “26 灵动岛 · 收起状态”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A macOS desktop presentation canvas 1440×900 showing the existing openNook native utility state described below, with proportional native dimensions and quiet surrounding desktop. \n\nSCREEN CONTENT AND STRUCTURE:\nA native closed island attached to the top center of the Mac display, roughly 300–360 presentation pixels wide and 36–44 high. A broad central camera exclusion housing separates small leading agent/product glyph and trailing activity indicator. Show active Codex status and a small working count. Compact state has no expanded page body. Provide one faithful single state, not a collage of variants.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "island-hover",
+      "title": "27 灵动岛 · 悬停预览",
+      "kind": "standalone",
+      "sources": [
+        "crates/nook/src/island.rs",
+        "assets/screens/hover.png"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “27 灵动岛 · 悬停预览”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A macOS desktop presentation canvas 1440×900 showing the existing openNook native utility state described below, with proportional native dimensions and quiet surrounding desktop. \n\nSCREEN CONTENT AND STRUCTURE:\nA native top-center notch island in peek/hover state. Same camera exclusion housing and leading/trailing activity widgets as compact state, with a single extra detail line underneath: GPT-6.2 Sol · 已完成 · 5h 剩余 37%. The shallow preview is only slightly taller and wider than closed island. Represent the actual intermediate hover disclosure, not the full dashboard.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "onboarding-welcome",
+      "title": "28 首次启动 · 欢迎",
+      "kind": "standalone",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “28 首次启动 · 欢迎”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A macOS desktop presentation canvas 1440×900 showing the existing openNook native utility state described below, with proportional native dimensions and quiet surrounding desktop. \n\nSCREEN CONTENT AND STRUCTURE:\nCentered native openNook onboarding window 880×640, with traffic lights. Content centered in a 460-pixel column: 欢迎使用 openNook headline; text 用模块打造你的刘海屏。悬停可预览，点击或双指下滑可展开，左右滑动可切换页面。 Native primary button 继续 beneath. This first step has no settings sidebar.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    },
+    {
+      "slug": "onboarding-customize",
+      "title": "29 首次启动 · 自定义",
+      "kind": "standalone",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "prompt": "Reconstruct the existing openNook screen titled “29 首次启动 · 自定义”. Create exactly ONE screen, using this exact title.\n\nPLATFORM: DESKTOP native macOS utility represented in an editable screen.\n\nLAYOUT: A macOS desktop presentation canvas 1440×900 showing the existing openNook native utility state described below, with proportional native dimensions and quiet surrounding desktop. \n\nSCREEN CONTENT AND STRUCTURE:\nSecond onboarding step in the same 880×640 native window, centered 560-pixel content column. Headline 自定义你的灵动岛, explanatory custom-module text, 96-pixel task field, 复制任务说明 action, coding assistant picker, 配置编程助手 row and bottom-right 完成 button. No sidebar in onboarding; this is the existing second step.\n\nUse the attached project design system, including its detailed native layout rules. Preserve original Chinese interface copy and English product names. Use realistic static sample data where live content would appear. Faithfully document the existing interface and its state."
+    }
+  ]
+}

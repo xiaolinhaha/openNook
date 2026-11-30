@@ -1,0 +1,345 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Obsidian Pulse",
+                "styleGuidelines": "## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#0e84ff",
+                  "font": "INTER",
+                  "headlineFont": "INTER",
+                  "headlineFontFamily": "Inter",
+                  "labelFont": "PUBLIC_SANS",
+                  "labelFontFamily": "Public Sans",
+                  "namedColors": {
+                    "background": "#10131a",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2d3038",
+                    "inverse_primary": "#005db8",
+                    "inverse_surface": "#e0e2ec",
+                    "on_background": "#e0e2ec",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#002f64",
+                    "on_primary_container": "#002958",
+                    "on_primary_fixed": "#001b3e",
+                    "on_primary_fixed_variant": "#00458d",
+                    "on_secondary": "#07305f",
+                    "on_secondary_container": "#97b6ed",
+                    "on_secondary_fixed": "#001b3d",
+                    "on_secondary_fixed_variant": "#264777",
+                    "on_surface": "#e0e2ec",
+                    "on_surface_variant": "#c1c6d6",
+                    "on_tertiary": "#552000",
+                    "on_tertiary_container": "#4a1b00",
+                    "on_tertiary_fixed": "#341100",
+                    "on_tertiary_fixed_variant": "#793100",
+                    "outline": "#8b91a0",
+                    "outline_variant": "#414754",
+                    "primary": "#aac7ff",
+                    "primary_container": "#3e90ff",
+                    "primary_fixed": "#d6e3ff",
+                    "primary_fixed_dim": "#aac7ff",
+                    "secondary": "#a9c8ff",
+                    "secondary_container": "#264777",
+                    "secondary_fixed": "#d6e3ff",
+                    "secondary_fixed_dim": "#a9c8ff",
+                    "surface": "#10131a",
+                    "surface_bright": "#363941",
+                    "surface_container": "#1c2027",
+                    "surface_container_high": "#272a32",
+                    "surface_container_highest": "#31353d",
+                    "surface_container_low": "#181c23",
+                    "surface_container_lowest": "#0b0e15",
+                    "surface_dim": "#10131a",
+                    "surface_tint": "#aac7ff",
+                    "surface_variant": "#31353d",
+                    "tertiary": "#ffb691",
+                    "tertiary_container": "#eb6a12",
+                    "tertiary_fixed": "#ffdbcb",
+                    "tertiary_fixed_dim": "#ffb691"
+                  },
+                  "overrideNeutralColor": "#747780",
+                  "overridePrimaryColor": "#0e84ff",
+                  "overrideSecondaryColor": "#5978ab",
+                  "overrideTertiaryColor": "#dd6001",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "16px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Inter",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/18023689317531435698",
+              "version": "2"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/a6da90ae43c24ecd887c3d884178e432:download",
+              "mimeType": "text/html",
+              "name": "projects/7629676853865999007/files/a6da90ae43c24ecd887c3d884178e432"
+            },
+            "id": "1b29df8f3d0146daa2c55a4571647512",
+            "name": "projects/7629676853865999007/screens/1b29df8f3d0146daa2c55a4571647512",
+            "prompt": "Build the inner content for \"14 Herdr · Agent 会话\" (Herdr Agent Sessions).\n\nCONTEXT & DESIGN SYSTEM (Obsidian Pulse / openNook):\n- Deep dark palette: background #0b0e15 / #10131a / #181c23. High contrast text #f1f3f9, secondary text #8f95a3, subtle borders rgba(255,255,255,0.08).\n- Font: Inter / sans-serif with monospace accents for paths, git branches, and models.\n\nLAYOUT & STRUCTURE INSIDE HUD CONTAINER:\n- Compact priority-sorted list of six coding-agent sessions.\n- Top Sub-header / Filter strip inside panel:\n  - Left: Title \"Herdr · 活跃会话\" with count badge \"6 个会话\", quick filter pills: \"全部 (6)\", \"待处理 (2)\", \"运行中 (2)\", \"已就绪 (2)\"\n  - Right: Quick search input or shortcut hint \"⌘ K 过滤\", and \"刷新\" (Refresh) icon button.\n\n- Compact Priority-Sorted List of SIX Coding-Agent Sessions (each row is interactive with hover states, jump-to-session chevron, and sleek macOS styling):\n  1. Claude Code · 重构 Native Island 布局\n     - Icon: Anthropic / Claude warm orange/copper badge with sparkle/spark glyph\n     - Title: \"Claude Code\" · \"重构 Native Island 布局\"\n     - Subtext / Context: \"openNook/hud/src/island.tsx · claude-3-7-sonnet · 2 分钟前\"\n     - Status Pill: \"待处理输入\" (Needs Input) in amber/orange accent (#ff9f0a bg-opacity-20 text-[#ffb020] with pulsating amber dot). Action prompt pill: \"确认 3 个文件修改\"\n     - Right: Relative time \"刚刚\" and jump arrow button \"跳转 ⏎\"\n\n  2. Codex · 灵动岛上下文窗口与 Token 监控\n     - Icon: Codex robot/AI blue badge\n     - Title: \"Codex\" · \"Token 与配额遥测接口对接\"\n     - Subtext / Context: \"services/telemetry/codex_worker.go · gpt-6.2-sol · 8 分钟前\"\n     - Status Pill: \"运行中\" (Working / Running) in glowing emerald/cyan accent (#30d158 bg-opacity-20 text-[#30d158] with spinner or live pulse dot)\n     - Right: Relative time \"2分钟前\" and progress: \"执行单元测试 [4/7]\"\n\n  3. Gemini CLI · 多模态截图视觉回归比对\n     - Icon: Google Gemini sparkling star diamond badge (cyan/blue gradient)\n     - Title: \"Gemini CLI\" · \"桌面 HUD 视觉比对与暗黑模式适配\"\n     - Subtext / Context: \"scripts/visual-regression.py · gemini-2.5-pro · 14 分钟前\"\n     - Status Pill: \"运行中\" (Working) with subtle blue glow (#0a84ff bg-opacity-20 text-[#0a84ff])\n     - Right: Relative time \"5分钟前\" and tag: \"分析截图 diff 88%\"\n\n  4. Claude Code · 音频控制组件 CoreAudio 直通\n     - Icon: Claude badge\n     - Title: \"Claude Code\" · \"CoreAudio 低延迟流管道实现\"\n     - Subtext / Context: \"native/audio/coreaudio_driver.m · claude-3-7-sonnet · 28 分钟前\"\n     - Status Pill: \"待确认权限\" (Needs Input) in amber (#ff9f0a with alert dot)\n     - Right: Relative time \"12分钟前\" and button: \"授予终端权限\"\n\n  5. Codex · 快捷键守护进程与全局呼出\n     - Icon: Codex robot badge\n     - Title: \"Codex\" · \"全局 ⌥ + 空格 事件总线优化\"\n     - Subtext / Context: \"daemon/keybinding_listener.swift · gpt-6.2-sol · 1 小时前\"\n     - Status Pill: \"已完成\" (Done) in muted soft green (#30d158 text-opacity-80 with checkmark)\n     - Right: Relative time \"35分钟前\" and status: \"PR #142 已生成\"\n\n  6. Gemini CLI · 依赖包 SBOM 安全审计\n     - Icon: Gemini badge\n     - Title: \"Gemini CLI\" · \"第三方 Cargo 与 NPM 依赖漏洞扫描\"\n     - Subtext / Context: \"ci/security-audit.yml · gemini-2.5-flash · 3 小时前\"\n     - Status Pill: \"就绪/闲置\" (Idle) in subtle muted slate (#6b7280 with pause dot)\n     - Right: Relative time \"1小时前\" and status: \"0 高危风险 · 待命\"\n\n- Bottom Control Bar / Footer inside the HUD:\n  - Left: Status summary \"4 个 Agent 在线 · 2 个任务等待介入\"\n  - Right: A prominent yet compact \"打开 Herdr\" (Open Herdr) action button with external/app launch icon and keyboard hint \"⌥ H\".\n\nEnsure tight spacing, sleek macOS dark mode glassmorphism (surface colors, subtle backdrop blur, 1px border highlights), and fidelity to openNook's existing desktop utility HUD design. All copy in authentic Chinese with product names in English.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/c3dfb0d098da4b30af695cb945c5f57a:download",
+              "name": "projects/7629676853865999007/files/c3dfb0d098da4b30af695cb945c5f57a"
+            },
+            "theme": {
+              "bodyFont": "INTER",
+              "bodyFontFamily": "Inter",
+              "colorMode": "DARK",
+              "colorVariant": "FIDELITY",
+              "customColor": "#0e84ff",
+              "font": "INTER",
+              "headlineFont": "INTER",
+              "headlineFontFamily": "Inter",
+              "labelFont": "PUBLIC_SANS",
+              "labelFontFamily": "Public Sans",
+              "namedColors": {
+                "background": "#10131a",
+                "error": "#ffb4ab",
+                "error_container": "#93000a",
+                "inverse_on_surface": "#2d3038",
+                "inverse_primary": "#005db8",
+                "inverse_surface": "#e0e2ec",
+                "on_background": "#e0e2ec",
+                "on_error": "#690005",
+                "on_error_container": "#ffdad6",
+                "on_primary": "#002f64",
+                "on_primary_container": "#002958",
+                "on_primary_fixed": "#001b3e",
+                "on_primary_fixed_variant": "#00458d",
+                "on_secondary": "#07305f",
+                "on_secondary_container": "#97b6ed",
+                "on_secondary_fixed": "#001b3d",
+                "on_secondary_fixed_variant": "#264777",
+                "on_surface": "#e0e2ec",
+                "on_surface_variant": "#c1c6d6",
+                "on_tertiary": "#552000",
+                "on_tertiary_container": "#4a1b00",
+                "on_tertiary_fixed": "#341100",
+                "on_tertiary_fixed_variant": "#793100",
+                "outline": "#8b91a0",
+                "outline_variant": "#414754",
+                "primary": "#aac7ff",
+                "primary_container": "#3e90ff",
+                "primary_fixed": "#d6e3ff",
+                "primary_fixed_dim": "#aac7ff",
+                "secondary": "#a9c8ff",
+                "secondary_container": "#264777",
+                "secondary_fixed": "#d6e3ff",
+                "secondary_fixed_dim": "#a9c8ff",
+                "surface": "#10131a",
+                "surface_bright": "#363941",
+                "surface_container": "#1c2027",
+                "surface_container_high": "#272a32",
+                "surface_container_highest": "#31353d",
+                "surface_container_low": "#181c23",
+                "surface_container_lowest": "#0b0e15",
+                "surface_dim": "#10131a",
+                "surface_tint": "#aac7ff",
+                "surface_variant": "#31353d",
+                "tertiary": "#ffb691",
+                "tertiary_container": "#eb6a12",
+                "tertiary_fixed": "#ffdbcb",
+                "tertiary_fixed_dim": "#ffb691"
+              },
+              "overrideNeutralColor": "#747780",
+              "overridePrimaryColor": "#0e84ff",
+              "overrideSecondaryColor": "#5978ab",
+              "overrideTertiaryColor": "#dd6001",
+              "roundness": "ROUND_EIGHT",
+              "spacing": {
+                "gutter": "1rem",
+                "margin": "1.5rem",
+                "space-lg": "1.5rem",
+                "space-md": "1rem",
+                "space-sm": "0.5rem",
+                "space-xl": "2rem",
+                "space-xs": "0.25rem"
+              },
+              "spacingScale": 2,
+              "typography": {
+                "body-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "16px",
+                  "fontWeight": "400",
+                  "lineHeight": "24px"
+                },
+                "body-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px"
+                },
+                "body-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "16px"
+                },
+                "headline-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "36px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.02em",
+                  "lineHeight": "44px"
+                },
+                "headline-lg-mobile": {
+                  "fontFamily": "Inter",
+                  "fontSize": "28px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.015em",
+                  "lineHeight": "36px"
+                },
+                "headline-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "24px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "32px"
+                },
+                "headline-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "20px",
+                  "fontWeight": "600",
+                  "lineHeight": "28px"
+                },
+                "label-lg": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.01em",
+                  "lineHeight": "20px"
+                },
+                "label-md": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "12px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.02em",
+                  "lineHeight": "16px"
+                },
+                "label-sm": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "11px",
+                  "fontWeight": "500",
+                  "letterSpacing": "0.03em",
+                  "lineHeight": "14px"
+                }
+              }
+            },
+            "title": "14 Herdr · Agent 会话",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "已成功重构并生成 openNook 系统的「14 Herdr · Agent 会话」屏幕：\n\n### 设计实现细节与亮点：\n1. **灵动岛 HUD 宿主结构 (Native Expanded Island)**：\n   - 顶部吸附式原生 macOS 灵动岛 HUD 造型，尺寸为双倍渲染宽度（约 1200px），顶部与屏幕边框平齐，中间预留宽幅前置摄像头避让凹口及状态脉冲点。\n   - 左侧集成极简紧凑页面图标切换标签（首页、应用网格、文件暂存、HUD/Herdr 会话），右侧为页面标题 `14 Herdr · Agent 会话` 与系统齿轮偏好设置按钮。\n\n2. **Herdr 编码 Agent 任务流会话列表 (6 个会话)**：\n   - 包含真实的开发工具产品：**Claude Code**、**Codex** 和 **Gemini CLI**，覆盖真实开发任务（如 Native Island 布局重构、Token 遥测接口对接、截图视觉比对、CoreAudio 流管道、快捷键守护进程及安全审计）。\n   - 覆盖全部要求的会话状态类型：\n     - **待处理 (Needs Input)**：如 *Claude Code · 重构 Native Island 布局*（带琥珀色 `待处理输入` 状态与 `确认 3 个文件修改` 操作）。\n     - **运行中 (Working)**：如 *Codex · Token 与配额遥测接口*（带翠绿脉冲高亮与单元测试进度 `[4/7]`）、*Gemini CLI · 视觉比对*（分析截图 diff 88%）。\n     - **已就绪 / 闲置 (Idle)**：如 *Gemini CLI · 依赖漏洞扫描*（待命）。\n     - **已完成 (Done)**：如 *Codex · 全局 ⌥ + 空格 事件总线*（PR 已生成）。\n   - 每行均呈现产品图标、项目上下文/代码路径、对应模型与相对时间，并配备跳转进入会话的快捷交互按钮。\n\n3. **底部全局动作与状态遥测**：\n   - 底部指示当前「4 个 Agent 在线 · 2 个任务等待介入」状态，以及右下角的快捷呼出动作「打开 Herdr (⌥ H)」。\n   - 严格遵循 Obsidian Pulse 深色模式规范（`#10131a`、`#181c23` 背景配微光描边与高对比度排版），保持桌面画布宁静整洁。"
+    },
+    {
+      "suggestion": "添加会话详情展开侧边抽屉或浮层"
+    },
+    {
+      "suggestion": "为各 Agent 任务增加一键批量批准与终止按钮"
+    },
+    {
+      "suggestion": "调整状态筛选标签与排序规则（按时间或按优先级）"
+    }
+  ],
+  "projectId": "7629676853865999007",
+  "sessionId": "16990172680629406334"
+}

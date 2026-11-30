@@ -1,7 +1,9 @@
 use crate::island::Island;
+use crate::platform::WatermarkInputEvent;
 use rune::tok::TextStyle;
 use rune::{
-    Color, Cursor, DragItem, DragOutcome, El, PopupItem, PopupMenu, Tx, col, el, icon, row, text,
+    Color, Cursor, DragItem, DragOutcome, El, PopupItem, PopupMenu, TextEdit, Tx, col, el, icon,
+    row, text,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -25,12 +27,63 @@ enum Sort {
     Name,
 }
 
+#[derive(Clone, Copy, Default, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+enum CompressFormat {
+    #[default]
+    Auto,
+    Png,
+    Jpg,
+    Webp,
+}
+
+impl CompressFormat {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Auto => "自动",
+            Self::Png => "PNG",
+            Self::Jpg => "JPG",
+            Self::Webp => "WebP",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Default, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+enum CompressQuality {
+    Lossless,
+    High,
+    #[default]
+    Standard,
+    Compact,
+}
+
+impl CompressQuality {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Lossless => "无损",
+            Self::High => "高清",
+            Self::Standard => "标准",
+            Self::Compact => "极小",
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ToolPanel {
+    Compress,
+    Watermark,
+}
+
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Document {
     entries: Vec<Entry>,
     sort: Sort,
     remove_after_drag: bool,
+    compress_format: CompressFormat,
+    compress_quality: CompressQuality,
+    watermark_text: String,
 }
 
 #[derive(Deserialize)]
@@ -48,6 +101,9 @@ pub struct Shelf {
     dragging: Vec<PathBuf>,
     hovered: Option<PathBuf>,
     menu_anchor: (f32, f32),
+    panel: Option<ToolPanel>,
+    watermark_edit: TextEdit,
+    notice: Option<String>,
     error: Option<String>,
 }
 
@@ -144,6 +200,42 @@ impl Shelf {
             })
             .map(|entry| entry.path.clone())
             .collect()
+    }
+
+    pub fn keeps_open(&self) -> bool {
+        self.panel.is_some()
+    }
+
+    pub fn watermark_panel_open(&self) -> bool {
+        self.panel == Some(ToolPanel::Watermark)
+    }
+
+    pub fn current_watermark_input(&self) -> String {
+        self.watermark_edit.text.clone()
+    }
+
+    pub fn blur(&mut self) {
+        if self.panel == Some(ToolPanel::Watermark) {
+            self.panel = None;
+        }
+    }
+
+    pub fn handle_watermark_event(island: &mut Island, ev: WatermarkInputEvent, tx: &mut Tx) {
+        match ev {
+            WatermarkInputEvent::Changed(value) => {
+                island.file_shelf.watermark_edit = TextEdit::new(&value);
+            }
+            WatermarkInputEvent::Submit(value) => {
+                island.file_shelf.watermark_edit = TextEdit::new(&value);
+                let paths: Vec<_> = island.file_shelf.selected.iter().cloned().collect();
+                act(island, "save-and-watermark", &paths, tx);
+            }
+            WatermarkInputEvent::Cancel => {
+                island.file_shelf.panel = None;
+                tx.blur();
+                island.field_left(tx);
+            }
+        }
     }
 
     fn finish_drag(&mut self, outcome: DragOutcome) {
@@ -447,8 +539,21 @@ fn footer(island: &Island) -> El {
         info = info.child(text(label).font(TextStyle::new(11.0, 500.0)).color(muted));
     }
     let mut bar = row().w_full().h(38.0).gap(5.0).items_center().child(info);
+    let selected_vec: Vec<_> = shelf.selected.iter().cloned().collect();
+    let has_image = selected_vec.iter().any(|p| p.exists() && is_image(p));
     if shelf.selected.len() == 1 && shelf.selected.first().is_some_and(|path| path.exists()) {
         bar = bar.child(action_button(island, "preview", "eye", "预览"));
+    }
+    if has_image {
+        bar = bar
+            .child(action_button(
+                island,
+                "image-compress",
+                "arrow-down-to-line",
+                "压图",
+            ))
+            .child(action_button(island, "watermark", "sparkle", "水印"))
+            .child(action_button(island, "watermark-settings", "pencil", ""));
     }
     if !shelf.selected.is_empty() {
         bar = bar.child(action_button(island, "remove", "xmark", "移出"));
@@ -557,6 +662,16 @@ pub fn island_view(island: &Island, width: f32) -> El {
                 .child(grid.key("file-shelf/list#content")),
         )
         .child(footer(island));
+    if let Some(panel_el) = tool_panel_view(island) {
+        page = page.child(panel_el);
+    }
+    if let Some(notice) = &shelf.notice {
+        page = page.child(
+            text(notice.clone())
+                .font(TextStyle::new(11.0, 500.0))
+                .color(island.theme.color("green")),
+        );
+    }
     if let Some(error) = &shelf.error {
         page = page.child(
             text(error.clone())
@@ -565,6 +680,255 @@ pub fn island_view(island: &Island, width: f32) -> El {
         );
     }
     page
+}
+
+fn chip_pill(
+    island: &Island,
+    key: &str,
+    label_text: &str,
+    active: bool,
+    on_click: fn(&mut Island),
+) -> El {
+    let fg = if active {
+        Color::WHITE
+    } else {
+        island.theme.color("muted")
+    };
+    let bg = if active {
+        island.theme.color("accent")
+    } else {
+        island.theme.color("raised")
+    };
+    row()
+        .key(key)
+        .h(22.0)
+        .px(7.0)
+        .items_center()
+        .radius(6.5)
+        .fill(bg)
+        .cursor(Cursor::Pointer)
+        .child(text(label_text).font(TextStyle::new(10.5, 500.0)).color(fg))
+        .on_press(on_click)
+}
+
+fn tool_panel_view(island: &Island) -> Option<El> {
+    let shelf = &island.file_shelf;
+    let fg = island.theme.color("fg");
+    let muted = island.theme.color("muted");
+    let accent = island.theme.color("accent");
+    let surface = island.theme.color("surface");
+    let raised = island.theme.color("raised");
+
+    match shelf.panel? {
+        ToolPanel::Compress => {
+            let fmt = shelf.document.compress_format;
+            let qual = shelf.document.compress_quality;
+            let formats = row()
+                .gap(4.0)
+                .items_center()
+                .child(text("格式").font(TextStyle::new(10.5, 500.0)).color(muted))
+                .child(chip_pill(
+                    island,
+                    "shelf/fmt/auto",
+                    "自动",
+                    fmt == CompressFormat::Auto,
+                    |s| {
+                        s.file_shelf.set_compress_format(CompressFormat::Auto);
+                    },
+                ))
+                .child(chip_pill(
+                    island,
+                    "shelf/fmt/png",
+                    "PNG",
+                    fmt == CompressFormat::Png,
+                    |s| {
+                        s.file_shelf.set_compress_format(CompressFormat::Png);
+                    },
+                ))
+                .child(chip_pill(
+                    island,
+                    "shelf/fmt/jpg",
+                    "JPG",
+                    fmt == CompressFormat::Jpg,
+                    |s| {
+                        s.file_shelf.set_compress_format(CompressFormat::Jpg);
+                    },
+                ))
+                .child(chip_pill(
+                    island,
+                    "shelf/fmt/webp",
+                    "WebP",
+                    fmt == CompressFormat::Webp,
+                    |s| {
+                        s.file_shelf.set_compress_format(CompressFormat::Webp);
+                    },
+                ));
+
+            let qualities = row()
+                .gap(4.0)
+                .items_center()
+                .child(text("画质").font(TextStyle::new(10.5, 500.0)).color(muted))
+                .child(chip_pill(
+                    island,
+                    "shelf/q/lossless",
+                    "无损",
+                    qual == CompressQuality::Lossless,
+                    |s| {
+                        s.file_shelf.set_compress_quality(CompressQuality::Lossless);
+                    },
+                ))
+                .child(chip_pill(
+                    island,
+                    "shelf/q/high",
+                    "高清",
+                    qual == CompressQuality::High,
+                    |s| {
+                        s.file_shelf.set_compress_quality(CompressQuality::High);
+                    },
+                ))
+                .child(chip_pill(
+                    island,
+                    "shelf/q/standard",
+                    "标准",
+                    qual == CompressQuality::Standard,
+                    |s| {
+                        s.file_shelf.set_compress_quality(CompressQuality::Standard);
+                    },
+                ))
+                .child(chip_pill(
+                    island,
+                    "shelf/q/compact",
+                    "极小",
+                    qual == CompressQuality::Compact,
+                    |s| {
+                        s.file_shelf.set_compress_quality(CompressQuality::Compact);
+                    },
+                ));
+
+            let run_btn = row()
+                .key("shelf/compress/run")
+                .h(24.0)
+                .px(9.0)
+                .items_center()
+                .radius(7.0)
+                .fill(accent)
+                .cursor(Cursor::Pointer)
+                .child(text("开始压缩").font(TextStyle::new(10.5, 600.0)).color(Color::WHITE))
+                .on_press_tx(|s: &mut Island, tx| {
+                    let paths: Vec<_> = s.file_shelf.selected.iter().cloned().collect();
+                    act(s, "run-image-compress", &paths, tx);
+                });
+
+            let close_btn = row()
+                .key("shelf/panel/close")
+                .size(22.0, 22.0)
+                .center()
+                .radius(6.0)
+                .hover(raised)
+                .cursor(Cursor::Pointer)
+                .child(glyph("x", 11.0, muted))
+                .on_press(|s: &mut Island| {
+                    s.file_shelf.panel = None;
+                });
+
+            Some(
+                col()
+                    .key("shelf/panel/compress")
+                    .w_full()
+                    .gap(6.0)
+                    .px(10.0)
+                    .py(8.0)
+                    .radius(10.0)
+                    .fill(surface)
+                    .child(
+                        row()
+                            .w_full()
+                            .items_center()
+                            .gap(8.0)
+                            .child(formats)
+                            .child(el().grow(1.0))
+                            .child(run_btn)
+                            .child(close_btn),
+                    )
+                    .child(qualities),
+            )
+        }
+        ToolPanel::Watermark => {
+            // Native AppKit NSTextField is positioned over `shelf/watermark-input` so macOS
+            // Chinese/Pinyin IME works inside the non-activating overlay panel.
+            let input_slot = el()
+                .key("shelf/watermark-input")
+                .grow(1.0)
+                .h(26.0)
+                .radius(7.0)
+                .fill(raised)
+                .border(1.0, accent.alpha(0.55))
+                .cursor(Cursor::Text)
+                .on_press(|s: &mut Island| {
+                    if let Some(win) = s.window_number {
+                        crate::platform::focus_watermark_field(win);
+                    }
+                });
+
+            let save_btn = row()
+                .key("shelf/wm/save")
+                .h(26.0)
+                .px(8.0)
+                .items_center()
+                .radius(7.0)
+                .fill(raised)
+                .cursor(Cursor::Pointer)
+                .child(text("保存").font(TextStyle::new(10.5, 500.0)).color(fg))
+                .on_press_tx(|s: &mut Island, tx| {
+                    act(s, "save-watermark", &[], tx);
+                });
+
+            let apply_btn = row()
+                .key("shelf/wm/apply")
+                .h(26.0)
+                .px(9.0)
+                .items_center()
+                .radius(7.0)
+                .fill(accent)
+                .cursor(Cursor::Pointer)
+                .child(text("立即加水印").font(TextStyle::new(10.5, 600.0)).color(Color::WHITE))
+                .on_press_tx(|s: &mut Island, tx| {
+                    let paths: Vec<_> = s.file_shelf.selected.iter().cloned().collect();
+                    act(s, "save-and-watermark", &paths, tx);
+                });
+
+            let close_btn = row()
+                .key("shelf/panel/close")
+                .size(22.0, 22.0)
+                .center()
+                .radius(6.0)
+                .hover(raised)
+                .cursor(Cursor::Pointer)
+                .child(glyph("x", 11.0, muted))
+                .on_press_tx(|s: &mut Island, tx| {
+                    s.file_shelf.panel = None;
+                    tx.blur();
+                    s.field_left(tx);
+                });
+
+            Some(
+                row()
+                    .key("shelf/panel/watermark")
+                    .w_full()
+                    .gap(6.0)
+                    .px(10.0)
+                    .py(7.0)
+                    .radius(10.0)
+                    .fill(surface)
+                    .items_center()
+                    .child(text("水印").font(TextStyle::new(10.5, 500.0)).color(muted))
+                    .child(input_slot)
+                    .child(save_btn)
+                    .child(apply_btn)
+                    .child(close_btn),
+            )
+        }
+    }
 }
 
 fn file_size(bytes: u64) -> String {
@@ -611,6 +975,8 @@ fn menu(island: &mut Island, at: (f32, f32), tx: &mut Tx) {
             .entries
             .iter()
             .any(|entry| entry.path == paths[0] && entry.pinned);
+    let all_exist = !paths.is_empty() && paths.iter().all(|path| path.exists());
+    let has_image = paths.iter().any(|path| path.exists() && is_image(path));
     let menu = PopupMenu::new()
         .item(
             PopupItem::new("open", "打开")
@@ -629,22 +995,38 @@ fn menu(island: &mut Island, at: (f32, f32), tx: &mut Tx) {
         )
         .item(
             PopupItem::new("airdrop", "隔空投送")
-                .enabled(paths.iter().all(|path| path.exists()) && !paths.is_empty())
+                .enabled(all_exist)
                 .symbol("airdrop"),
         )
         .item(
             PopupItem::new("share", "分享…")
-                .enabled(paths.iter().all(|path| path.exists()) && !paths.is_empty())
+                .enabled(all_exist)
                 .symbol("square.and.arrow.up"),
         )
         .item(
             PopupItem::new("copy-files", "拷贝文件")
-                .enabled(paths.iter().all(|path| path.exists()) && !paths.is_empty())
+                .enabled(all_exist)
                 .symbol("doc.on.doc"),
         )
         .item(
-            PopupItem::new("compress", "压缩")
-                .enabled(paths.iter().all(|path| path.exists()) && !paths.is_empty())
+            PopupItem::new("image-compress", "图片压缩（可选格式/画质）…")
+                .enabled(has_image)
+                .symbol("arrow.down.circle"),
+        )
+        .item(
+            PopupItem::new("run-image-compress", "按当前设置快速压缩")
+                .enabled(has_image)
+                .symbol("bolt"),
+        )
+        .item(
+            PopupItem::new("watermark", "一键打水印")
+                .enabled(has_image)
+                .symbol("wand.and.stars"),
+        )
+        .item(PopupItem::new("watermark-settings", "自定义水印文案…").symbol("pencil"))
+        .item(
+            PopupItem::new("compress", "打包为 ZIP")
+                .enabled(all_exist)
                 .symbol("document.zip"),
         )
         .item(
@@ -663,6 +1045,11 @@ fn menu(island: &mut Island, at: (f32, f32), tx: &mut Tx) {
             PopupItem::new("remove", "移出暂存")
                 .enabled(!paths.is_empty())
                 .symbol("minus.circle"),
+        )
+        .item(
+            PopupItem::new("trash", "删除原文件 (移至废纸篓)")
+                .enabled(all_exist)
+                .symbol("trash"),
         )
         .separator()
         .item(PopupItem::new("select-all", "全选").enabled(!shelf.document.entries.is_empty()))
@@ -689,6 +1076,8 @@ fn menu(island: &mut Island, at: (f32, f32), tx: &mut Tx) {
 }
 
 fn act(island: &mut Island, action: &str, paths: &[PathBuf], tx: &mut Tx) {
+    island.file_shelf.notice = None;
+    island.file_shelf.error = None;
     let first = paths
         .first()
         .map(|path| path.to_string_lossy().into_owned());
@@ -699,7 +1088,105 @@ fn act(island: &mut Island, action: &str, paths: &[PathBuf], tx: &mut Tx) {
         "airdrop" => Some(native_file_action("airdrop", paths)),
         "share" => Some(native_file_action("share", paths)),
         "copy-files" => Some(native_file_action("copy", paths)),
-        "compress" => Some(compress(paths)),
+        "image-compress" => {
+            island.file_shelf.panel = if island.file_shelf.panel == Some(ToolPanel::Compress) {
+                None
+            } else {
+                Some(ToolPanel::Compress)
+            };
+            None
+        }
+        "run-image-compress" => {
+            let fmt = island.file_shelf.document.compress_format;
+            let qual = island.file_shelf.document.compress_quality;
+            match compress_images(paths, fmt, qual) {
+                Ok((outputs, before, after)) => {
+                    island.file_shelf.panel = None;
+                    island.file_shelf.add(&outputs);
+                    let tag = format!("{} · {}", fmt.label(), qual.label());
+                    island.file_shelf.notice = Some(if outputs.len() == 1 {
+                        format!("已压缩 ({tag})：{} → {}", file_size(before), file_size(after))
+                    } else {
+                        format!(
+                            "已压缩 {} 张 ({tag})：{} → {}",
+                            outputs.len(),
+                            file_size(before),
+                            file_size(after)
+                        )
+                    });
+                    None
+                }
+                Err(e) => Some(Err(e)),
+            }
+        }
+        "watermark" => {
+            let custom = island
+                .file_shelf
+                .effective_watermark(&island.layout.island.watermark_text);
+            match watermark_images(paths, &custom) {
+                Ok(outputs) => {
+                    island.file_shelf.add(&outputs);
+                    island.file_shelf.notice = Some(if outputs.len() == 1 {
+                        format!("已加水印：{}", name(&outputs[0]))
+                    } else {
+                        format!("已加水印 {} 张图片", outputs.len())
+                    });
+                    None
+                }
+                Err(e) => Some(Err(e)),
+            }
+        }
+        "watermark-settings" => {
+            let cur = island
+                .file_shelf
+                .effective_watermark(&island.layout.island.watermark_text);
+            island.file_shelf.watermark_edit = TextEdit::new(&cur);
+            island.file_shelf.panel = Some(ToolPanel::Watermark);
+            if let Some(win) = island.window_number {
+                crate::platform::focus_watermark_field(win);
+            }
+            None
+        }
+        "save-watermark" | "save-and-watermark" => {
+            let text_val = island.file_shelf.watermark_edit.text.trim().to_owned();
+            island.file_shelf.set_watermark_text(text_val.clone());
+            island.layout.island.watermark_text = text_val.clone();
+            let _ = crate::home::patch_layout(&serde_json::json!({
+                "island": { "watermarkText": text_val }
+            }));
+            island.file_shelf.panel = None;
+            tx.blur();
+            island.field_left(tx);
+            if action == "save-and-watermark" {
+                match watermark_images(paths, &text_val) {
+                    Ok(outputs) => {
+                        island.file_shelf.add(&outputs);
+                        island.file_shelf.notice = Some(if outputs.len() == 1 {
+                            format!("已加水印：{}", name(&outputs[0]))
+                        } else {
+                            format!("已加水印 {} 张图片", outputs.len())
+                        });
+                        None
+                    }
+                    Err(e) => Some(Err(e)),
+                }
+            } else {
+                island.file_shelf.notice = Some(if text_val.is_empty() {
+                    "水印文案已恢复默认（带当天日期）".into()
+                } else {
+                    format!("水印文案已保存：{text_val}")
+                });
+                None
+            }
+        }
+        "compress" => match compress(paths) {
+            Ok(output) => {
+                island.file_shelf.add(std::slice::from_ref(&output));
+                island.file_shelf.notice = Some(format!("已打包：{}", name(&output)));
+                None
+            }
+            Err(e) => Some(Err(e)),
+        },
         "copy-path" => {
             tx.copy(
                 paths
@@ -723,6 +1210,31 @@ fn act(island: &mut Island, action: &str, paths: &[PathBuf], tx: &mut Tx) {
         "remove" => {
             island.file_shelf.remove(paths);
             None
+        }
+        "trash" => {
+            let mut trashed = Vec::new();
+            let mut err = None;
+            for path in paths {
+                if !path.exists() {
+                    continue;
+                }
+                match trash_file(path) {
+                    Ok(_) => trashed.push(path.clone()),
+                    Err(e) => {
+                        err = Some(e);
+                        break;
+                    }
+                }
+            }
+            if !trashed.is_empty() {
+                island.file_shelf.remove(&trashed);
+                island.file_shelf.notice = Some(if trashed.len() == 1 {
+                    format!("已移至废纸篓：{}", name(&trashed[0]))
+                } else {
+                    format!("已将 {} 个项目移至废纸篓", trashed.len())
+                });
+            }
+            err.map(Err)
         }
         "select-all" => {
             island.file_shelf.selected = island
@@ -797,7 +1309,419 @@ fn act(island: &mut Island, action: &str, paths: &[PathBuf], tx: &mut Tx) {
     }
 }
 
-fn compress(paths: &[PathBuf]) -> Result<(), String> {
+fn is_image(path: &Path) -> bool {
+    let Some(ext) = path.extension().and_then(|e| e.to_str()) else {
+        return false;
+    };
+    matches!(
+        ext.to_ascii_lowercase().as_str(),
+        "png" | "jpg" | "jpeg" | "webp" | "heic" | "heif" | "bmp" | "tif" | "tiff" | "gif"
+    )
+}
+
+fn unique_output_path(dir: &Path, stem: &str, suffix_tag: &str, ext: &str) -> PathBuf {
+    let mut out = dir.join(format!("{stem}{suffix_tag}.{ext}"));
+    let mut index = 2usize;
+    while out.exists() {
+        out = dir.join(format!("{stem}{suffix_tag}_{index}.{ext}"));
+        index += 1;
+    }
+    out
+}
+
+fn load_image(path: &Path) -> Result<image::DynamicImage, String> {
+    match image::open(path) {
+        Ok(img) => Ok(img),
+        Err(orig_err) => {
+            #[cfg(target_os = "macos")]
+            {
+                let tmp = std::env::temp_dir().join(format!(
+                    "opennook-decode-{}-{}.png",
+                    std::process::id(),
+                    now()
+                ));
+                let ok = std::process::Command::new("/usr/bin/sips")
+                    .args(["-s", "format", "png"])
+                    .arg(path)
+                    .arg("--out")
+                    .arg(&tmp)
+                    .stdout(std::process::Stdio::null())
+                    .stderr(std::process::Stdio::null())
+                    .status()
+                    .is_ok_and(|s| s.success());
+                let res = if ok {
+                    image::open(&tmp).map_err(|e| e.to_string())
+                } else {
+                    Err(orig_err.to_string())
+                };
+                let _ = std::fs::remove_file(&tmp);
+                res
+            }
+            #[cfg(not(target_os = "macos"))]
+            Err(orig_err.to_string())
+        }
+    }
+}
+
+fn flatten_on_white(img: &image::DynamicImage) -> image::RgbImage {
+    let rgba = img.to_rgba8();
+    let (w, h) = rgba.dimensions();
+    let mut out = image::RgbImage::new(w, h);
+    for (x, y, px) in rgba.enumerate_pixels() {
+        let [r, g, b, a] = px.0;
+        let alpha = a as u16;
+        let inv = 255 - alpha;
+        let mr = ((r as u16 * alpha + 255 * inv) / 255) as u8;
+        let mg = ((g as u16 * alpha + 255 * inv) / 255) as u8;
+        let mb = ((b as u16 * alpha + 255 * inv) / 255) as u8;
+        out.put_pixel(x, y, image::Rgb([mr, mg, mb]));
+    }
+    out
+}
+
+fn encode_jpeg(rgb: &image::RgbImage, quality: u8) -> Result<Vec<u8>, String> {
+    let mut buf = Vec::new();
+    let mut enc = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut buf, quality);
+    enc.encode_image(rgb).map_err(|e| e.to_string())?;
+    Ok(buf)
+}
+
+impl Shelf {
+    fn set_compress_format(&mut self, fmt: CompressFormat) {
+        self.document.compress_format = fmt;
+        persist(self);
+    }
+
+    fn set_compress_quality(&mut self, quality: CompressQuality) {
+        self.document.compress_quality = quality;
+        persist(self);
+    }
+
+    fn set_watermark_text(&mut self, val: String) {
+        self.document.watermark_text = val;
+        persist(self);
+    }
+
+    fn effective_watermark(&self, fallback: &str) -> String {
+        if !self.document.watermark_text.trim().is_empty() {
+            self.document.watermark_text.clone()
+        } else {
+            fallback.to_owned()
+        }
+    }
+}
+
+fn has_transparent_pixels(img: &image::DynamicImage) -> bool {
+    img.to_rgba8().pixels().any(|px| px.0[3] < 255)
+}
+
+fn quantize_channel_step(img: &image::RgbaImage, rgb_step: u8, alpha_step: u8) -> image::RgbaImage {
+    let mut out = img.clone();
+    let rs = rgb_step.max(1) as u16;
+    let al = alpha_step.max(1) as u16;
+    for px in out.pixels_mut() {
+        for c in 0..3 {
+            let v = px.0[c] as u16;
+            px.0[c] = (((v + rs / 2) / rs) * rs).min(255) as u8;
+        }
+        let a = px.0[3] as u16;
+        if a > 0 && a < 255 {
+            px.0[3] = (((a + al / 2) / al) * al).min(255) as u8;
+        }
+    }
+    out
+}
+
+fn resize_if_larger(img: &image::DynamicImage, max_edge: u32) -> image::DynamicImage {
+    let cur = img.width().max(img.height());
+    if cur > max_edge {
+        let scale = max_edge as f32 / cur as f32;
+        let nw = (img.width() as f32 * scale).round().max(1.0) as u32;
+        let nh = (img.height() as f32 * scale).round().max(1.0) as u32;
+        img.resize_exact(nw, nh, image::imageops::FilterType::Lanczos3)
+    } else {
+        img.clone()
+    }
+}
+
+fn encode_png(img: &image::DynamicImage, quality: CompressQuality) -> Result<Vec<u8>, String> {
+    use image::codecs::png::{CompressionType, FilterType, PngEncoder};
+    use image::ImageEncoder;
+    let work = match quality {
+        CompressQuality::Lossless => img.clone(),
+        CompressQuality::High => {
+            let scaled = resize_if_larger(img, 2048);
+            image::DynamicImage::ImageRgba8(quantize_channel_step(&scaled.to_rgba8(), 4, 4))
+        }
+        CompressQuality::Standard => {
+            let scaled = resize_if_larger(img, 1440);
+            image::DynamicImage::ImageRgba8(quantize_channel_step(&scaled.to_rgba8(), 10, 8))
+        }
+        CompressQuality::Compact => {
+            let scaled = resize_if_larger(img, 1080);
+            image::DynamicImage::ImageRgba8(quantize_channel_step(&scaled.to_rgba8(), 18, 16))
+        }
+    };
+    let mut buf = Vec::new();
+    let encoder = PngEncoder::new_with_quality(&mut buf, CompressionType::Best, FilterType::Adaptive);
+    if has_transparent_pixels(&work) {
+        let rgba = work.to_rgba8();
+        encoder
+            .write_image(&rgba, rgba.width(), rgba.height(), image::ExtendedColorType::Rgba8)
+            .map_err(|e| e.to_string())?;
+    } else {
+        let rgb = work.to_rgb8();
+        encoder
+            .write_image(&rgb, rgb.width(), rgb.height(), image::ExtendedColorType::Rgb8)
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(buf)
+}
+
+fn encode_webp(img: &image::DynamicImage, quality: CompressQuality) -> Result<Vec<u8>, String> {
+    use image::codecs::webp::WebPEncoder;
+    use image::ImageEncoder;
+    let work = match quality {
+        CompressQuality::Lossless => img.clone(),
+        CompressQuality::High => {
+            let scaled = resize_if_larger(img, 1800);
+            image::DynamicImage::ImageRgba8(quantize_channel_step(&scaled.to_rgba8(), 4, 4))
+        }
+        CompressQuality::Standard => {
+            let scaled = resize_if_larger(img, 1280);
+            image::DynamicImage::ImageRgba8(quantize_channel_step(&scaled.to_rgba8(), 10, 8))
+        }
+        CompressQuality::Compact => {
+            let scaled = resize_if_larger(img, 900);
+            image::DynamicImage::ImageRgba8(quantize_channel_step(&scaled.to_rgba8(), 16, 16))
+        }
+    };
+    let mut buf = Vec::new();
+    let encoder = WebPEncoder::new_lossless(&mut buf);
+    if has_transparent_pixels(&work) {
+        let rgba = work.to_rgba8();
+        encoder
+            .write_image(&rgba, rgba.width(), rgba.height(), image::ExtendedColorType::Rgba8)
+            .map_err(|e| e.to_string())?;
+    } else {
+        let rgb = work.to_rgb8();
+        encoder
+            .write_image(&rgb, rgb.width(), rgb.height(), image::ExtendedColorType::Rgb8)
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(buf)
+}
+
+fn encode_jpg_tier(
+    img: &image::DynamicImage,
+    orig_bytes: u64,
+    quality: CompressQuality,
+) -> Result<Vec<u8>, String> {
+    if quality == CompressQuality::Lossless {
+        return encode_jpeg(&flatten_on_white(img), 96);
+    }
+    if quality == CompressQuality::High {
+        let scaled = resize_if_larger(img, 1920);
+        return encode_jpeg(&flatten_on_white(&scaled), 85);
+    }
+    let (ladder, target_cap): (&[(u32, u8)], usize) = match quality {
+        CompressQuality::Standard => (
+            &[(1600, 78), (1440, 68), (1280, 56), (1120, 46), (960, 36)],
+            if orig_bytes > 512 * 1024 {
+                300 * 1024
+            } else {
+                ((orig_bytes as usize) * 70 / 100).max(24 * 1024)
+            },
+        ),
+        CompressQuality::Compact => (
+            &[(1280, 56), (1080, 44), (900, 34), (720, 26)],
+            if orig_bytes > 300 * 1024 {
+                140 * 1024
+            } else {
+                ((orig_bytes as usize) * 55 / 100).max(16 * 1024)
+            },
+        ),
+        _ => unreachable!(),
+    };
+
+    let mut work = img.clone();
+    let mut best: Option<Vec<u8>> = None;
+    for &(max_edge, q) in ladder {
+        work = resize_if_larger(&work, max_edge);
+        let bytes = encode_jpeg(&flatten_on_white(&work), q)?;
+        let len = bytes.len();
+        if best.as_ref().is_none_or(|b| len < b.len()) {
+            best = Some(bytes);
+        }
+        if len <= target_cap && (len as u64) < orig_bytes {
+            break;
+        }
+    }
+    best.ok_or_else(|| "图片压缩失败".to_owned())
+}
+
+fn compress_single_image(
+    path: &Path,
+    format: CompressFormat,
+    quality: CompressQuality,
+) -> Result<(PathBuf, u64, u64), String> {
+    let orig_bytes = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
+    let img = load_image(path)?;
+    let chosen = match format {
+        CompressFormat::Auto => {
+            if has_transparent_pixels(&img) || quality == CompressQuality::Lossless {
+                CompressFormat::Png
+            } else {
+                CompressFormat::Jpg
+            }
+        }
+        explicit => explicit,
+    };
+    let (ext, final_bytes) = match chosen {
+        CompressFormat::Png => ("png", encode_png(&img, quality)?),
+        CompressFormat::Webp => ("webp", encode_webp(&img, quality)?),
+        CompressFormat::Jpg | CompressFormat::Auto => {
+            ("jpg", encode_jpg_tier(&img, orig_bytes, quality)?)
+        }
+    };
+
+    let parent = path.parent().ok_or("无法确定文件所在目录")?;
+    let stem = path
+        .file_stem()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .into_owned();
+    let out = unique_output_path(parent, &stem, "_压缩", ext);
+    std::fs::write(&out, &final_bytes).map_err(|e| e.to_string())?;
+    Ok((out, orig_bytes, final_bytes.len() as u64))
+}
+
+fn compress_images(
+    paths: &[PathBuf],
+    format: CompressFormat,
+    quality: CompressQuality,
+) -> Result<(Vec<PathBuf>, u64, u64), String> {
+    let targets: Vec<_> = paths
+        .iter()
+        .filter(|p| p.exists() && is_image(p))
+        .collect();
+    if targets.is_empty() {
+        return Err("请选择至少一张图片".into());
+    }
+    let mut outputs = Vec::with_capacity(targets.len());
+    let (mut before_total, mut after_total) = (0u64, 0u64);
+    for path in targets {
+        let (out, before, after) = compress_single_image(path, format, quality)?;
+        before_total += before;
+        after_total += after;
+        outputs.push(out);
+    }
+    Ok((outputs, before_total, after_total))
+}
+
+fn stamp_tile_over(canvas: &mut image::RgbaImage, tile_w: u32, tile_h: u32, tile: &[u8]) {
+    let (cw, ch) = canvas.dimensions();
+    let step_x = (tile_w as i32 + (tile_w as i32 / 5).max(24)).max(1);
+    let step_y = (tile_h as i32 + (tile_h as i32 / 4).max(24)).max(1);
+    let buf = canvas.as_mut();
+
+    let mut row_idx = 0i32;
+    let mut gy = -(tile_h as i32) / 3;
+    while gy < ch as i32 {
+        let stagger = if row_idx % 2 != 0 { step_x / 2 } else { 0 };
+        let mut gx = -(tile_w as i32) / 3 - stagger;
+        while gx < cw as i32 {
+            for ty in 0..tile_h {
+                let dy = gy + ty as i32;
+                if dy < 0 || dy >= ch as i32 {
+                    continue;
+                }
+                for tx in 0..tile_w {
+                    let dx = gx + tx as i32;
+                    if dx < 0 || dx >= cw as i32 {
+                        continue;
+                    }
+                    let si = ((ty * tile_w + tx) * 4) as usize;
+                    let sa = tile[si + 3] as u32;
+                    if sa == 0 {
+                        continue;
+                    }
+                    let di = ((dy as u32 * cw + dx as u32) * 4) as usize;
+                    let inv = 255 - sa;
+                    buf[di] = ((tile[si] as u32 * sa + buf[di] as u32 * inv + 127) / 255) as u8;
+                    buf[di + 1] =
+                        ((tile[si + 1] as u32 * sa + buf[di + 1] as u32 * inv + 127) / 255) as u8;
+                    buf[di + 2] =
+                        ((tile[si + 2] as u32 * sa + buf[di + 2] as u32 * inv + 127) / 255) as u8;
+                    buf[di + 3] = ((sa * 255 + buf[di + 3] as u32 * inv + 127) / 255).min(255) as u8;
+                }
+            }
+            gx += step_x;
+        }
+        gy += step_y;
+        row_idx += 1;
+    }
+}
+
+fn watermark_single_image(path: &Path, label: &str) -> Result<PathBuf, String> {
+    let img = load_image(path)?;
+    let mut rgba = img.to_rgba8();
+    let (w, h) = rgba.dimensions();
+    let font_px = ((w.min(h) as f32) * 0.036).clamp(18.0, 54.0);
+    let (tile_w, tile_h, tile) = crate::platform::render_watermark_tile(label, font_px)
+        .ok_or_else(|| "生成水印文字失败".to_owned())?;
+    stamp_tile_over(&mut rgba, tile_w, tile_h, &tile);
+
+    let parent = path.parent().ok_or("无法确定文件所在目录")?;
+    let stem = path
+        .file_stem()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .into_owned();
+    let orig_ext = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|s| s.to_ascii_lowercase())
+        .unwrap_or_default();
+    if matches!(orig_ext.as_str(), "jpg" | "jpeg" | "heic" | "heif") {
+        let out = unique_output_path(parent, &stem, "_水印", "jpg");
+        let rgb = flatten_on_white(&image::DynamicImage::ImageRgba8(rgba));
+        let bytes = encode_jpeg(&rgb, 90)?;
+        std::fs::write(&out, bytes).map_err(|e| e.to_string())?;
+        Ok(out)
+    } else {
+        let out = unique_output_path(parent, &stem, "_水印", "png");
+        rgba.save(&out).map_err(|e| e.to_string())?;
+        Ok(out)
+    }
+}
+
+fn resolve_watermark_label(custom: &str) -> String {
+    let trimmed = custom.trim();
+    if trimmed.is_empty() {
+        format!("仅供内部使用 · {}", chrono::Local::now().format("%Y-%m-%d"))
+    } else {
+        trimmed.to_owned()
+    }
+}
+
+fn watermark_images(paths: &[PathBuf], custom_text: &str) -> Result<Vec<PathBuf>, String> {
+    let targets: Vec<_> = paths
+        .iter()
+        .filter(|p| p.exists() && is_image(p))
+        .collect();
+    if targets.is_empty() {
+        return Err("请选择至少一张图片".into());
+    }
+    let label = resolve_watermark_label(custom_text);
+    let mut outputs = Vec::with_capacity(targets.len());
+    for path in targets {
+        outputs.push(watermark_single_image(path, &label)?);
+    }
+    Ok(outputs)
+}
+
+fn compress(paths: &[PathBuf]) -> Result<PathBuf, String> {
     use std::process::{Command, Stdio};
     let first = paths.first().ok_or("没有选中文件")?;
     let parent = first.parent().ok_or("无法确定文件所在目录")?;
@@ -828,7 +1752,7 @@ fn compress(paths: &[PathBuf]) -> Result<(), String> {
         .output()
         .map_err(|error| error.to_string())?;
     if result.status.success() {
-        Ok(())
+        Ok(output)
     } else {
         let _ = std::fs::remove_file(&output);
         Err(String::from_utf8_lossy(&result.stderr).trim().to_owned())
@@ -842,6 +1766,16 @@ fn native_file_action(action: &str, paths: &[PathBuf]) -> Result<(), String> {
 
 #[cfg(not(target_os = "macos"))]
 fn native_file_action(_: &str, _: &[PathBuf]) -> Result<(), String> {
+    Err("此操作仅支持 macOS".into())
+}
+
+#[cfg(target_os = "macos")]
+fn trash_file(path: &Path) -> Result<PathBuf, String> {
+    mac_file_actions::trash_single(path)
+}
+
+#[cfg(not(target_os = "macos"))]
+fn trash_file(_: &Path) -> Result<PathBuf, String> {
     Err("此操作仅支持 macOS".into())
 }
 
@@ -954,6 +1888,71 @@ mod mac_file_actions {
             result
         }
     }
+
+    pub(super) fn trash_single(path: &std::path::Path) -> Result<PathBuf, String> {
+        unsafe {
+            let pool: *mut AnyObject = msg_send![class!(NSAutoreleasePool), new];
+            let raw = CString::new(path.to_string_lossy().as_bytes())
+                .map_err(|_| "无效文件路径".to_owned())?;
+            let ns_path: *mut AnyObject =
+                msg_send![class!(NSString), stringWithUTF8String: raw.as_ptr()];
+            let url: *mut AnyObject = if ns_path.is_null() {
+                std::ptr::null_mut()
+            } else {
+                msg_send![class!(NSURL), fileURLWithPath: ns_path]
+            };
+            if url.is_null() {
+                let _: () = msg_send![pool, drain];
+                return Err("无法读取所选文件路径".into());
+            }
+            let fm: *mut AnyObject = msg_send![class!(NSFileManager), defaultManager];
+            let mut out_url: *mut AnyObject = std::ptr::null_mut();
+            let mut error: *mut AnyObject = std::ptr::null_mut();
+            let ok: bool = msg_send![
+                fm,
+                trashItemAtURL: url,
+                resultingItemURL: &mut out_url,
+                error: &mut error
+            ];
+            let res = if ok {
+                let trashed_path = if !out_url.is_null() {
+                    let p: *mut AnyObject = msg_send![out_url, path];
+                    let ptr: *const std::ffi::c_char = if p.is_null() {
+                        std::ptr::null()
+                    } else {
+                        msg_send![p, UTF8String]
+                    };
+                    if ptr.is_null() {
+                        path.to_path_buf()
+                    } else {
+                        PathBuf::from(std::ffi::CStr::from_ptr(ptr).to_string_lossy().into_owned())
+                    }
+                } else {
+                    path.to_path_buf()
+                };
+                Ok(trashed_path)
+            } else {
+                let desc = if !error.is_null() {
+                    let s: *mut AnyObject = msg_send![error, localizedDescription];
+                    let ptr: *const std::ffi::c_char = if s.is_null() {
+                        std::ptr::null()
+                    } else {
+                        msg_send![s, UTF8String]
+                    };
+                    if ptr.is_null() {
+                        "无法将文件移至废纸篓".to_owned()
+                    } else {
+                        std::ffi::CStr::from_ptr(ptr).to_string_lossy().into_owned()
+                    }
+                } else {
+                    "无法将文件移至废纸篓".to_owned()
+                };
+                Err(desc)
+            };
+            let _: () = msg_send![pool, drain];
+            res
+        }
+    }
 }
 
 pub fn choose_files(accept: impl Fn(Vec<PathBuf>) + 'static) {
@@ -1022,6 +2021,7 @@ mod tests {
             entries,
             remove_after_drag: true,
             sort: Sort::Name,
+            ..Default::default()
         };
         let bytes = serde_json::to_vec(&document).unwrap();
         let Stored::Current(restored) = serde_json::from_slice(&bytes).unwrap() else {
@@ -1145,5 +2145,81 @@ mod tests {
         );
         runtime.resolve_popup(None).unwrap();
         assert!(!runtime.state.context_menu_open);
+    }
+
+    #[test]
+    fn compress_image_shrinks_large_png_to_kb_range() {
+        let dir = std::env::temp_dir().join(format!("opennook-img-compress-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let src = dir.join("sample.png");
+        let mut rgba = image::RgbaImage::new(1600, 1200);
+        // Pseudo-random gradient + fine texture keeps PNG > 1 MB so compression ratio is realistic.
+        let mut seed = 0x1234_5678u32;
+        for (x, y, px) in rgba.enumerate_pixels_mut() {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            let n = (seed >> 26) as u8;
+            *px = image::Rgba([
+                ((x * 255 / 1600) as u8).saturating_add(n),
+                ((y * 255 / 1200) as u8).saturating_add(n >> 1),
+                (((x ^ y) & 0xff) as u8).saturating_add(n >> 2),
+                255,
+            ]);
+        }
+        rgba.save(&src).unwrap();
+        let (outputs, before, after) = compress_images(
+            std::slice::from_ref(&src),
+            CompressFormat::Jpg,
+            CompressQuality::Standard,
+        )
+        .unwrap();
+        assert_eq!(outputs.len(), 1);
+        assert!(outputs[0].exists());
+        assert_eq!(outputs[0].extension().and_then(|e| e.to_str()), Some("jpg"));
+        assert!(before > 500 * 1024);
+        assert!(after <= 300 * 1024, "expected KB output <= 300 KB, got {after} B");
+
+        // Verify PNG format selection + Lossless quality outputs lossless .png with exact dimensions.
+        let (png_out, _, _) = compress_images(
+            std::slice::from_ref(&src),
+            CompressFormat::Png,
+            CompressQuality::Lossless,
+        )
+        .unwrap();
+        assert_eq!(png_out[0].extension().and_then(|e| e.to_str()), Some("png"));
+        assert_eq!(image::open(&png_out[0]).unwrap().to_rgba8().dimensions(), (1600, 1200));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn watermark_image_stamps_visible_watermark() {
+        let dir = std::env::temp_dir().join(format!("opennook-img-wm-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let src = dir.join("card.png");
+        let base = image::RgbaImage::from_pixel(640, 400, image::Rgba([30, 80, 160, 255]));
+        base.save(&src).unwrap();
+        let outputs = watermark_images(std::slice::from_ref(&src), "测试水印 2026").unwrap();
+        assert_eq!(outputs.len(), 1);
+        let stamped = image::open(&outputs[0]).unwrap().to_rgba8();
+        assert_eq!(stamped.dimensions(), (640, 400));
+        let changed = stamped
+            .pixels()
+            .zip(base.pixels())
+            .filter(|(a, b)| a.0 != b.0)
+            .count();
+        assert!(changed > 200, "watermark should paint visible pixels");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn trash_file_moves_item_to_macos_trash() {
+        let tmp = std::env::temp_dir().join(format!("opennook-trash-test-{}.txt", std::process::id()));
+        std::fs::write(&tmp, b"hello").unwrap();
+        assert!(tmp.exists());
+        let trashed = trash_file(&tmp).unwrap();
+        assert!(!tmp.exists(), "original file should be moved to Trash");
+        assert!(trashed.exists(), "trashed file should exist at resulting Trash path");
+        let _ = std::fs::remove_file(&trashed);
     }
 }

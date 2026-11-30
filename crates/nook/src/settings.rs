@@ -403,6 +403,7 @@ pub struct Settings {
     note: Option<(String, bool)>,
     refreshed: Option<Instant>,
     place: TextEdit,
+    watermark_text: TextEdit,
     finding: Option<std::sync::mpsc::Receiver<Result<Vec<Value>, String>>>,
     found: Vec<Value>,
     place_note: Option<(String, bool)>,
@@ -429,6 +430,7 @@ impl Settings {
             note: None,
             refreshed: None,
             place: TextEdit::new(""),
+            watermark_text: TextEdit::new(""),
             finding: None,
             found: Vec::new(),
             place_note: None,
@@ -449,6 +451,13 @@ impl Settings {
             .ok()
             .and_then(|t| serde_json::from_str(&t).ok())
             .unwrap_or_else(|| json!({}));
+        let wm = self
+            .island("watermarkText")
+            .and_then(Value::as_str)
+            .unwrap_or("");
+        if !wm.is_empty() && self.watermark_text.text.is_empty() {
+            self.watermark_text = TextEdit::new(wm);
+        }
         let mods = dir.join("mods");
         self.mods = nook_mods::files::scan(&mods)
             .into_iter()
@@ -1820,10 +1829,11 @@ const HOVER: [(&str, &str); 3] = [
     ("open", "悬停展开"),
     ("none", "仅点击展开"),
 ];
-const DISPLAY: [(&str, &str); 3] = [
+const DISPLAY: [(&str, &str); 4] = [
     ("notch", "MacBook 刘海屏"),
     ("main", "主显示器"),
     ("pointer", "鼠标所在的显示器"),
+    ("all", "所有显示器"),
 ];
 const BACKGROUND: [(&str, &str); 4] = [
     ("black", "纯黑色"),
@@ -1964,6 +1974,38 @@ fn general(s: &Settings) -> El {
                     Err(e) => s.note = Some((format!("设置登录时启动失败：{e}"), false)),
                 }
             }),
+            setting(
+                "watermark-text",
+                "sparkle",
+                "图片水印文案",
+                Some("文件暂存「一键打水印」使用的文字（留空默认：仅供内部使用 · 当天日期）"),
+                row()
+                    .gap(8.0)
+                    .items_center()
+                    .child(
+                        text_input(&s.watermark_text, font(13.5, 400.0))
+                            .key("watermark-text")
+                            .on_edit(|s: &mut Settings| &mut s.watermark_text)
+                            .on_submit(|s: &mut Settings, _: &mut Tx| {
+                                let v = s.watermark_text.text.trim().to_owned();
+                                s.set_island("watermarkText", Value::from(v));
+                                s.note = Some(("水印文案已保存".into(), true));
+                            })
+                            .placeholder("仅供内部使用 · 当天日期", c::faint())
+                            .color(c::fg())
+                            .w(180.0)
+                            .h(32.0)
+                            .padding(8.0)
+                            .radius(8.0)
+                            .fill(c::card())
+                            .border(1.0, c::line()),
+                    )
+                    .child(button("watermark/save", "保存", true, |s| {
+                        let v = s.watermark_text.text.trim().to_owned();
+                        s.set_island("watermarkText", Value::from(v));
+                        s.note = Some(("水印文案已保存".into(), true));
+                    })),
+            ),
         ]))
         .child(location(s))
 }

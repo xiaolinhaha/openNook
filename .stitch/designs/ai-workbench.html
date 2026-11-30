@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>07 AI 工作台 · 运行与调度总览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"PingFang SC"', 'sans-serif'],
+            mono: ['"SF Mono"', 'ui-monospace', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      background: radial-gradient(120% 90% at 50% -10%, #1c2744 0%, #111827 40%, #0a0e17 80%, #06080e 100%),
+                  radial-gradient(circle at 15% 45%, rgba(14, 165, 233, 0.16), transparent 50%),
+                  radial-gradient(circle at 85% 55%, rgba(168, 85, 247, 0.14), transparent 55%),
+                  linear-gradient(180deg, #131c31 0%, #06080e 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .island-popup-container {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: none;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 
+        0 35px 90px -15px rgba(0, 0, 0, 0.92),
+        0 15px 35px -5px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 0 70px rgba(10, 132, 255, 0.07);
+    }
+    .mac-hardware-notch {
+      background-color: #000000;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-start p-0 overflow-x-hidden relative">
+
+  <!-- macOS 顶部系统菜单栏 -->
+  <header class="w-full h-8 z-40 bg-black/40 backdrop-blur-2xl border-b border-white/[0.08] flex items-center justify-between px-4 text-xs select-none">
+    <div class="flex items-center space-x-4 text-white/90">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 170 170">
+        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.8-11.71-14.28-5.77-9.06-10.22-19.14-13.36-30.23-3.14-11.1-4.71-21.75-4.71-31.96 0-14.8 3.82-26.78 11.45-35.95 7.63-9.18 17.1-13.88 28.41-14.11 4.58 0 9.87 1.15 15.87 3.44 6 2.3 9.99 3.51 11.96 3.65 1.5.07 5.75-1.25 12.73-3.96 6.98-2.7 12.71-3.83 17.18-3.4 12.83 1.07 23.01 6.13 30.54 15.17-10.98 6.64-16.35 15.75-16.11 27.33.24 9.17 3.73 16.89 10.47 23.16 6.74 6.27 14.86 9.87 24.36 10.8-2.45 7.63-5.5 15.2-9.14 22.7zM119.22 31.84c0-7.39 2.65-14.35 7.94-20.89 5.29-6.53 11.83-10.51 19.61-11.95.24 1.13.36 2.12.36 2.97 0 7.39-2.73 14.35-8.19 20.89-5.46 6.54-12.11 10.44-19.95 11.71-.12-1.07-.17-1.98-.17-2.73z"/>
+      </svg>
+      <span class="font-semibold text-white">openNook</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">文件</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">编辑</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">视图</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">窗口</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">帮助</span>
+    </div>
+
+    <div class="flex items-center space-x-3 text-white/80">
+      <div class="flex items-center space-x-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+      </div>
+      <div class="flex items-center space-x-1">
+        <span class="text-[11px] font-mono">100%</span>
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 4H8C6.9 4 6 4.9 6 6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 10h-2v2h-2v-2H9v-2h2v-2h2v2h2v2zm2-9v1h-8V5h8z"/></svg>
+      </div>
+      <span class="text-xs font-medium text-white/90">周三 16:09</span>
+    </div>
+  </header>
+
+  <!-- MacBook 屏幕刘海硬件 -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 z-50 w-[184px] h-[30px] mac-hardware-notch flex items-center justify-center pointer-events-none">
+    <div class="flex items-center space-x-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#060a14] border border-[#1b2336] flex items-center justify-center shadow-inner">
+        <div class="w-1 h-1 rounded-full bg-[#1e40af]/80"></div>
+      </div>
+      <div class="w-1.5 h-1.5 rounded-full bg-[#0a101f]"></div>
+    </div>
+  </div>
+
+  <!-- 桌面背光漫反射 -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1180px] h-[360px] bg-gradient-to-b from-blue-500/12 via-indigo-500/8 to-transparent blur-[85px] pointer-events-none z-0"></div>
+
+  <!-- 灵动岛主弹窗容器 -->
+  <div class="relative z-10 w-[1140px] max-w-[98vw] island-popup-container p-5 backdrop-blur-2xl mt-0">
+    <!-- 顶部标签与控制条 -->
+    <div class="relative flex items-center justify-between mb-4 pb-2 border-b border-white/[0.06]">
+      <div class="flex items-center space-x-1.5 z-10">
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="首页">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+          </svg>
+        </button>
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="应用网格">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="3"></rect>
+            <rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="3"></rect>
+            <rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="14"></rect>
+            <rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="14"></rect>
+          </svg>
+        </button>
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="文件暂存">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </button>
+        <button class="flex items-center space-x-1.5 px-3 py-1.5 bg-blue-500/20 text-[#0a84ff] border border-blue-400/30 rounded-lg text-xs font-semibold transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <rect height="10" rx="2" stroke-width="2" width="18" x="3" y="11"></rect>
+            <circle cx="12" cy="5" r="2" stroke-width="2"></circle>
+            <path d="M12 7v4" stroke-width="2"></path>
+            <circle cx="8" cy="16" fill="currentColor" r="1"></circle>
+            <circle cx="16" cy="16" fill="currentColor" r="1"></circle>
+          </svg>
+          <span class="tracking-wide">AI 工作台</span>
+        </button>
+      </div>
+
+      <!-- 硬件刘海避让区 -->
+      <div class="absolute left-1/2 -translate-x-1/2 flex items-center space-x-2.5 px-3 py-1 rounded-full bg-black/80 border border-white/10 shadow-inner">
+        <span class="w-2 h-2 rounded-full border border-white/40 bg-white/10"></span>
+        <span class="w-2 h-2 rounded-full bg-[#30d158] shadow-[0_0_8px_#30d158]"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+      </div>
+
+      <div class="z-10 flex items-center space-x-2">
+        <span class="text-xs text-[#30d158] font-medium bg-[#30d158]/10 px-2 py-0.5 rounded-full border border-[#30d158]/20">4 引擎待命</span>
+        <button class="p-1.5 text-white/50 hover:text-white transition rounded-lg hover:bg-white/[0.06]" title="设置">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            <circle cx="12" cy="12" r="3" stroke-width="2"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- AI 引擎卡片列表 -->
+    <div class="grid grid-cols-4 gap-3.5">
+      <!-- MAP Gemini -->
+      <div class="bg-[#15171e]/90 border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between hover:border-white/20 transition">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-400/20 flex items-center justify-center text-[#0a84ff]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </div>
+            <span class="text-sm font-semibold text-white">MAP</span>
+          </div>
+          <span class="text-[11px] text-[#30d158] font-medium bg-[#30d158]/10 px-2 py-0.5 rounded-full border border-[#30d158]/20">空闲</span>
+        </div>
+        <div class="text-xs text-white/90 font-medium">Gemini 3.8 Flash High</div>
+        <div class="text-[11px] text-white/40 mt-1 font-mono">Antigravity 调度通道</div>
+        <div class="mt-4 pt-2 border-t border-white/[0.06] text-[11px] text-white/40 flex justify-between">
+          <span>待命中</span>
+          <span>随时响应</span>
+        </div>
+      </div>
+
+      <!-- MAP GPT -->
+      <div class="bg-[#15171e]/90 border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between hover:border-white/20 transition">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/20 flex items-center justify-center text-[#30d158]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </div>
+            <span class="text-sm font-semibold text-white">MAP</span>
+          </div>
+          <span class="text-[11px] text-[#30d158] font-medium bg-[#30d158]/10 px-2 py-0.5 rounded-full border border-[#30d158]/20">空闲</span>
+        </div>
+        <div class="text-xs text-white/90 font-medium">GPT-6.1 Sol</div>
+        <div class="text-[11px] text-white/40 mt-1 font-mono">Codex 调度通道</div>
+        <div class="mt-4 pt-2 border-t border-white/[0.06] text-[11px] text-white/40 flex justify-between">
+          <span>待命中</span>
+          <span>随时响应</span>
+        </div>
+      </div>
+
+      <!-- MAP Grok -->
+      <div class="bg-[#15171e]/90 border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between hover:border-white/20 transition">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/20 flex items-center justify-center text-purple-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-width="2"/><path d="M22 6l-10 7L2 6" stroke-width="2"/></svg>
+            </div>
+            <span class="text-sm font-semibold text-white">MAP</span>
+          </div>
+          <span class="text-[11px] text-[#30d158] font-medium bg-[#30d158]/10 px-2 py-0.5 rounded-full border border-[#30d158]/20">空闲</span>
+        </div>
+        <div class="text-xs text-white/90 font-medium">Grok 4.6</div>
+        <div class="text-[11px] text-white/40 mt-1 font-mono">XAI 推理通道</div>
+        <div class="mt-4 pt-2 border-t border-white/[0.06] text-[11px] text-white/40 flex justify-between">
+          <span>待命中</span>
+          <span>随时响应</span>
+        </div>
+      </div>
+
+      <!-- Codex GPT -->
+      <div class="bg-[#15171e]/90 border border-white/[0.08] rounded-2xl p-4 flex flex-col justify-between hover:border-white/20 transition">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-400/20 flex items-center justify-center text-[#0a84ff]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                <rect height="10" rx="2" width="18" x="3" y="11"></rect>
+                <circle cx="12" cy="5" r="2"></circle>
+                <path d="M12 7v4"></path>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-white">Codex</span>
+          </div>
+          <span class="text-[11px] text-[#30d158] font-medium bg-[#30d158]/10 px-2 py-0.5 rounded-full border border-[#30d158]/20">空闲</span>
+        </div>
+        <div class="text-xs text-white/90 font-medium">GPT-6.1 Sol</div>
+        <div class="text-[11px] text-white/40 mt-1 font-mono">Codex 5h 额度 37%</div>
+        <div class="mt-4 pt-2 border-t border-white/[0.06] text-[11px] text-white/40 flex justify-between">
+          <span>待命中</span>
+          <span>3 小时后重置</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-8 mb-6 text-center text-xs text-white/30 font-medium tracking-wide">
+    openNook Native Island · AI 工作台与多模型调度全貌
+  </footer>
+</body>
+</html>

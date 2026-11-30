@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>09 应用管理 · 运行中与后台应用守护</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"PingFang SC"', 'sans-serif'],
+            mono: ['"SF Mono"', 'ui-monospace', 'Menlo', 'monospace']
+          },
+          colors: {
+            island: '#000000',
+            surface: '#1c1c1e',
+            raised: '#2c2c2e',
+            accent: '#0a84ff',
+            danger: '#ff453a',
+            success: '#30d158',
+            warning: '#ff9f0a'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      background: radial-gradient(120% 90% at 50% -10%, #1e1b4b 0%, #17102e 40%, #0d091a 80%, #05030a 100%),
+                  radial-gradient(circle at 18% 35%, rgba(139, 92, 246, 0.22), transparent 48%),
+                  radial-gradient(circle at 82% 45%, rgba(192, 132, 252, 0.18), transparent 52%),
+                  linear-gradient(180deg, #181135 0%, #080512 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .island-popup-container {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: none;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 
+        0 35px 90px -15px rgba(0, 0, 0, 0.95),
+        0 15px 35px -5px rgba(0, 0, 0, 0.85),
+        0 0 60px rgba(10, 132, 255, 0.08);
+    }
+    .mac-hardware-notch {
+      background-color: #000000;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+    .context-menu {
+      background: rgba(30, 30, 32, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(24px);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-start p-0 overflow-x-hidden relative">
+
+  <!-- macOS 顶部系统菜单栏 -->
+  <header class="w-full h-8 z-40 bg-black/40 backdrop-blur-2xl border-b border-white/[0.08] flex items-center justify-between px-4 text-xs select-none">
+    <div class="flex items-center space-x-4 text-white/90">
+      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 170 170">
+        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.6-7.8-11.71-14.28-5.77-9.06-10.22-19.14-13.36-30.23-3.14-11.1-4.71-21.75-4.71-31.96 0-14.8 3.82-26.78 11.45-35.95 7.63-9.18 17.1-13.88 28.41-14.11 4.58 0 9.87 1.15 15.87 3.44 6 2.3 9.99 3.51 11.96 3.65 1.5.07 5.75-1.25 12.73-3.96 6.98-2.7 12.71-3.83 17.18-3.4 12.83 1.07 23.01 6.13 30.54 15.17-10.98 6.64-16.35 15.75-16.11 27.33.24 9.17 3.73 16.89 10.47 23.16 6.74 6.27 14.86 9.87 24.36 10.8-2.45 7.63-5.5 15.2-9.14 22.7zM119.22 31.84c0-7.39 2.65-14.35 7.94-20.89 5.29-6.53 11.83-10.51 19.61-11.95.24 1.13.36 2.12.36 2.97 0 7.39-2.73 14.35-8.19 20.89-5.46 6.54-12.11 10.44-19.95 11.71-.12-1.07-.17-1.98-.17-2.73z"/>
+      </svg>
+      <span class="font-semibold text-white">openNook</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">文件</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">应用</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">进程</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">窗口</span>
+      <span class="text-white/60 hover:text-white cursor-pointer transition">帮助</span>
+    </div>
+
+    <!-- 用户截图里的菜单栏托盘真实应用图标呈现 -->
+    <div class="flex items-center space-x-3.5 text-white/80">
+      <!-- 快捷切换微型药丸 -->
+      <div class="w-6 h-3.5 rounded-full bg-white/20 p-0.5 flex items-center justify-end">
+        <div class="w-2.5 h-2.5 rounded-full bg-white shadow-sm"></div>
+      </div>
+      <!-- 硬件/屏幕监控状态图标（带橙色小告警圆点） -->
+      <div class="relative cursor-pointer hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9.75 17L9 20l2 1h2l2-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2"/></svg>
+        <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ff9f0a]"></span>
+      </div>
+      <!-- 微信托盘图标 -->
+      <div class="cursor-pointer hover:text-white transition">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M8.5 3C4.91 3 2 5.46 2 8.5c0 1.77.99 3.35 2.53 4.35l-.64 1.94 2.27-1.14c.73.23 1.51.35 2.34.35.21 0 .42-.01.62-.03-.23-.62-.36-1.28-.36-1.97 0-3.31 2.91-6 6.5-6 .25 0 .5.02.74.05C15.01 4.29 11.99 3 8.5 3zm6.75 6c-3.18 0-5.75 2.13-5.75 4.75S12.07 18.5 15.25 18.5c.73 0 1.42-.11 2.06-.31l2.02 1.01-.57-1.73C19.89 16.6 21 15.25 21 13.75 21 11.13 18.43 9 15.25 9z"/>
+        </svg>
+      </div>
+      <!-- Clash Verge 猫咪托盘图标（用户截图里的应用） -->
+      <div class="cursor-pointer hover:text-white transition" title="Clash Verge (常驻托盘)">
+        <svg class="w-4 h-4 fill-current text-white/90" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 3.09 1.4 5.86 3.61 7.71L4 22l4.29-1.61C9.48 21.4 10.71 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm-3 8c.83 0 1.5.67 1.5 1.5S9.83 13 9 13s-1.5-.67-1.5-1.5S8.17 10 9 10zm6 0c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5z"/>
+        </svg>
+      </div>
+      <!-- "M" 剪贴板工具图标 -->
+      <span class="font-extrabold text-sm tracking-tighter text-white/90">M</span>
+
+      <div class="w-px h-3.5 bg-white/20 mx-1"></div>
+      <span class="text-xs font-mono text-white/70">100%</span>
+      <span class="text-xs font-medium text-white/90">周四 10:30</span>
+    </div>
+  </header>
+
+  <!-- MacBook 屏幕刘海硬件区 -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 z-50 w-[184px] h-[30px] mac-hardware-notch flex items-center justify-center pointer-events-none">
+    <div class="flex items-center space-x-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#060a14] border border-[#1b2336] flex items-center justify-center shadow-inner">
+        <div class="w-1 h-1 rounded-full bg-[#1e40af]/80"></div>
+      </div>
+      <div class="w-1.5 h-1.5 rounded-full bg-[#0a101f]"></div>
+    </div>
+  </div>
+
+  <!-- 灵动岛主弹窗容器 -->
+  <div class="relative z-10 w-[1160px] max-w-[98vw] island-popup-container p-5 backdrop-blur-2xl mt-0">
+
+    <!-- 顶部标签栏与控制区 -->
+    <div class="relative flex items-center justify-between mb-4 pb-2.5 border-b border-white/[0.08]">
+      
+      <!-- Tab 按键组 -->
+      <div class="flex items-center space-x-1.5 z-10">
+        <!-- 首页 -->
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="首页">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
+        </button>
+        <!-- 应用网格 -->
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="应用网格">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="3"></rect><rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="3"></rect><rect height="7" rx="1.5" stroke-width="2" width="7" x="14" y="14"></rect><rect height="7" rx="1.5" stroke-width="2" width="7" x="3" y="14"></rect></svg>
+        </button>
+        <!-- 文件暂存 -->
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="文件暂存">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </button>
+        <!-- AI 工作台 -->
+        <button class="p-1.5 text-white/50 hover:text-white/90 hover:bg-white/[0.06] rounded-lg transition" title="AI 工作台">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect height="10" rx="2" stroke-width="2" width="18" x="3" y="11"></rect><circle cx="12" cy="5" r="2" stroke-width="2"></circle><path d="M12 7v4" stroke-width="2"></path></svg>
+        </button>
+
+        <!-- 新增 Tab: 应用管理（当前激活态） -->
+        <button class="flex items-center space-x-2 px-3 py-1.5 bg-blue-500/20 text-[#0a84ff] border border-blue-400/35 rounded-lg text-xs font-semibold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </svg>
+          <span class="tracking-wide">应用管理</span>
+          <span class="px-1.5 py-0.2 bg-[#0a84ff]/30 text-[#0a84ff] rounded-full text-[10px] font-mono">24</span>
+        </button>
+      </div>
+
+      <!-- 硬件刘海居中位置 -->
+      <div class="absolute left-1/2 -translate-x-1/2 flex items-center space-x-2.5 px-3 py-1 rounded-full bg-black/80 border border-white/10 shadow-inner">
+        <span class="w-2 h-2 rounded-full border border-white/40 bg-white/10"></span>
+        <span class="w-2 h-2 rounded-full bg-[#30d158] shadow-[0_0_8px_#30d158]"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+      </div>
+
+      <!-- 右侧快捷统计与搜索 -->
+      <div class="z-10 flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 bg-white/[0.06] px-2.5 py-1 rounded-lg border border-white/[0.08] text-xs">
+          <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          <input class="bg-transparent text-white placeholder-white/35 focus:outline-none text-xs w-36" placeholder="搜索应用名或 PID..." type="text"/>
+        </div>
+        <button class="p-1.5 text-white/60 hover:text-white bg-white/[0.06] hover:bg-white/[0.1] rounded-lg transition border border-white/[0.08]" title="刷新应用列表">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 顶部状态摘要与分类筛选栏 -->
+    <div class="flex items-center justify-between mb-3.5 px-1">
+      <!-- 快速分类切换 -->
+      <div class="flex items-center space-x-2">
+        <button class="px-3 py-1 rounded-lg bg-white/15 text-white text-xs font-medium border border-white/20 transition">
+          全部运行中 <span class="font-mono text-white/60 ml-0.5">24</span>
+        </button>
+        <button class="px-3 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-white/70 hover:text-white text-xs font-medium border border-white/[0.06] flex items-center space-x-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-[#bf5af2]"></span>
+          <span>菜单栏 / 托盘后台</span>
+          <span class="font-mono text-white/50">14</span>
+          <span class="ml-1 text-[10px] text-[#bf5af2] bg-[#bf5af2]/15 px-1.5 py-0.2 rounded font-normal">原生无法识别</span>
+        </button>
+        <button class="px-3 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-white/70 hover:text-white text-xs font-medium border border-white/[0.06] flex items-center space-x-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-[#0a84ff]"></span>
+          <span>前台窗口应用</span>
+          <span class="font-mono text-white/50">10</span>
+        </button>
+        <button class="px-3 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-white/70 hover:text-white text-xs font-medium border border-white/[0.06] flex items-center space-x-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-[#ff9f0a]"></span>
+          <span>异常 / 挂起</span>
+          <span class="font-mono text-[#ff9f0a]">1</span>
+        </button>
+      </div>
+
+      <!-- 右侧智能过滤标识 -->
+      <div class="flex items-center space-x-2 text-xs text-white/40">
+        <span class="flex items-center space-x-1 bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">
+          <svg class="w-3 h-3 text-[#30d158]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          <span>已过滤 294 个底层系统守护进程</span>
+        </span>
+        <span class="text-white/20">|</span>
+        <span class="text-white/60">占用内存 <span class="font-mono text-white font-medium">5.8 GB</span></span>
+      </div>
+    </div>
+
+    <!-- 列表表头 -->
+    <div class="grid grid-cols-12 gap-3 px-4 py-2 bg-white/[0.03] rounded-lg text-[11px] font-medium text-white/40 uppercase tracking-wider mb-2 select-none border border-white/[0.04]">
+      <div class="col-span-4 flex items-center space-x-2">
+        <span>应用名称 & 进程标识</span>
+      </div>
+      <div class="col-span-2">应用类型</div>
+      <div class="col-span-2">运行状态</div>
+      <div class="col-span-2">系统资源占用</div>
+      <div class="col-span-2 text-right">操作 (右键更多)</div>
+    </div>
+
+    <!-- 应用列表容器 -->
+    <div class="space-y-1.5 max-h-[460px] overflow-y-auto pr-1 relative">
+
+      <!-- 应用 1: Clash Verge (重点：菜单栏托盘应用，右键激活悬浮菜单，展示右键强制退出) -->
+      <div class="relative group grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-white/[0.05] border border-blue-500/40 shadow-sm transition">
+        <!-- 应用图标与名称 -->
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 shrink-0 shadow-inner">
+            <!-- 猫咪图标 -->
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 3.09 1.4 5.86 3.61 7.71L4 22l4.29-1.61C9.48 21.4 10.71 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm-3 8c.83 0 1.5.67 1.5 1.5S9.83 13 9 13s-1.5-.67-1.5-1.5S8.17 10 9 10zm6 0c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5z"/></svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">Clash Verge</span>
+              <span class="text-[10px] font-mono text-white/40 bg-white/[0.08] px-1 rounded">PID 2841</span>
+            </div>
+            <span class="text-[11px] text-white/40 truncate font-mono">io.github.clash-verge-rev</span>
+          </div>
+        </div>
+
+        <!-- 应用类型 -->
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#bf5af2]/15 text-[#bf5af2] border border-[#bf5af2]/25 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#bf5af2]"></span>
+            <span>菜单栏 / 托盘</span>
+          </span>
+        </div>
+
+        <!-- 运行状态 -->
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#30d158]">
+          <span class="w-2 h-2 rounded-full bg-[#30d158] shadow-[0_0_6px_#30d158]"></span>
+          <span class="font-medium">响应正常</span>
+        </div>
+
+        <!-- 资源占用 -->
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-white/80 font-mono text-[11px]">
+            <span>1.2% CPU</span>
+            <span class="text-white/50">142 MB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-purple-400 rounded-full" style="width: 14%;"></div>
+          </div>
+        </div>
+
+        <!-- 操作区 -->
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-2.5 py-1 text-xs text-white/70 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] rounded-md transition" title="右键打开上下文菜单">
+            右键菜单
+          </button>
+          <button class="px-2.5 py-1 text-xs text-[#ff453a] hover:bg-[#ff453a]/20 bg-[#ff453a]/10 rounded-md font-medium border border-[#ff453a]/30 transition" title="直接强制退出">
+            强制退出
+          </button>
+        </div>
+
+        <!-- 模拟右键上下文菜单弹窗展示 (呈现用户指定要求) -->
+        <div class="absolute right-12 top-8 z-50 w-52 context-menu rounded-xl py-1.5 shadow-2xl border border-white/20 select-none animate-in fade-in zoom-in-95 duration-100">
+          <div class="px-3 py-1.5 border-b border-white/[0.08] mb-1">
+            <div class="text-xs font-semibold text-white">Clash Verge</div>
+            <div class="text-[10px] text-white/40 font-mono">PID: 2841 · 菜单栏应用</div>
+          </div>
+          
+          <button class="w-full px-3 py-1.5 text-left text-xs text-[#ff453a] hover:bg-[#ff453a]/20 font-semibold flex items-center justify-between transition">
+            <span class="flex items-center space-x-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+              <span>强制退出 (SIGKILL)</span>
+            </span>
+            <span class="text-[10px] font-mono text-[#ff453a]/60">⌘K</span>
+          </button>
+
+          <button class="w-full px-3 py-1.5 text-left text-xs text-white/80 hover:bg-white/[0.08] flex items-center space-x-2 transition">
+            <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            <span>正常退出 (SIGTERM)</span>
+          </button>
+
+          <div class="w-full h-px bg-white/[0.08] my-1"></div>
+
+          <button class="w-full px-3 py-1.5 text-left text-xs text-white/80 hover:bg-white/[0.08] flex items-center space-x-2 transition">
+            <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-width="2"/></svg>
+            <span>在访达 (Finder) 中显示</span>
+          </button>
+
+          <button class="w-full px-3 py-1.5 text-left text-xs text-white/80 hover:bg-white/[0.08] flex items-center space-x-2 transition">
+            <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-width="2"/></svg>
+            <span>复制 PID / 进程名</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 应用 2: MAP (多智能体工作台 - 用户截图里的应用) -->
+      <div class="grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] hover:border-white/10 transition">
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-[#0a84ff] shrink-0">
+            <span class="font-extrabold text-[11px] tracking-tight">MAP</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">MAP (Multi-Agent Platform)</span>
+              <span class="text-[10px] font-mono text-white/40 bg-white/[0.08] px-1 rounded">PID 3120</span>
+            </div>
+            <span class="text-[11px] text-white/40 truncate font-mono">com.electron.map</span>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#0a84ff]/15 text-[#0a84ff] border border-[#0a84ff]/25 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0a84ff]"></span>
+            <span>窗口应用</span>
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#30d158]">
+          <span class="w-2 h-2 rounded-full bg-[#30d158]"></span>
+          <span class="font-medium">响应正常</span>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-white/80 font-mono text-[11px]">
+            <span>2.8% CPU</span>
+            <span class="text-white/50">380 MB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-blue-400 rounded-full" style="width: 28%;"></div>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-2.5 py-1 text-xs text-[#ff453a] hover:bg-[#ff453a]/20 bg-[#ff453a]/10 rounded-md font-medium border border-[#ff453a]/30 transition">
+            强制退出
+          </button>
+        </div>
+      </div>
+
+      <!-- 应用 3: 微信 (兼具窗口与菜单栏常驻) -->
+      <div class="grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] hover:border-white/10 transition">
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-[#30d158] shrink-0">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8.5 3C4.91 3 2 5.46 2 8.5c0 1.77.99 3.35 2.53 4.35l-.64 1.94 2.27-1.14c.73.23 1.51.35 2.34.35.21 0 .42-.01.62-.03-.23-.62-.36-1.28-.36-1.97 0-3.31 2.91-6 6.5-6 .25 0 .5.02.74.05C15.01 4.29 11.99 3 8.5 3zm6.75 6c-3.18 0-5.75 2.13-5.75 4.75S12.07 18.5 15.25 18.5c.73 0 1.42-.11 2.06-.31l2.02 1.01-.57-1.73C19.89 16.6 21 15.25 21 13.75 21 11.13 18.43 9 15.25 9z"/></svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">微信 (WeChat)</span>
+              <span class="text-[10px] font-mono text-white/40 bg-white/[0.08] px-1 rounded">PID 1944</span>
+            </div>
+            <span class="text-[11px] text-white/40 truncate font-mono">com.tencent.xinWeChat</span>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#0a84ff]/15 text-[#0a84ff] border border-[#0a84ff]/25 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0a84ff]"></span>
+            <span>窗口 + 托盘</span>
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#30d158]">
+          <span class="w-2 h-2 rounded-full bg-[#30d158]"></span>
+          <span class="font-medium">响应正常</span>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-white/80 font-mono text-[11px]">
+            <span>0.4% CPU</span>
+            <span class="text-white/50">420 MB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-emerald-400 rounded-full" style="width: 12%;"></div>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-2.5 py-1 text-xs text-[#ff453a] hover:bg-[#ff453a]/20 bg-[#ff453a]/10 rounded-md font-medium border border-[#ff453a]/30 transition">
+            强制退出
+          </button>
+        </div>
+      </div>
+
+      <!-- 应用 4: Maccy (剪贴板助手 - 菜单栏常驻) -->
+      <div class="grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] hover:border-white/10 transition">
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-400 font-bold text-sm shrink-0">
+            M
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">Maccy (剪贴板历史)</span>
+              <span class="text-[10px] font-mono text-white/40 bg-white/[0.08] px-1 rounded">PID 3410</span>
+            </div>
+            <span class="text-[11px] text-white/40 truncate font-mono">org.p0deje.Maccy</span>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#bf5af2]/15 text-[#bf5af2] border border-[#bf5af2]/25 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#bf5af2]"></span>
+            <span>菜单栏 / 托盘</span>
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#30d158]">
+          <span class="w-2 h-2 rounded-full bg-[#30d158]"></span>
+          <span class="font-medium">响应正常</span>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-white/80 font-mono text-[11px]">
+            <span>0.1% CPU</span>
+            <span class="text-white/50">48 MB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-orange-400 rounded-full" style="width: 4%;"></div>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-2.5 py-1 text-xs text-[#ff453a] hover:bg-[#ff453a]/20 bg-[#ff453a]/10 rounded-md font-medium border border-[#ff453a]/30 transition">
+            强制退出
+          </button>
+        </div>
+      </div>
+
+      <!-- 应用 5: IOP 远程辅助进程 (重点模拟：挂起未响应状态，突出强制退出痛点) -->
+      <div class="grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-red-500/[0.08] hover:bg-red-500/[0.12] border border-red-500/30 transition">
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-red-500/20 border border-red-400/30 flex items-center justify-center text-red-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">IOP 业务代理 (后台进程)</span>
+              <span class="text-[10px] font-mono text-red-300 bg-red-500/20 px-1 rounded">PID 4120</span>
+            </div>
+            <span class="text-[11px] text-red-300/60 truncate font-mono">com.user.iop-agent</span>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.08] text-white/70 border border-white/10 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+            <span>后台守护服务</span>
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#ff453a]">
+          <span class="w-2 h-2 rounded-full bg-[#ff453a] animate-pulse"></span>
+          <span class="font-semibold">进程未响应 (挂起)</span>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-red-200 font-mono text-[11px]">
+            <span>98.4% CPU</span>
+            <span class="text-red-300/70">812 MB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-red-500 rounded-full" style="width: 98%;"></div>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-3 py-1 text-xs text-white bg-[#ff453a] hover:bg-[#ff3b30] rounded-md font-semibold shadow-md shadow-red-500/20 transition flex items-center space-x-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+            <span>立即强制杀死</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 应用 6: Antigravity -->
+      <div class="grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] hover:border-white/10 transition">
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">Antigravity (IDE & Agent)</span>
+              <span class="text-[10px] font-mono text-white/40 bg-white/[0.08] px-1 rounded">PID 28911</span>
+            </div>
+            <span class="text-[11px] text-white/40 truncate font-mono">com.google.antigravity</span>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#0a84ff]/15 text-[#0a84ff] border border-[#0a84ff]/25 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0a84ff]"></span>
+            <span>窗口应用</span>
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#30d158]">
+          <span class="w-2 h-2 rounded-full bg-[#30d158]"></span>
+          <span class="font-medium">响应正常</span>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-white/80 font-mono text-[11px]">
+            <span>4.1% CPU</span>
+            <span class="text-white/50">510 MB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-indigo-400 rounded-full" style="width: 41%;"></div>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-2.5 py-1 text-xs text-[#ff453a] hover:bg-[#ff453a]/20 bg-[#ff453a]/10 rounded-md font-medium border border-[#ff453a]/30 transition">
+            强制退出
+          </button>
+        </div>
+      </div>
+
+      <!-- 应用 7: Google Chrome -->
+      <div class="grid grid-cols-12 gap-3 items-center px-4 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.04] hover:border-white/10 transition">
+        <div class="col-span-4 flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.55.06-1.08.17-1.6l4.24 7.34C9.56 18.57 10.73 19 12 19c.47 0 .93-.06 1.36-.18l-3.23-5.6 1.73-3h7.94c.13.57.2 1.16.2 1.78 0 4.41-3.59 8-8 8zm6.6-7h-5.2l-2.31-4H19.5c.32.72.5 1.52.5 2.37 0 .56-.08 1.1-.2 1.63zM12 7c1.38 0 2.5 1.12 2.5 2.5S13.38 12 12 12s-2.5-1.12-2.5-2.5S10.62 7 12 7z"/></svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center space-x-1.5">
+              <span class="text-sm font-semibold text-white truncate">Google Chrome</span>
+              <span class="text-[10px] font-mono text-white/40 bg-white/[0.08] px-1 rounded">PID 15302</span>
+            </div>
+            <span class="text-[11px] text-white/40 truncate font-mono">com.google.Chrome</span>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#0a84ff]/15 text-[#0a84ff] border border-[#0a84ff]/25 flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0a84ff]"></span>
+            <span>窗口应用</span>
+          </span>
+        </div>
+        <div class="col-span-2 flex items-center space-x-1.5 text-xs text-[#30d158]">
+          <span class="w-2 h-2 rounded-full bg-[#30d158]"></span>
+          <span class="font-medium">响应正常</span>
+        </div>
+        <div class="col-span-2 flex flex-col justify-center text-xs">
+          <div class="flex justify-between text-white/80 font-mono text-[11px]">
+            <span>6.2% CPU</span>
+            <span class="text-white/50">1.4 GB</span>
+          </div>
+          <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mt-1">
+            <div class="h-full bg-amber-400 rounded-full" style="width: 62%;"></div>
+          </div>
+        </div>
+        <div class="col-span-2 flex items-center justify-end space-x-2">
+          <button class="px-2.5 py-1 text-xs text-[#ff453a] hover:bg-[#ff453a]/20 bg-[#ff453a]/10 rounded-md font-medium border border-[#ff453a]/30 transition">
+            强制退出
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 底部状态说明与快捷操作条 -->
+    <div class="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/50">
+      <div class="flex items-center space-x-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+        <span>提示：右键任意应用行可弹出菜单执行 <strong>强制退出 (SIGKILL)</strong> 或定位安装目录</span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <button class="px-3 py-1 bg-white/[0.06] hover:bg-white/[0.1] text-white/80 hover:text-white rounded-lg border border-white/[0.08] transition text-xs">
+          导出应用清单
+        </button>
+        <button class="px-3 py-1 bg-[#ff453a]/15 hover:bg-[#ff453a]/25 text-[#ff453a] rounded-lg border border-[#ff453a]/30 font-medium transition text-xs flex items-center space-x-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+          <span>一键结束未响应应用 (1)</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Obsidian Pulse",
+                "styleGuidelines": "## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#0e84ff",
+                  "font": "INTER",
+                  "headlineFont": "INTER",
+                  "headlineFontFamily": "Inter",
+                  "labelFont": "PUBLIC_SANS",
+                  "labelFontFamily": "Public Sans",
+                  "namedColors": {
+                    "background": "#10131a",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2d3038",
+                    "inverse_primary": "#005db8",
+                    "inverse_surface": "#e0e2ec",
+                    "on_background": "#e0e2ec",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#002f64",
+                    "on_primary_container": "#002958",
+                    "on_primary_fixed": "#001b3e",
+                    "on_primary_fixed_variant": "#00458d",
+                    "on_secondary": "#07305f",
+                    "on_secondary_container": "#97b6ed",
+                    "on_secondary_fixed": "#001b3d",
+                    "on_secondary_fixed_variant": "#264777",
+                    "on_surface": "#e0e2ec",
+                    "on_surface_variant": "#c1c6d6",
+                    "on_tertiary": "#552000",
+                    "on_tertiary_container": "#4a1b00",
+                    "on_tertiary_fixed": "#341100",
+                    "on_tertiary_fixed_variant": "#793100",
+                    "outline": "#8b91a0",
+                    "outline_variant": "#414754",
+                    "primary": "#aac7ff",
+                    "primary_container": "#3e90ff",
+                    "primary_fixed": "#d6e3ff",
+                    "primary_fixed_dim": "#aac7ff",
+                    "secondary": "#a9c8ff",
+                    "secondary_container": "#264777",
+                    "secondary_fixed": "#d6e3ff",
+                    "secondary_fixed_dim": "#a9c8ff",
+                    "surface": "#10131a",
+                    "surface_bright": "#363941",
+                    "surface_container": "#1c2027",
+                    "surface_container_high": "#272a32",
+                    "surface_container_highest": "#31353d",
+                    "surface_container_low": "#181c23",
+                    "surface_container_lowest": "#0b0e15",
+                    "surface_dim": "#10131a",
+                    "surface_tint": "#aac7ff",
+                    "surface_variant": "#31353d",
+                    "tertiary": "#ffb691",
+                    "tertiary_container": "#eb6a12",
+                    "tertiary_fixed": "#ffdbcb",
+                    "tertiary_fixed_dim": "#ffb691"
+                  },
+                  "overrideNeutralColor": "#747780",
+                  "overridePrimaryColor": "#0e84ff",
+                  "overrideSecondaryColor": "#5978ab",
+                  "overrideTertiaryColor": "#dd6001",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "16px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Inter",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/18023689317531435698",
+              "version": "2"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "create_datastore_entry",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/7923aa181fd249e6a818594f6ccc100d:download",
+              "mimeType": "text/html",
+              "name": "projects/7629676853865999007/files/7923aa181fd249e6a818594f6ccc100d"
+            },
+            "id": "5e3ea9db6bc742549de76a5c3a4107ac",
+            "name": "projects/7629676853865999007/screens/5e3ea9db6bc742549de76a5c3a4107ac",
+            "prompt": "20 设置 · 笔记与剪贴板",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/3383c7b274444293bc07455b05dc4469:download",
+              "name": "projects/7629676853865999007/files/3383c7b274444293bc07455b05dc4469"
+            },
+            "theme": {},
+            "title": "20 设置 · 笔记与剪贴板",
+            "width": "2880"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "已为您精准重构 openNook 原生设置屏幕「20 设置 · 笔记与剪贴板」：\n\n### 核心设计规范与结构实现：\n1. **原生 macOS 视窗规格**：\n   - 在 1440×900 画布中央精确呈现 880×640 的 macOS 风格原生设置窗口，具备柔和环境暗场背景与圆角毛玻璃微质感。\n   - 窗口左上角配备红黄绿标准红绿灯控件。\n\n2. **侧边栏导航（190px）**：\n   - 严格包含指定的全部 10 项导航条目：`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、`模块管理`、`自定义`、`关于`。\n   - 仅且精准高亮当前页面对应的 `笔记与剪贴板`（采用 Obsidian Pulse 主题的高亮蓝色 `#0e84ff` 激活状态）。\n\n3. **内容区域与信息卡片层级**：\n   - 标题区包含「笔记与剪贴板」主标题、`Dynamic Island` 胶囊标记及功能副文案。\n   - 包含且仅包含指定的两行原生分组设置列表（无多余臆造组件）：\n     - **便签备忘录**：搭配金色主题备忘图标、状态标签及「在灵动岛常驻显示临时备忘与待办清单」说明，右侧配置 macOS 原生风格开启开关。\n     - **剪贴板历史记录**：搭配蓝色剪贴板图标、就绪标签及「保存最近复制的文本与代码片段，支持快捷点击回填」说明，右侧配置 macOS 原生风格开启开关。\n   - 底部保留原生的快捷键辅助说明。"
+    },
+    {
+      "suggestion": "切换查看其他分类（如通用、外观或系统状态）的设置界面"
+    },
+    {
+      "suggestion": "微调开关状态或快捷键提示文案"
+    }
+  ],
+  "projectId": "7629676853865999007",
+  "sessionId": "843296736673026580"
+}

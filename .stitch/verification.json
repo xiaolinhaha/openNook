@@ -1,0 +1,301 @@
+{
+  "projectId": "7629676853865999007",
+  "verifiedViews": 29,
+  "visibleRequestedViews": 29,
+  "private": true,
+  "designSystem": "assets/18023689317531435698",
+  "files": [
+    {
+      "path": ".stitch/designs/home.html",
+      "bytes": 20835,
+      "sha256": "1c0fe6e0a81afe2b4dd2e6a89c5835883693e4f67908db2640307a5affc49619"
+    },
+    {
+      "path": ".stitch/designs/home.png",
+      "bytes": 132722,
+      "sha256": "9b51d8e2b99495547e773604afd9bfb43e4806d6b6cf4d61b962075d974388ec"
+    },
+    {
+      "path": ".stitch/designs/home-edit.html",
+      "bytes": 26262,
+      "sha256": "63226c396c61dd34c0358bb2752a43af3393f3dc66ea47eb4de5d284be81435a"
+    },
+    {
+      "path": ".stitch/designs/home-edit.png",
+      "bytes": 405217,
+      "sha256": "c4174380d11d309639831cb00c9b88ff17689bc61807c78a7768779b1ad3da9b"
+    },
+    {
+      "path": ".stitch/designs/widget-picker.html",
+      "bytes": 22201,
+      "sha256": "6ad9fc24d3a35cf34a551ac7c9757dd7d6e85fce8deb20dcf06dfd50d25c6a1f"
+    },
+    {
+      "path": ".stitch/designs/widget-picker.png",
+      "bytes": 394259,
+      "sha256": "31ea99e8d37c2cecf135d53d8455d5f147de63520c0db4e429c0e932824eca60"
+    },
+    {
+      "path": ".stitch/designs/app-launcher.html",
+      "bytes": 28386,
+      "sha256": "1c7a0adbb67c18a06752a127fb359997eacbb0697fc10a6a69554c523379739e"
+    },
+    {
+      "path": ".stitch/designs/app-launcher.png",
+      "bytes": 341649,
+      "sha256": "691a43a81c99f80aea3bc6534b6ebbab665617903d548bbc12ee8d8f7dba5a96"
+    },
+    {
+      "path": ".stitch/designs/app-launcher-fullscreen.html",
+      "bytes": 27413,
+      "sha256": "c7be24f34c0da1fe94d60261814e63c2b0f5376c294dbae054b951fbea6fabc5"
+    },
+    {
+      "path": ".stitch/designs/app-launcher-fullscreen.png",
+      "bytes": 1719730,
+      "sha256": "d240ddb9c943d9b52c08966a00f2186d1c30d45a9162dc3fb651f99fff6851ae"
+    },
+    {
+      "path": ".stitch/designs/file-shelf.html",
+      "bytes": 15281,
+      "sha256": "4b7b6819e5ffaba9a3345e77ce24bea69655fc6ac4871d7809bb5d6cd8008a2d"
+    },
+    {
+      "path": ".stitch/designs/file-shelf.png",
+      "bytes": 291862,
+      "sha256": "44e96233cd2e531dc5bc5d81519932822176643674e35211f46e631be00a1b01"
+    },
+    {
+      "path": ".stitch/designs/codex.html",
+      "bytes": 27436,
+      "sha256": "f29b131fb4ba9de761c5afd25caedb1c3bde1e89bb0e2406bacb617eb683d38d"
+    },
+    {
+      "path": ".stitch/designs/codex.png",
+      "bytes": 408233,
+      "sha256": "2609a68c4c33ce17967866b73ca2427556312500abba9f9259b2de8cab503bbe"
+    },
+    {
+      "path": ".stitch/designs/system-monitor.html",
+      "bytes": 13466,
+      "sha256": "5e0d795448868ff98bc4031c1a5c3121cad7b469c3690d3b624b4dc90ec84943"
+    },
+    {
+      "path": ".stitch/designs/system-monitor.png",
+      "bytes": 268924,
+      "sha256": "671cc850ff2e9d3b70240a5ec16d81fc1bfd0a621d6ac6ab106ceccf6a7da48f"
+    },
+    {
+      "path": ".stitch/designs/now-playing-1.html",
+      "bytes": 20448,
+      "sha256": "d651d6558721998eb88c62ebf43d097287e8fefab570c16a3a8a8bdf76e2a053"
+    },
+    {
+      "path": ".stitch/designs/now-playing-1.png",
+      "bytes": 294440,
+      "sha256": "b282ceadaa334ff6deb2ae9c471abe3f2f3630a6faed6aafeb270b35ee3e184c"
+    },
+    {
+      "path": ".stitch/designs/weather.html",
+      "bytes": 22470,
+      "sha256": "4f0dde1ef917ceac6d0fe13c33b3a60fe29afe3f9651cb574ee7d4c8f018df4a"
+    },
+    {
+      "path": ".stitch/designs/weather.png",
+      "bytes": 1322345,
+      "sha256": "444cfc6e3344e94ae51a7f9ffa1808baea4ac9d074f62f452e141aea77ae7a0d"
+    },
+    {
+      "path": ".stitch/designs/world-clock.html",
+      "bytes": 26074,
+      "sha256": "5310729d806f8e88ca503ad96afbccd5a06ca6b8f6b29e8d963f70b8866d7935"
+    },
+    {
+      "path": ".stitch/designs/world-clock.png",
+      "bytes": 658135,
+      "sha256": "286771251d323b49610158372264b6324c363ed544c69c30896a06c115c3cb75"
+    },
+    {
+      "path": ".stitch/designs/iss.html",
+      "bytes": 22531,
+      "sha256": "517a0591abbf5a1388c615c9e03687b27de0829133e5de0f5399e00434bfc68a"
+    },
+    {
+      "path": ".stitch/designs/iss.png",
+      "bytes": 953516,
+      "sha256": "5c859a030f45a9baf72dd0f3e4ed0827c36685436edf89ac76facfccc45515c9"
+    },
+    {
+      "path": ".stitch/designs/timer.html",
+      "bytes": 17351,
+      "sha256": "da00f29bbaaee1050672154ae1d50db4f8528714228abfa82460b8ece5e6dc30"
+    },
+    {
+      "path": ".stitch/designs/timer.png",
+      "bytes": 368942,
+      "sha256": "603ca174368bbc211621dc85821c6b6de7491117074ce4def677e3b01307c069"
+    },
+    {
+      "path": ".stitch/designs/herdr.html",
+      "bytes": 32776,
+      "sha256": "e10253d45a6541ad662a4a063d33742b19bd5faf2be50557874bfc2fdd2553d0"
+    },
+    {
+      "path": ".stitch/designs/herdr.png",
+      "bytes": 461105,
+      "sha256": "cdd9ee9af39d2d72386b45a5d740a10102030129e3184ee90639b38f95d7c543"
+    },
+    {
+      "path": ".stitch/designs/containers.html",
+      "bytes": 19625,
+      "sha256": "f2023f5f7e6d2745326ce5e7ad9d2a65637667374fb303b8de4c88a68024529a"
+    },
+    {
+      "path": ".stitch/designs/containers.png",
+      "bytes": 288831,
+      "sha256": "9bd6d525c1c602834cf9eeb5824d9be0e666a55219e03bb64e9f4dd1897456ec"
+    },
+    {
+      "path": ".stitch/designs/settings-widgets.html",
+      "bytes": 37057,
+      "sha256": "6ff01bd330acccf3d04f38e1bcc15a0cab461f7bd0bb8acdba932550c9d84362"
+    },
+    {
+      "path": ".stitch/designs/settings-widgets.png",
+      "bytes": 633430,
+      "sha256": "940d4cf21d5b940b87b533dd701243d444ded2ae8c798ccc413e0885ef623e42"
+    },
+    {
+      "path": ".stitch/designs/settings-general.html",
+      "bytes": 19704,
+      "sha256": "1dcd54ba8d011d1b7e8e485b1476d05892ab9baa991185fa16c27d4d6996d137"
+    },
+    {
+      "path": ".stitch/designs/settings-general.png",
+      "bytes": 316324,
+      "sha256": "eaf18ee71432f6fb01b0493f60c0378c70e692ff47ffea1216e08db9d98661b3"
+    },
+    {
+      "path": ".stitch/designs/settings-appearance.html",
+      "bytes": 25287,
+      "sha256": "474538a20c11821e43ab1d7ddf3cd8ad880946e8553d8e9ce578fd27e9384c03"
+    },
+    {
+      "path": ".stitch/designs/settings-appearance.png",
+      "bytes": 327104,
+      "sha256": "011bf59a9f3fbf97dfeb92f21e1e3db30c8bfaa98aaf1df18d80b445634fe0d3"
+    },
+    {
+      "path": ".stitch/designs/settings-system.html",
+      "bytes": 17431,
+      "sha256": "a9c38bda7386a4302e3fd78a417abb0e74576f2817581077c43c831d8d6904c2"
+    },
+    {
+      "path": ".stitch/designs/settings-system.png",
+      "bytes": 271224,
+      "sha256": "a027494a4fe3330f0af2916e106d4c2d9e1036032a3c113313e850b31ed04943"
+    },
+    {
+      "path": ".stitch/designs/settings-notes.html",
+      "bytes": 14254,
+      "sha256": "6b6c07184a7ca26ae3d1980b424a7554a65e3f11761b8997310db2b6c2799b9b"
+    },
+    {
+      "path": ".stitch/designs/settings-notes.png",
+      "bytes": 1932650,
+      "sha256": "db2d86bb56832dda837516521160d15aabf87b35269fc3c1b4b55be1661de772"
+    },
+    {
+      "path": ".stitch/designs/settings-launchers.html",
+      "bytes": 15164,
+      "sha256": "e3cb82e86190ab4a58cb0b987c989f0af111a94124a74c644c7e8d41d7ba0c3d"
+    },
+    {
+      "path": ".stitch/designs/settings-launchers.png",
+      "bytes": 238931,
+      "sha256": "4fc3a63008614b9e3fcea854503bd97774c7f29606c6fb14793ef114671d438f"
+    },
+    {
+      "path": ".stitch/designs/settings-permissions.html",
+      "bytes": 19619,
+      "sha256": "3dd4b334f4bb58f148a3967b3cc566ed05fed9b97ffdb7e32e06df0c58132dea"
+    },
+    {
+      "path": ".stitch/designs/settings-permissions.png",
+      "bytes": 361064,
+      "sha256": "1a6c5564d941da30eb3f3b49535a39449a9abf62a60ba95a1d949cb9315fa63c"
+    },
+    {
+      "path": ".stitch/designs/settings-mods.html",
+      "bytes": 28254,
+      "sha256": "94637bed2946231387d3d2dd5b243d62caf21470f4dadf3e8463ed99f4d6bc54"
+    },
+    {
+      "path": ".stitch/designs/settings-mods.png",
+      "bytes": 450325,
+      "sha256": "a66bcc4ef21d58bf5850f14503c7610d8f50b6f33e5c03b493a4de7fe7b8b157"
+    },
+    {
+      "path": ".stitch/designs/settings-custom.html",
+      "bytes": 21883,
+      "sha256": "884b3cfed277803ec8ecdf5281a22edf0cb40d7258d5a1d2434429cea25089b7"
+    },
+    {
+      "path": ".stitch/designs/settings-custom.png",
+      "bytes": 371731,
+      "sha256": "7587ba6f12043beec74555633f8b5199bf586128e4ea6a9df1565599fb950d9a"
+    },
+    {
+      "path": ".stitch/designs/settings-about.html",
+      "bytes": 14638,
+      "sha256": "0dafc673102edaf3e6fa271f2e21f90abfbdfede15501eea98d181a1286208aa"
+    },
+    {
+      "path": ".stitch/designs/settings-about.png",
+      "bytes": 213204,
+      "sha256": "e6159f66626c0ef9670fa4dfe3900ee9e634427281d4f4e91061c197d9639110"
+    },
+    {
+      "path": ".stitch/designs/island-compact.html",
+      "bytes": 11769,
+      "sha256": "b42abe384660a06640b482d103083ceeb02a0b77140401bc64914b9b6d2dd7b5"
+    },
+    {
+      "path": ".stitch/designs/island-compact.png",
+      "bytes": 1227428,
+      "sha256": "62cd713c117f6defba2cab2596a137cef84f3ea893227f6f0d2d92ae1ef67177"
+    },
+    {
+      "path": ".stitch/designs/island-hover.html",
+      "bytes": 20302,
+      "sha256": "aab9793d47c67e9bb16fd1bf96ba890569f37e1e6ec26d06d2b2c20a3699ca07"
+    },
+    {
+      "path": ".stitch/designs/island-hover.png",
+      "bytes": 1406368,
+      "sha256": "c437df37e8e4abe717c43e7a5169ef0d22c7db20b9fa94c7446951ee66d7b688"
+    },
+    {
+      "path": ".stitch/designs/onboarding-welcome.html",
+      "bytes": 11206,
+      "sha256": "4b6fd25d62da14cd9453efc36f19c0d5282df4c7a96416c780401991caa56dd5"
+    },
+    {
+      "path": ".stitch/designs/onboarding-welcome.png",
+      "bytes": 279861,
+      "sha256": "5a2ad5885e51ee7d17a11867a6a8c4e34993dc89872bd3a0427b57ed26035528"
+    },
+    {
+      "path": ".stitch/designs/onboarding-customize.html",
+      "bytes": 14499,
+      "sha256": "597bde40ac3ab7dea64e5d1299ef77814f4599a18c54ab0b6d13a03683c7d01f"
+    },
+    {
+      "path": ".stitch/designs/onboarding-customize.png",
+      "bytes": 1968052,
+      "sha256": "46f638f89098bbe32478fe6fcc681bfd8435956a57b1b7d2238934e4d35a3c78"
+    }
+  ],
+  "supersededHidden": 4,
+  "visibleOtherViews": 0
+}

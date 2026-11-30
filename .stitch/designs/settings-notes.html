@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, height=900">
+  <title>20 设置 · 笔记与剪贴板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#10131a',
+            'surface-dark': '#0b0e15',
+            'surface-card': '#161922',
+            'surface-hover': '#1e2330',
+            border: 'rgba(255, 255, 255, 0.08)',
+            'border-light': 'rgba(255, 255, 255, 0.12)',
+            accent: '#0e84ff',
+            'accent-hover': '#248fff',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"SF Mono"', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0e14;
+      background-image: radial-gradient(circle at 50% 20%, rgba(30, 42, 68, 0.25) 0%, rgba(11, 14, 20, 1) 75%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="w-[1440px] h-[900px] flex items-center justify-center overflow-hidden select-none text-slate-200">
+
+  <!-- macOS Native Settings Window (880px * 640px) -->
+  <div class="w-[880px] h-[640px] bg-[#11141c] border border-white/10 rounded-2xl shadow-2xl flex overflow-hidden ring-1 ring-white/5 backdrop-blur-2xl">
+    
+    <!-- Sidebar Navigation (190px) -->
+    <aside class="w-[190px] h-full bg-[#0c0f16]/90 border-r border-white/5 flex flex-col justify-between p-3.5 select-none shrink-0">
+      <div class="flex flex-col gap-4">
+        <!-- Traffic Lights + Window Title -->
+        <div class="flex items-center gap-2 px-1 pt-1 mb-1">
+          <div class="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e]"></div>
+          <div class="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123]"></div>
+          <div class="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29]"></div>
+        </div>
+
+        <!-- App Brand -->
+        <div class="px-2 pt-0.5 pb-1">
+          <h1 class="text-base font-semibold tracking-tight text-white flex items-center gap-1.5">
+            openNook
+          </h1>
+        </div>
+
+        <!-- Nav entries -->
+        <nav class="flex flex-col gap-0.5 text-[13px] font-medium text-slate-400">
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>小组件</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            <span>通用</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18v-18z"/></svg>
+            <span>外观</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>系统状态</span>
+          </a>
+          <!-- Selected item: 笔记与剪贴板 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#0e84ff] text-white font-medium shadow-sm transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            <span>笔记与剪贴板</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="19" cy="19" r="1.5"/></svg>
+            <span>常用应用</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>权限</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+            <span>模块管理</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14.7 6.3 5 5-11.7 11.7H3v-5z"/><path d="M17 3l4 4"/></svg>
+            <span>自定义</span>
+          </a>
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/5 hover:text-slate-200 transition-colors">
+            <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>关于</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile / Version footer in Sidebar -->
+      <div class="px-2 py-1 flex items-center gap-2 border-t border-white/5 pt-3">
+        <div class="w-6 h-6 rounded-full bg-slate-700/60 flex items-center justify-center text-slate-300">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <span class="text-[11px] text-slate-400 font-normal">v2.6.0 · macOS</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 h-full flex flex-col bg-[#11141c] overflow-y-auto">
+      
+      <!-- Window Top Bar inside Content -->
+      <header class="h-12 border-b border-white/5 flex items-center justify-between px-7 shrink-0">
+        <span class="text-xs text-slate-400 font-medium">系统偏好设置</span>
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Category Content Body -->
+      <div class="p-7 flex flex-col gap-6">
+        
+        <!-- Category Header -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-[20px] font-semibold text-white tracking-tight">笔记与剪贴板</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400 font-medium border border-white/5">Dynamic Island</span>
+          </div>
+          <p class="text-[13px] text-slate-400 leading-normal">
+            管理灵动岛常驻备忘清单与剪贴板快捷记录，提升桌面临时信息流转效率
+          </p>
+        </div>
+
+        <!-- Informational Grouped Rows (Strictly 2 rows as requested) -->
+        <div class="flex flex-col rounded-xl border border-white/[0.08] bg-[#161a23] divide-y divide-white/[0.06] shadow-sm">
+          
+          <!-- Row 1: 便签备忘录 -->
+          <div class="flex items-center justify-between p-4 hover:bg-white/[0.02] transition-colors">
+            <div class="flex items-center gap-3.5">
+              <!-- Source Icon -->
+              <div class="w-10 h-10 rounded-lg bg-[#ff9f0a]/15 border border-[#ff9f0a]/30 flex items-center justify-center text-[#ff9f0a] shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+
+              <!-- Title & Description -->
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-[14px] font-medium text-slate-100">便签备忘录</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-medium border border-emerald-500/20">已常驻</span>
+                </div>
+                <p class="text-[12px] text-slate-400 mt-0.5">
+                  在灵动岛常驻显示临时备忘与待办清单
+                </p>
+              </div>
+            </div>
+
+            <!-- Native macOS Style Switch/Status -->
+            <div class="flex items-center gap-3">
+              <span class="text-[12px] text-slate-400">开启</span>
+              <button type="button" class="w-10 h-6 rounded-full bg-[#0e84ff] p-0.5 flex items-center justify-end transition-colors cursor-pointer focus:outline-none" aria-label="切换便签备忘录">
+                <div class="w-5 h-5 rounded-full bg-white shadow-sm"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: 剪贴板历史记录 -->
+          <div class="flex items-center justify-between p-4 hover:bg-white/[0.02] transition-colors">
+            <div class="flex items-center gap-3.5">
+              <!-- Source Icon -->
+              <div class="w-10 h-10 rounded-lg bg-[#0e84ff]/15 border border-[#0e84ff]/30 flex items-center justify-center text-[#0e84ff] shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                  <line x1="9" y1="12" x2="15" y2="12"></line>
+                  <line x1="9" y1="16" x2="13" y2="16"></line>
+                </svg>
+              </div>
+
+              <!-- Title & Description -->
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-[14px] font-medium text-slate-100">剪贴板历史记录</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 font-medium border border-blue-500/20">就绪</span>
+                </div>
+                <p class="text-[12px] text-slate-400 mt-0.5">
+                  保存最近复制的文本与代码片段，支持快捷点击回填
+                </p>
+              </div>
+            </div>
+
+            <!-- Native macOS Style Switch/Status -->
+            <div class="flex items-center gap-3">
+              <span class="text-[12px] text-slate-400">开启</span>
+              <button type="button" class="w-10 h-6 rounded-full bg-[#0e84ff] p-0.5 flex items-center justify-end transition-colors cursor-pointer focus:outline-none" aria-label="切换剪贴板历史记录">
+                <div class="w-5 h-5 rounded-full bg-white shadow-sm"></div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtle Info Tip at bottom of settings content -->
+        <div class="flex items-center gap-2 px-1 text-[12px] text-slate-500">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>按快捷键 <kbd class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 text-[11px] font-mono">⌥ + 空格</kbd> 呼出灵动岛，直接展开临时笔记便签与最近剪贴板</span>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

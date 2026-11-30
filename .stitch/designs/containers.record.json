@@ -1,0 +1,26 @@
+{
+  "slug": "containers",
+  "title": "15 Containers · 容器管理",
+  "sources": [
+    "crates/nook/mods/containers/main.js"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/a2149b8a14414d688deb37d148b7f3f2",
+      "id": "a2149b8a14414d688deb37d148b7f3f2",
+      "title": "15 Containers · 容器管理",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/containers.html",
+        ".stitch/designs/containers.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已完成对「15 Containers · 容器管理」的产品内容与架构纠正，使其完全符合 openNook 原生灵动岛与 Apple container 规范：\n\n### 核心改进说明：\n1. **修正产品定位与运行时**：\n   - 彻底移除了原有的 Docker、Docker Engine 26.0.0、Docker Desktop / Colima Socket 提示。\n   - 顶栏及状态更正为 **Apple container** 命令行运行时（`CONTAINER CLI: ACTIVE`），精简为单行集成状态监控（3 实例 · 2 运行 / 1 停止，系统 CPU 与内存负载）。\n\n2. **精简管理操作，仅保留极简启停**：\n   - 删除了原有的「新建容器」、「重启引擎」、「清理未用镜像」、「终端」和垃圾桶移除等桌面级冗余操作。\n   - **容器条目聚焦**：仅保留 `api-server`、`postgres`、`redis` 三个容器，显示对应镜像、运行状态、CPU 与内存微型进度条、运行时长及端口映射。\n   - **单向按键**：运行中容器仅提供单一的「停止」按钮，已停止容器仅提供单一的「启动」按钮。\n\n3. **保留并净化 Builder 构建引擎行**：\n   - 保留了 `container-builder` 构建引擎行，仅展示「构建就绪」、负载与工作内存占用等只读遥测信息，彻底去除了「清理缓存 (Prune)」等破坏性管理动作。\n\n4. **规范原生灵动岛悬垂形态**：\n   - 顶部贴合屏幕边缘居中下垂，顶部两角平直、底部大圆角收口；\n   - 彻底移除了原页面外部底部的 Unix Socket 路径与开发描述，页面纯净高密度。",
+    "为停止/启动按钮增加操作反馈状态与确认动画",
+    "在灵动岛顶栏增加一键展开详细日志抽屉的快捷手势说明",
+    "调整微遥测条为更加细腻的双色发光质感"
+  ],
+  "canvasInstanceId": "a2149b8a14414d688deb37d148b7f3f2"
+}

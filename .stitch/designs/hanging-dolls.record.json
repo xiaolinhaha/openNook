@@ -1,0 +1,22 @@
+{
+  "slug": "hanging-dolls",
+  "title": "30 灵动岛 · 刘海屏吊绳玩偶 (Hanging Dolls)",
+  "sources": [
+    "crates/nook/src/codex_status.rs",
+    "crates/nook/src/map_status.rs",
+    "crates/nook/mods/dashboard/main.js",
+    "user screenshot"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/2ac5cbe3f4f545cb8f0e40ec99d17ba7",
+      "id": "2ac5cbe3f4f545cb8f0e40ec99d17ba7",
+      "title": "30 灵动岛 · 刘海屏吊绳玩偶 (Hanging Dolls)",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/hanging-dolls.html",
+        ".stitch/designs/hanging-dolls.png"
+      ]
+    }
+  ]
+}

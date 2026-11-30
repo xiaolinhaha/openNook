@@ -1,0 +1,124 @@
+{
+  "screens": [
+    {
+      "deviceType": "DESKTOP",
+      "height": "2048",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/bf4caaff855045c1829210606a90e7ca:download",
+        "mimeType": "text/html",
+        "name": "projects/7629676853865999007/files/bf4caaff855045c1829210606a90e7ca"
+      },
+      "name": "projects/7629676853865999007/screens/59e5fe1b5f8244aba38feb9b45622506",
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/0ad7557d273c4e7799a8c7feacd5aec4:download",
+        "mimeType": "png",
+        "name": "projects/7629676853865999007/files/0ad7557d273c4e7799a8c7feacd5aec4"
+      },
+      "title": "01 首页 · 小组件总览",
+      "width": "2560"
+    },
+    {
+      "deviceType": "DESKTOP",
+      "height": "2048",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/5b90a88991854df4858862da3b70c66f:download",
+        "mimeType": "text/html",
+        "name": "projects/7629676853865999007/files/5b90a88991854df4858862da3b70c66f"
+      },
+      "name": "projects/7629676853865999007/screens/6759fb9731394df2be768b85987a0320",
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/583cd95c65ef431a8a1cc7cd709e893e:download",
+        "mimeType": "png",
+        "name": "projects/7629676853865999007/files/583cd95c65ef431a8a1cc7cd709e893e"
+      },
+      "title": "05 应用 · 全屏启动器",
+      "width": "2880"
+    },
+    {
+      "deviceType": "DESKTOP",
+      "height": "2048",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/cecb6aae21dc49baa916ebd9b8e9107a:download",
+        "mimeType": "text/html",
+        "name": "projects/7629676853865999007/files/cecb6aae21dc49baa916ebd9b8e9107a"
+      },
+      "name": "projects/7629676853865999007/screens/1e71e9a7e66144f3bfa9df620d95a2c9",
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/f838e1cd933e4b6c983e52bce482ac49:download",
+        "mimeType": "png",
+        "name": "projects/7629676853865999007/files/f838e1cd933e4b6c983e52bce482ac49"
+      },
+      "title": "06 文件暂存",
+      "width": "2560"
+    },
+    {
+      "deviceType": "DESKTOP",
+      "height": "2048",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/72a80300ac3f470eb9e1ed4087f731a1:download",
+        "mimeType": "text/html",
+        "name": "projects/7629676853865999007/files/72a80300ac3f470eb9e1ed4087f731a1"
+      },
+      "name": "projects/7629676853865999007/screens/b05e4d6ea2394594894894e3bfbbe4b9",
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/f3ddcb48b1924ecfb547a246091e9c6f:download",
+        "mimeType": "png",
+        "name": "projects/7629676853865999007/files/f3ddcb48b1924ecfb547a246091e9c6f"
+      },
+      "title": "08 系统 · 状态监控",
+      "width": "2560"
+    },
+    {
+      "deviceType": "DESKTOP",
+      "height": "2048",
+      "htmlCode": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/0d0071e709f641b39c74d40d2ad06e05:download",
+        "mimeType": "text/html",
+        "name": "projects/7629676853865999007/files/0d0071e709f641b39c74d40d2ad06e05"
+      },
+      "name": "projects/7629676853865999007/screens/dff7cd60b4634684812d426d993a84de",
+      "screenType": "DESIGN",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/feaec2bf086045b79b116c126a83671a:download",
+        "mimeType": "png",
+        "name": "projects/7629676853865999007/files/feaec2bf086045b79b116c126a83671a"
+      },
+      "title": "01 首页 · 小组件总览",
+      "width": "2560"
+    },
+    {
+      "height": "1024",
+      "htmlCode": {},
+      "name": "projects/7629676853865999007/screens/4f05773f165248528cb5fa81f534db0b",
+      "screenType": "IMAGE",
+      "screenshot": {
+        "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/e731e11a11b4483d8911259c7fd935e5:download",
+        "mimeType": "jpeg",
+        "name": "projects/7629676853865999007/files/e731e11a11b4483d8911259c7fd935e5"
+      },
+      "title": "Vibrant album cover artwork for indie rock song The Brightest Star in the Night Sky (夜空中最亮的星) by Escape Plan (逃跑计划), deep midnight blue starry night sky, glowing cosmic dust, vinyl record aesthetic, high fidelity, polished album art",
+      "width": "1024"
+    },
+    {
+      "deviceType": "DESKTOP",
+      "height": "1600",
+      "width": "2560",
+      "id": "12353834128106382249",
+      "name": "projects/7629676853865999007/screens/12353834128106382249",
+      "title": "09 应用管理 · 运行中与后台应用守护",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "status": "COMPLETE",
+        "displayMode": "HTML"
+      },
+      "screenshot": {
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBqZePmIVE2hc1W9uhoUYjdvEjYLFAda8n6UmxkWJfEck6cd_nLVDNc5xNLMgINSY1ymYCyscRNamV_h8RG6vDLdVuzEcaTsbvFQ01HSkYmB1Y85IC7XBDgEL8Q9JbbRW2HeJ2uTAFZXtAeiBMhpfiIirQsQXy7fx6vibm19XVKjjM5fH9SIVvk78gRg3iaGpqUst6K6z4wo0VQaBXAaJ6fGt8__PkZXSggBycTGktBmScXkGl7wUBNOmo_KR0CM16BbsHpDZ5EMg",
+        "name": "projects/7629676853865999007/files/12353834128106383362"
+      }
+    }
+  ]
+}

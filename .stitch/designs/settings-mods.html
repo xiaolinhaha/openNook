@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>18 设置 · 外观</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* macOS-style custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    /* Custom range input styling matching macOS Ventura/Sonoma */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: #232730;
+      height: 4px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 1px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"/></head>
+<body class="bg-[#08090d] text-[#e1e2ea] min-h-screen w-full flex items-center justify-center p-0 m-0 overflow-hidden select-none">
+<!-- Native macOS Window: 880x640 -->
+<div class="w-[880px] h-[640px] bg-[#12151c]/95 backdrop-blur-2xl border border-white/10 rounded-[18px] shadow-2xl flex overflow-hidden relative">
+<!-- Left Sidebar: exactly 190px -->
+<aside class="w-[190px] h-full bg-[#10131a] border-r border-white/[0.07] flex flex-col justify-between shrink-0">
+<div class="flex flex-col">
+<!-- macOS Window Traffic Lights -->
+<div class="pt-4 pl-4 pb-3 flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#ff5f57] border border-[#e0443e]/50 hover:opacity-80 transition cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#febc2e] border border-[#d89e24]/50 hover:opacity-80 transition cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-[#28c840] border border-[#1aab29]/50 hover:opacity-80 transition cursor-pointer"></div>
+</div>
+<!-- Brand Name -->
+<div class="px-4 pt-1 pb-3">
+<div class="text-[15px] font-semibold tracking-tight text-white flex items-center gap-1.5">
+<span>openNook</span>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="px-2 space-y-[2px] text-[13px]">
+<!-- 1. 小组件 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">小组件</span>
+</a>
+<!-- 2. 通用 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">通用</span>
+</a>
+<!-- 3. 外观 (Selected Category) -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#0e84ff] text-white font-medium shadow-sm transition" href="#">
+<svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">外观</span>
+</a>
+<!-- 4. 系统状态 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">系统状态</span>
+</a>
+<!-- 5. 笔记与剪贴板 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">笔记与剪贴板</span>
+</a>
+<!-- 6. 常用应用 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">常用应用</span>
+</a>
+<!-- 7. 权限 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">权限</span>
+</a>
+<!-- 8. 模块管理 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">模块管理</span>
+</a>
+<!-- 9. 自定义 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">自定义</span>
+</a>
+<!-- 10. 关于 -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition" href="#">
+<svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="truncate">关于</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-3.5 py-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-slate-500">
+<span class="font-mono">v2.6.0</span>
+<div class="w-5 h-5 rounded-full bg-white/[0.06] flex items-center justify-center text-slate-400 hover:text-white cursor-pointer transition">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</aside>
+<!-- Main Content Area: 690px width -->
+<main class="flex-1 h-full bg-[#141822] flex flex-col overflow-hidden"><div class="flex flex-col w-full h-full text-on-surface">
+<!-- Content Area Viewport: exactly fits the 690px width of the native macOS settings window shell -->
+<div class="flex flex-col h-full justify-between p-space-md select-none overflow-hidden">
+<!-- Top Header -->
+<header class="flex flex-col gap-space-xs shrink-0 pb-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-sm text-headline-sm text-white tracking-tight">模块管理</h1>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase">
+            内置扩展
+          </span>
+</div>
+<!-- Live Daemon Status Pill -->
+<div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-low shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">常驻后台激活</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-outline">
+        管理 openNook 在灵动岛与桌面 HUD 中启用的所有功能模块及挂载状态。
+      </p>
+</header>
+<!-- Main Grouped List Card -->
+<div class="flex-1 min-h-0 my-space-xs bg-surface-container-low rounded-xl shadow-xl overflow-hidden flex flex-col">
+<div class="overflow-y-auto flex-1 divide-y divide-surface-container-highest/40" id="module-scroll-list">
+<!-- Module 1: 首页 (Active) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">首页</span>
+<span class="font-label-sm text-label-sm text-outline">Home</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">灵动岛多组件聚合看板、时间天候与日历网格。</span>
+</div>
+</div>
+<!-- Toggle Active -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" onchange="toggleModule(this, 'home')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 2: 应用 (Active) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">apps</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">应用</span>
+<span class="font-label-sm text-label-sm text-outline">Apps</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">全屏与抽屉式应用启动器，支持按键快速呼出。</span>
+</div>
+</div>
+<!-- Toggle Active -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" onchange="toggleModule(this, 'apps')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 3: Codex (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">Codex</span>
+<span class="font-label-sm text-label-sm text-tertiary">LLM Copilot</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">大模型推理状态、Token 吞吐遥测与最近会话直达。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'codex')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 4: 系统 (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">系统</span>
+<span class="font-label-sm text-label-sm text-outline">System Telemetry</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">CPU、GPU、内存及存储使用率实时四环监控。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'system')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 5: Now Playing (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">Now Playing</span>
+<span class="font-label-sm text-label-sm text-outline">Media HUD</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">媒体播放控制、实时声波与 Apple Music 灵动岛胶囊联动。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'nowplaying')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 6: Weather (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">partly_cloudy_day</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">Weather</span>
+<span class="font-label-sm text-label-sm text-outline">Radar &amp; Forecast</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">本地气温、微气候预警与多云降水雷达趋势。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'weather')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 7: World Clock (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">World Clock</span>
+<span class="font-label-sm text-label-sm text-outline">Timezone Sunline</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">全球重点时区时钟与昼夜晨昏线光影投影。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'worldclock')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 8: ISS (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">satellite_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">ISS</span>
+<span class="font-label-sm text-label-sm text-outline">Orbit Tracker</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">国际空间站实时地面投影轨迹与过境倒计时遥测。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'iss')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 9: Timer (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">Timer</span>
+<span class="font-label-sm text-label-sm text-outline">Pomodoro Focus</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">番茄工作法预设、快捷倒计时与结束提示音调度。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'timer')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 10: Herdr (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">Herdr</span>
+<span class="font-label-sm text-label-sm text-outline">Agent Runtime</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">多模型 Agent 运行时调度、代码执行任务与终端管线。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'herdr')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Module 11: Containers (Inactive) -->
+<div class="flex items-center justify-between p-space-md hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0 pr-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">deployed_code</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-white">Containers</span>
+<span class="font-label-sm text-label-sm text-outline">Apple Container</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline truncate">Apple container 运行时容器轻量监控与极简启停。</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" onchange="toggleModule(this, 'containers')" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Bottom Actions & System Sync Footnote -->
+<footer class="flex flex-col gap-space-xs shrink-0 pt-space-xs">
+<div class="flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface transition-colors shadow-sm active:scale-95 duration-100" onclick="showFeedback('已调用 Finder 打开 modules 目录')" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">folder_open</span>
+<span class="font-label-md text-label-md font-medium">打开模块文件夹</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface transition-colors shadow-sm active:scale-95 duration-100" onclick="showFeedback('正在打开 AGENTS.md 文档')" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">menu_book</span>
+<span class="font-label-md text-label-md font-medium">打开 AGENTS.md 指南</span>
+</button>
+</div>
+<div class="hidden font-label-sm text-label-sm text-primary transition-opacity duration-300" id="sync-toast">
+          已写回 layout.json
+        </div>
+</div>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span class="font-body-sm text-body-sm text-outline">提示：模块状态已与 <code class="px-1.5 py-0.5 rounded bg-surface-container-highest font-mono text-white text-[11px]">~/.config/opennook/layout.json</code> 保持双向同步。</span>
+</div>
+</footer>
+</div>
+</div>
+<script>
+  function toggleModule(checkbox, moduleId) {
+    const toast = document.getElementById('sync-toast');
+    if (toast) {
+      toast.classList.remove('hidden');
+      toast.textContent = (checkbox.checked ? '已启用并同步: ' : '已禁用并同步: ') + moduleId;
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2000);
+    }
+  }
+
+  function showFeedback(msg) {
+    const toast = document.getElementById('sync-toast');
+    if (toast) {
+      toast.classList.remove('hidden');
+      toast.textContent = msg;
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+  }
+</script></main>
+</div>
+</body></html>

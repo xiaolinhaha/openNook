@@ -1,0 +1,27 @@
+{
+  "slug": "weather",
+  "title": "10 天气",
+  "sources": [
+    "crates/nook/mods/weather/main.js",
+    "assets/screens/weather.png"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/edce118480704a4980e3429eecb936dc",
+      "id": "edce118480704a4980e3429eecb936dc",
+      "title": "10 天气",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/weather.html",
+        ".stitch/designs/weather.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已完成 openNook **“10 天气”** 灵动岛展开面板的高保真重构：\n\n- **布局与形态**：采用严格贴合 macOS 顶部刘海的居中展开岛屿面板，具备扁平顶部与精致圆润的底部边角，置于沉浸克制的深色桌面背景之上。\n- **导航与顶栏**：左侧内置紧凑页面图标切换项，中央保留相机刘海避空区与状态指示，右侧配有页面标示及设置齿轮按钮。\n- **全景夜空天气卡片**：\n  - **左侧**：醒目突出的大字号 **5°** 实时气温，下方排布清晰的「晴朗夜晚 · 柏林 / Clear night · Berlin」状态与 **H 7° / L 1°** 最高最低温指示。\n  - **中部**：细腻渲染的深邃星空夜幕、散落的微弱星点与柔和发光的月牙插画。\n  - **右侧**：紧凑对齐的垂直指标栏，包含 **WIND 8 km/h**、**HUMIDITY 80%** 与 **UV 0** 及配套线性图标。\n- 整体全面遵循 `Obsidian Pulse` 设计系统的深黑质感与极简微交互风格。",
+    "切换为白天多云或雨天动效预报模式",
+    "展开展示未来 24 小时逐小时气温走势折线",
+    "添加空气质量 (AQI) 与气压趋势卡片"
+  ],
+  "canvasInstanceId": "edce118480704a4980e3429eecb936dc"
+}

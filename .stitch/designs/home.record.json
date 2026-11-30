@@ -1,0 +1,27 @@
+{
+  "slug": "home",
+  "title": "01 首页 · 小组件总览",
+  "sources": [
+    "crates/nook/mods/dashboard/main.js",
+    "user screenshot"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/dff7cd60b4634684812d426d993a84de",
+      "id": "dff7cd60b4634684812d426d993a84de",
+      "title": "01 首页 · 小组件总览",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/home.html",
+        ".stitch/designs/home.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已完成对「01 首页 · 小组件总览」的两个精确布局修正：\n\n### 调整详情：\n1. **灵动岛面板贴顶 (y=0) 与下垂形态**：\n   - 移除画板内所有顶部外边距与内补丁，将主面板直接贴合画布顶边（`y=0`），水平方向维持精准居中，背景保持纯黑深邃。\n   - 顶部两个角设为直角（`border-top-left-radius: 0; border-top-right-radius: 0;`），无缝契合从屏幕物理顶缘垂下的灵动岛物理形态；底部保持优雅的大圆角弧度。\n\n2. **快捷启动按钮规格与对齐**：\n   - 最右侧 5 个快捷启动按钮全部重构为统一规格的紧凑正方形（严格 `56px × 56px`），移除了纵向拉伸，内部图标与触控区域保持居中。\n   - 按钮之间设置了 `8px` 的标准间距，并在下排卡片行中保持垂直居中对齐。\n\n所有其他已修正的文字、颜色、数值、圆环配置及功能模块均完整原样保留。",
+    "调整快捷启动按钮的背景色或悬浮动效",
+    "微调面板垂下部分的宽度与左右留白",
+    "为灵动岛收起/展开添加动画过渡状态"
+  ],
+  "canvasInstanceId": "dff7cd60b4634684812d426d993a84de"
+}

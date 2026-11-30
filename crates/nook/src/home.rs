@@ -133,6 +133,8 @@ pub enum DisplayMode {
     Main,
     /// Whichever display the pointer is on.
     Pointer,
+    /// Show the island on every connected display simultaneously.
+    All,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
@@ -172,6 +174,9 @@ pub struct IslandOptions {
     /// Fade and retract dolls when the pointer moves over them.
     #[serde(rename = "dollsAvoidCursor", default)]
     pub dolls_avoid_cursor: bool,
+    /// Custom watermark label used by File Shelf's one-click image watermark.
+    #[serde(rename = "watermarkText", default)]
+    pub watermark_text: String,
 }
 
 fn default_true() -> bool {
@@ -196,6 +201,7 @@ impl Default for IslandOptions {
             dolls: true,
             dolls_active_only: false,
             dolls_avoid_cursor: false,
+            watermark_text: String::new(),
         }
     }
 }

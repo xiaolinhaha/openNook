@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 世界时钟</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #05070a;
+      overflow-x: hidden;
+      min-height: 900px;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* openNook Notch HUD Panel Styling */
+    .notch-island {
+      background: rgba(16, 19, 26, 0.94);
+      backdrop-filter: blur(40px) saturate(190%);
+      -webkit-backdrop-filter: blur(40px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: none;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8),
+                  0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+    .map-dot {
+      fill: #222938;
+      transition: fill 0.2s ease;
+    }
+    .map-dot-day {
+      fill: #435472;
+    }
+    .map-dot-highlight {
+      fill: #60a5fa;
+    }
+    .night-overlay {
+      background: radial-gradient(ellipse 70% 55% at 28% 45%, rgba(10, 13, 20, 0.72) 0%, rgba(10, 13, 20, 0.88) 100%);
+    }
+    /* Pulse effect for active location */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-effect {
+      animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-start min-h-[900px] w-full text-slate-200 select-none">
+
+  <!-- Main Notch HUD Utility Panel (approx 1200px wide at 2x / 600-640px equivalent presentation) -->
+  <div class="notch-island w-[620px] rounded-b-[32px] pt-2 pb-5 px-5 flex flex-col relative z-20">
+    
+    <!-- Top Notch Header Bar with Camera Exclusion Gap -->
+    <div class="flex items-center justify-between h-9 px-1 mb-2">
+      <!-- Left: Compact Page Icon Tabs -->
+      <div class="flex items-center space-x-1.5">
+        <!-- Home / Overview Tab -->
+        <button class="p-1.5 text-slate-500 hover:text-slate-300 rounded-lg hover:bg-white/5 transition" title="首页">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </button>
+        <!-- App Grid Tab -->
+        <button class="p-1.5 text-slate-500 hover:text-slate-300 rounded-lg hover:bg-white/5 transition" title="启动器">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+        </button>
+        <!-- World Clock Tab (Selected Active) -->
+        <div class="flex items-center space-x-1.5 bg-[#0e84ff]/20 text-[#38bdf8] px-2.5 py-1 rounded-full border border-[#0e84ff]/40 shadow-sm shadow-[#0e84ff]/20">
+          <svg class="w-3.5 h-3.5 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-xs font-medium tracking-tight">世界时钟</span>
+        </div>
+      </div>
+
+      <!-- Center: Hardware Camera Exclusion Gap (Physical Notch placeholder) -->
+      <div class="w-36 h-4 flex items-center justify-center space-x-1.5 opacity-40">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700/80"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+      </div>
+
+      <!-- Right: Page Name and Settings Gear -->
+      <div class="flex items-center space-x-2.5">
+        <span class="text-[12px] font-medium text-slate-400 tracking-wide">世界时钟 · 全球时刻</span>
+        <button class="p-1.5 text-slate-500 hover:text-slate-300 rounded-lg hover:bg-white/5 transition" title="偏好设置">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Body: Dot-Matrix World Map Container -->
+    <div class="relative w-full h-[290px] rounded-2xl bg-[#0c0f16]/90 border border-white/[0.05] overflow-hidden flex items-center justify-center shadow-inner">
+      
+      <!-- Day / Night Terminator Ambient Shading -->
+      <!-- Left side (Americas/Pacific) has daytime fading into night across Atlantic/Europe -->
+      <div class="absolute inset-0 pointer-events-none z-0">
+        <!-- Sun illumination zone (Pacific to West coast Americas) -->
+        <div class="absolute top-0 bottom-0 left-0 w-[42%] bg-gradient-to-r from-blue-900/15 via-blue-500/10 to-transparent"></div>
+        <!-- Night shade covering Eastern Europe, Asia, Africa with clear terminator curve -->
+        <div class="absolute top-0 bottom-0 right-0 w-[64%] bg-gradient-to-l from-[#04060a]/90 via-[#070b12]/75 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a0d14] to-transparent"></div>
+      </div>
+
+      <!-- Dot-Matrix SVG Graphic with Realistic Continents & Terminator Curves -->
+      <svg class="w-[580px] h-[270px] relative z-10" viewBox="0 0 580 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Day/Night Gradient for dots -->
+          <linearGradient id="terminator-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4a6088" />
+            <stop offset="35%" stop-color="#3b4d6e" />
+            <stop offset="48%" stop-color="#2a364e" />
+            <stop offset="65%" stop-color="#182030" />
+            <stop offset="100%" stop-color="#141a27" />
+          </linearGradient>
+
+          <!-- Day Terminator Mask Curve (Solar angle curve) -->
+          <path id="terminator-curve" d="M 230,0 C 245,60 270,120 220,180 C 180,230 190,270 190,270 L 0,270 L 0,0 Z" />
+        </defs>
+
+        <!-- Terminator soft line boundary -->
+        <path d="M 240,0 C 265,70 280,135 235,195 C 205,235 210,270 210,270" stroke="#38bdf8" stroke-opacity="0.35" stroke-dasharray="3 4" stroke-width="1.2" fill="none" />
+
+        <!-- Dot Matrix Representation of Continents -->
+        <g id="world-dots" fill="#202736">
+          <!-- North America -->
+          <!-- Alaska & NW -->
+          <circle cx="48" cy="38" r="1.6" fill="#506690"/><circle cx="58" cy="36" r="1.6" fill="#506690"/><circle cx="68" cy="40" r="1.6" fill="#506690"/>
+          <circle cx="54" cy="48" r="1.6" fill="#506690"/><circle cx="64" cy="46" r="1.6" fill="#506690"/><circle cx="74" cy="44" r="1.6" fill="#506690"/>
+          <!-- Canada -->
+          <circle cx="84" cy="36" r="1.6" fill="#4a6088"/><circle cx="94" cy="34" r="1.6" fill="#4a6088"/><circle cx="104" cy="32" r="1.6" fill="#4a6088"/><circle cx="114" cy="30" r="1.6" fill="#4a6088"/><circle cx="124" cy="34" r="1.6" fill="#4a6088"/><circle cx="134" cy="32" r="1.6" fill="#4a6088"/>
+          <circle cx="84" cy="46" r="1.6" fill="#506690"/><circle cx="94" cy="44" r="1.6" fill="#506690"/><circle cx="104" cy="42" r="1.6" fill="#506690"/><circle cx="114" cy="42" r="1.6" fill="#4a6088"/><circle cx="124" cy="44" r="1.6" fill="#4a6088"/><circle cx="134" cy="42" r="1.6" fill="#4a6088"/><circle cx="144" cy="40" r="1.6" fill="#4a6088"/><circle cx="154" cy="42" r="1.6" fill="#4a6088"/>
+          <!-- Greenland -->
+          <circle cx="178" cy="24" r="1.6" fill="#4a6088"/><circle cx="188" cy="22" r="1.6" fill="#4a6088"/><circle cx="198" cy="24" r="1.6" fill="#4a6088"/><circle cx="188" cy="32" r="1.6" fill="#3b4d6e"/>
+          <!-- USA (West to East) -->
+          <circle cx="74" cy="56" r="1.6" fill="#5b75a6"/><circle cx="84" cy="56" r="1.6" fill="#5b75a6"/><circle cx="94" cy="54" r="1.6" fill="#5b75a6"/><circle cx="104" cy="54" r="1.6" fill="#5b75a6"/><circle cx="114" cy="52" r="1.6" fill="#506690"/><circle cx="124" cy="52" r="1.6" fill="#506690"/><circle cx="134" cy="52" r="1.6" fill="#506690"/><circle cx="144" cy="54" r="1.6" fill="#4a6088"/>
+          <circle cx="78" cy="66" r="1.6" fill="#6480b4"/><circle cx="88" cy="66" r="1.6" fill="#5b75a6"/><circle cx="98" cy="64" r="1.6" fill="#5b75a6"/><circle cx="108" cy="64" r="1.6" fill="#5b75a6"/><circle cx="118" cy="62" r="1.6" fill="#506690"/><circle cx="128" cy="64" r="1.6" fill="#506690"/><circle cx="138" cy="64" r="1.6" fill="#506690"/><circle cx="148" cy="66" r="1.6" fill="#4a6088"/>
+          <!-- San Francisco area & California -->
+          <circle cx="80" cy="76" r="1.8" fill="#93c5fd"/><circle cx="90" cy="76" r="1.6" fill="#5b75a6"/><circle cx="100" cy="74" r="1.6" fill="#5b75a6"/><circle cx="110" cy="74" r="1.6" fill="#5b75a6"/><circle cx="120" cy="74" r="1.6" fill="#506690"/><circle cx="130" cy="74" r="1.6" fill="#506690"/><circle cx="140" cy="74" r="1.6" fill="#506690"/>
+          <!-- New York & US East -->
+          <circle cx="84" cy="86" r="1.6" fill="#5b75a6"/><circle cx="94" cy="86" r="1.6" fill="#5b75a6"/><circle cx="104" cy="84" r="1.6" fill="#5b75a6"/><circle cx="114" cy="84" r="1.6" fill="#5b75a6"/><circle cx="124" cy="84" r="1.6" fill="#506690"/><circle cx="134" cy="84" r="1.6" fill="#506690"/><circle cx="144" cy="82" r="1.8" fill="#93c5fd"/><circle cx="152" cy="80" r="1.6" fill="#4a6088"/>
+          <!-- Mexico & Central America -->
+          <circle cx="92" cy="98" r="1.6" fill="#506690"/><circle cx="102" cy="98" r="1.6" fill="#506690"/><circle cx="112" cy="100" r="1.6" fill="#506690"/><circle cx="122" cy="102" r="1.6" fill="#4a6088"/>
+          <circle cx="106" cy="110" r="1.6" fill="#506690"/><circle cx="114" cy="112" r="1.6" fill="#4a6088"/><circle cx="124" cy="118" r="1.6" fill="#4a6088"/><circle cx="132" cy="126" r="1.6" fill="#4a6088"/>
+
+          <!-- South America -->
+          <circle cx="138" cy="136" r="1.6" fill="#4a6088"/><circle cx="148" cy="136" r="1.6" fill="#4a6088"/><circle cx="158" cy="138" r="1.6" fill="#3b4d6e"/>
+          <circle cx="140" cy="146" r="1.6" fill="#4a6088"/><circle cx="150" cy="146" r="1.6" fill="#3b4d6e"/><circle cx="160" cy="146" r="1.6" fill="#33425f"/><circle cx="170" cy="148" r="1.6" fill="#2d3b55"/>
+          <circle cx="142" cy="156" r="1.6" fill="#3b4d6e"/><circle cx="152" cy="156" r="1.6" fill="#33425f"/><circle cx="162" cy="158" r="1.6" fill="#2d3b55"/><circle cx="172" cy="160" r="1.6" fill="#26324a"/>
+          <circle cx="146" cy="166" r="1.6" fill="#33425f"/><circle cx="156" cy="166" r="1.6" fill="#2d3b55"/><circle cx="166" cy="168" r="1.6" fill="#26324a"/><circle cx="176" cy="170" r="1.6" fill="#202a3f"/>
+          <circle cx="148" cy="176" r="1.6" fill="#2d3b55"/><circle cx="158" cy="178" r="1.6" fill="#26324a"/><circle cx="166" cy="180" r="1.6" fill="#202a3f"/>
+          <circle cx="150" cy="188" r="1.6" fill="#26324a"/><circle cx="158" cy="190" r="1.6" fill="#202a3f"/>
+          <circle cx="152" cy="200" r="1.6" fill="#202a3f"/><circle cx="156" cy="208" r="1.6" fill="#1b2335"/><circle cx="158" cy="218" r="1.6" fill="#182030"/>
+
+          <!-- Europe & UK -->
+          <!-- UK & London -->
+          <circle cx="240" cy="58" r="1.8" fill="#93c5fd"/><circle cx="242" cy="66" r="1.6" fill="#384968"/>
+          <!-- Scandinavia -->
+          <circle cx="260" cy="34" r="1.6" fill="#2a374f"/><circle cx="268" cy="30" r="1.6" fill="#26324a"/><circle cx="276" cy="32" r="1.6" fill="#222b40"/>
+          <circle cx="262" cy="44" r="1.6" fill="#26324a"/><circle cx="270" cy="42" r="1.6" fill="#222b40"/>
+          <!-- Western & Central Europe / Berlin -->
+          <circle cx="250" cy="62" r="1.6" fill="#32405a"/><circle cx="260" cy="60" r="1.8" fill="#60a5fa"/><circle cx="270" cy="60" r="1.6" fill="#243044"/><circle cx="280" cy="58" r="1.6" fill="#202a3e"/><circle cx="290" cy="58" r="1.6" fill="#1c2538"/>
+          <circle cx="248" cy="72" r="1.6" fill="#2c3a52"/><circle cx="258" cy="70" r="1.6" fill="#26344b"/><circle cx="268" cy="70" r="1.6" fill="#222c40"/><circle cx="278" cy="68" r="1.6" fill="#1e273a"/>
+          <circle cx="244" cy="80" r="1.6" fill="#26344b"/><circle cx="254" cy="80" r="1.6" fill="#222e43"/><circle cx="264" cy="80" r="1.6" fill="#1f283b"/><circle cx="274" cy="78" r="1.6" fill="#1c2436"/>
+
+          <!-- Africa -->
+          <circle cx="246" cy="94" r="1.6" fill="#243045"/><circle cx="256" cy="94" r="1.6" fill="#202a3e"/><circle cx="266" cy="94" r="1.6" fill="#1d2638"/><circle cx="276" cy="96" r="1.6" fill="#1a2232"/><circle cx="286" cy="98" r="1.6" fill="#171e2c"/>
+          <circle cx="238" cy="106" r="1.6" fill="#222c40"/><circle cx="248" cy="106" r="1.6" fill="#1e273a"/><circle cx="258" cy="106" r="1.6" fill="#1b2333"/><circle cx="268" cy="108" r="1.6" fill="#182030"/><circle cx="278" cy="110" r="1.6" fill="#161c2b"/><circle cx="288" cy="112" r="1.6" fill="#141926"/><circle cx="298" cy="114" r="1.6" fill="#121622"/>
+          <circle cx="246" cy="118" r="1.6" fill="#1e273a"/><circle cx="256" cy="118" r="1.6" fill="#1b2334"/><circle cx="266" cy="120" r="1.6" fill="#171f2e"/><circle cx="276" cy="122" r="1.6" fill="#151b28"/><circle cx="286" cy="124" r="1.6" fill="#131824"/>
+          <circle cx="256" cy="130" r="1.6" fill="#192131"/><circle cx="266" cy="132" r="1.6" fill="#161d2a"/><circle cx="276" cy="134" r="1.6" fill="#131925"/><circle cx="286" cy="136" r="1.6" fill="#111621"/>
+          <circle cx="262" cy="144" r="1.6" fill="#161d2a"/><circle cx="272" cy="146" r="1.6" fill="#131925"/><circle cx="282" cy="148" r="1.6" fill="#111621"/>
+          <circle cx="264" cy="158" r="1.6" fill="#141a27"/><circle cx="274" cy="160" r="1.6" fill="#121723"/>
+          <circle cx="268" cy="172" r="1.6" fill="#121723"/><circle cx="274" cy="174" r="1.6" fill="#101520"/>
+
+          <!-- Russia & Northern Asia (Night side) -->
+          <circle cx="310" cy="38" r="1.6" fill="#1a2233"/><circle cx="322" cy="36" r="1.6" fill="#182030"/><circle cx="334" cy="36" r="1.6" fill="#171e2e"/><circle cx="346" cy="34" r="1.6" fill="#161c2a"/><circle cx="358" cy="34" r="1.6" fill="#151b29"/><circle cx="370" cy="32" r="1.6" fill="#141a28"/><circle cx="382" cy="32" r="1.6" fill="#131926"/><circle cx="394" cy="30" r="1.6" fill="#121724"/><circle cx="406" cy="32" r="1.6" fill="#121724"/><circle cx="418" cy="34" r="1.6" fill="#111622"/><circle cx="430" cy="36" r="1.6" fill="#111622"/>
+          <circle cx="306" cy="48" r="1.6" fill="#182030"/><circle cx="318" cy="46" r="1.6" fill="#171e2e"/><circle cx="330" cy="46" r="1.6" fill="#161c2a"/><circle cx="342" cy="44" r="1.6" fill="#151b29"/><circle cx="354" cy="44" r="1.6" fill="#141a28"/><circle cx="366" cy="42" r="1.6" fill="#131926"/><circle cx="378" cy="42" r="1.6" fill="#121825"/><circle cx="390" cy="42" r="1.6" fill="#121724"/><circle cx="402" cy="42" r="1.6" fill="#111622"/><circle cx="414" cy="44" r="1.6" fill="#111622"/>
+          <circle cx="304" cy="58" r="1.6" fill="#171e2e"/><circle cx="316" cy="56" r="1.6" fill="#161c2a"/><circle cx="328" cy="56" r="1.6" fill="#151b29"/><circle cx="340" cy="56" r="1.6" fill="#141a28"/><circle cx="352" cy="54" r="1.6" fill="#131926"/><circle cx="364" cy="54" r="1.6" fill="#121825"/><circle cx="376" cy="54" r="1.6" fill="#121724"/><circle cx="388" cy="54" r="1.6" fill="#111622"/><circle cx="400" cy="54" r="1.6" fill="#111622"/><circle cx="412" cy="56" r="1.6" fill="#101520"/>
+
+          <!-- Middle East & Central Asia -->
+          <circle cx="300" cy="80" r="1.6" fill="#171e2e"/><circle cx="312" cy="78" r="1.6" fill="#161c2a"/><circle cx="324" cy="76" r="1.6" fill="#151b29"/><circle cx="336" cy="74" r="1.6" fill="#141a28"/><circle cx="348" cy="74" r="1.6" fill="#131926"/><circle cx="360" cy="72" r="1.6" fill="#121724"/>
+          <circle cx="298" cy="92" r="1.6" fill="#161c2a"/><circle cx="308" cy="90" r="1.6" fill="#151b29"/><circle cx="318" cy="90" r="1.6" fill="#141a28"/><circle cx="328" cy="88" r="1.6" fill="#131926"/><circle cx="338" cy="88" r="1.6" fill="#121724"/>
+
+          <!-- South Asia / India -->
+          <circle cx="342" cy="98" r="1.6" fill="#141a28"/><circle cx="352" cy="98" r="1.6" fill="#131926"/><circle cx="362" cy="96" r="1.6" fill="#121724"/><circle cx="372" cy="96" r="1.6" fill="#111622"/>
+          <circle cx="344" cy="110" r="1.6" fill="#131926"/><circle cx="352" cy="110" r="1.6" fill="#121724"/><circle cx="360" cy="110" r="1.6" fill="#111622"/>
+          <circle cx="348" cy="122" r="1.6" fill="#121724"/><circle cx="354" cy="124" r="1.6" fill="#111622"/>
+
+          <!-- East Asia / China / Japan -->
+          <circle cx="380" cy="66" r="1.6" fill="#131926"/><circle cx="392" cy="66" r="1.6" fill="#121724"/><circle cx="404" cy="66" r="1.6" fill="#111622"/><circle cx="416" cy="66" r="1.6" fill="#111622"/>
+          <circle cx="376" cy="76" r="1.6" fill="#131926"/><circle cx="388" cy="76" r="1.6" fill="#121724"/><circle cx="400" cy="76" r="1.6" fill="#111622"/><circle cx="412" cy="76" r="1.6" fill="#111622"/>
+          <circle cx="374" cy="86" r="1.6" fill="#121724"/><circle cx="386" cy="86" r="1.6" fill="#121724"/><circle cx="398" cy="86" r="1.6" fill="#111622"/>
+          <!-- Tokyo & Japan -->
+          <circle cx="426" cy="74" r="1.8" fill="#93c5fd"/><circle cx="432" cy="80" r="1.6" fill="#162030"/><circle cx="436" cy="88" r="1.6" fill="#141a28"/>
+
+          <!-- Southeast Asia -->
+          <circle cx="388" cy="108" r="1.6" fill="#121724"/><circle cx="396" cy="112" r="1.6" fill="#111622"/><circle cx="404" cy="116" r="1.6" fill="#101520"/>
+          <circle cx="402" cy="128" r="1.6" fill="#111622"/><circle cx="414" cy="132" r="1.6" fill="#101520"/><circle cx="426" cy="134" r="1.6" fill="#101520"/>
+
+          <!-- Australia & Oceania -->
+          <circle cx="430" cy="162" r="1.6" fill="#131926"/><circle cx="442" cy="160" r="1.6" fill="#121724"/><circle cx="454" cy="162" r="1.6" fill="#111622"/><circle cx="466" cy="166" r="1.6" fill="#101520"/>
+          <circle cx="424" cy="172" r="1.6" fill="#131926"/><circle cx="436" cy="172" r="1.6" fill="#121724"/><circle cx="448" cy="172" r="1.6" fill="#111622"/><circle cx="460" cy="174" r="1.6" fill="#101520"/>
+          <circle cx="432" cy="184" r="1.6" fill="#121724"/><circle cx="444" cy="184" r="1.6" fill="#111622"/><circle cx="456" cy="184" r="1.6" fill="#101520"/>
+          <circle cx="478" cy="198" r="1.6" fill="#101520"/><circle cx="484" cy="206" r="1.6" fill="#101520"/>
+        </g>
+
+        <!-- Connecting Subtle Geodesic Curves (Network feel) -->
+        <g stroke="rgba(255,255,255,0.06)" stroke-width="0.75" stroke-dasharray="2 3">
+          <!-- SF to NY -->
+          <path d="M 80,76 Q 112,65 144,82" />
+          <!-- NY to London -->
+          <path d="M 144,82 Q 192,54 240,58" />
+          <!-- London to Berlin -->
+          <path d="M 240,58 Q 250,55 260,60" />
+          <!-- Berlin to Tokyo -->
+          <path d="M 260,60 Q 343,26 426,74" />
+        </g>
+      </svg>
+
+      <!-- FLOATING CITY CAPSULE LABELS & PINS (Z-20) -->
+
+      <!-- 1. San Francisco: 12:35 (Daytime) -->
+      <!-- Coords: approx x=80, y=76 in SVG -> left: 80/580*100% ≈ 13.8%, top: 76/270*100% ≈ 28.1% -->
+      <div class="absolute left-[13.8%] top-[28.1%] -translate-x-1/2 -translate-y-full pb-2.5 flex flex-col items-center pointer-events-auto group">
+        <!-- Floating Capsule -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#181c26]/95 border border-white/10 shadow-lg shadow-black/50 backdrop-blur-md">
+          <span class="text-[11px] font-medium text-slate-300">San Francisco</span>
+          <span class="font-mono text-[11px] font-semibold text-sky-400">12:35</span>
+        </div>
+        <!-- Pin Dot & Stem -->
+        <div class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] mt-1"></div>
+      </div>
+
+      <!-- 2. New York: 15:35 (Daytime) -->
+      <!-- Coords: approx x=144, y=82 in SVG -> left: 144/580*100% ≈ 24.8%, top: 82/270*100% ≈ 30.4% -->
+      <div class="absolute left-[24.8%] top-[30.4%] -translate-x-1/2 -translate-y-full pb-2.5 flex flex-col items-center pointer-events-auto group">
+        <!-- Floating Capsule -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#181c26]/95 border border-white/10 shadow-lg shadow-black/50 backdrop-blur-md">
+          <span class="text-[11px] font-medium text-slate-300">New York</span>
+          <span class="font-mono text-[11px] font-semibold text-sky-400">15:35</span>
+        </div>
+        <!-- Pin Dot & Stem -->
+        <div class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] mt-1"></div>
+      </div>
+
+      <!-- 3. London: 20:35 (Evening / Twilight) -->
+      <!-- Coords: approx x=240, y=58 in SVG -> left: 240/580*100% ≈ 41.4%, top: 58/270*100% ≈ 21.5% -->
+      <div class="absolute left-[41.4%] top-[21.5%] -translate-x-1/2 -translate-y-full pb-2.5 flex flex-col items-center pointer-events-auto group">
+        <!-- Floating Capsule -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#181c26]/95 border border-white/10 shadow-lg shadow-black/50 backdrop-blur-md">
+          <span class="text-[11px] font-medium text-slate-300">London</span>
+          <span class="font-mono text-[11px] font-semibold text-indigo-300">20:35</span>
+        </div>
+        <!-- Pin Dot & Stem -->
+        <div class="w-1.5 h-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8] mt-1"></div>
+      </div>
+
+      <!-- 4. Berlin: 21:35 (Current Location Pin - Highly Highlighted) -->
+      <!-- Coords: approx x=260, y=60 in SVG -> left: 260/580*100% ≈ 44.8%, top: 60/270*100% ≈ 22.2% -->
+      <div class="absolute left-[44.8%] top-[22.2%] -translate-x-1/2 translate-y-2 pt-1 flex flex-col items-center pointer-events-auto z-30">
+        <!-- Pulse radar effect on map pin -->
+        <div class="relative flex items-center justify-center -mt-3.5 mb-1.5">
+          <div class="absolute w-5 h-5 rounded-full bg-[#0e84ff] pulse-effect"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#0e84ff] border-2 border-white shadow-[0_0_12px_#0e84ff]"></div>
+        </div>
+
+        <!-- Floating Capsule with Current Location Badge -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#0e84ff]/25 border border-[#0e84ff]/60 shadow-[0_4px_16px_rgba(14,132,255,0.35)] backdrop-blur-md">
+          <!-- Location Arrow/Dot indicator -->
+          <svg class="w-3 h-3 text-[#38bdf8]" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-[11px] font-semibold text-white tracking-tight">Berlin</span>
+          <span class="font-mono text-[11px] font-bold text-[#60a5fa]">21:35</span>
+          <span class="text-[9px] px-1 py-0.2 rounded bg-[#0e84ff] text-white font-medium">当前</span>
+        </div>
+      </div>
+
+      <!-- 5. Tokyo: 05:35 (Night / Early Dawn) -->
+      <!-- Coords: approx x=426, y=74 in SVG -> left: 426/580*100% ≈ 73.4%, top: 74/270*100% ≈ 27.4% -->
+      <div class="absolute left-[73.4%] top-[27.4%] -translate-x-1/2 -translate-y-full pb-2.5 flex flex-col items-center pointer-events-auto group">
+        <!-- Floating Capsule -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-[#181c26]/95 border border-white/10 shadow-lg shadow-black/50 backdrop-blur-md">
+          <span class="text-[11px] font-medium text-slate-300">Tokyo</span>
+          <span class="font-mono text-[11px] font-semibold text-indigo-300">05:35</span>
+        </div>
+        <!-- Pin Dot & Stem -->
+        <div class="w-1.5 h-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8] mt-1"></div>
+      </div>
+
+    </div>
+
+    <!-- Subdued footer helper pill inside island -->
+    <div class="flex items-center justify-between mt-3 px-2 text-[11px] text-slate-500 font-normal">
+      <div class="flex items-center space-x-4">
+        <span class="flex items-center space-x-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>白昼区域</span>
+        </span>
+        <span class="flex items-center space-x-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#182030] border border-slate-600"></span>
+          <span>黑夜区域</span>
+        </span>
+      </div>
+      <div class="flex items-center space-x-1 text-slate-500">
+        <span>UTC+2 (CEST) · 本地基准</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

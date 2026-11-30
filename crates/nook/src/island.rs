@@ -81,7 +81,7 @@ impl Notch {
                 let (w, h) = if info.has_notch {
                     (info.notch_width as f32, info.notch_height as f32)
                 } else {
-                    (200.0, 32.0)
+                    (200.0, 22.0)
                 };
                 Self {
                     w,
@@ -101,10 +101,11 @@ impl Notch {
                 has: true,
                 screen: (d.w as f32, d.h as f32),
             },
-            // Without a camera housing, a virtual one the size of a MacBook's.
+            // Without a camera housing, stay compact inside the menu bar so neither the pill nor
+            // peeking dolls press down onto windows below.
             None => Self {
                 w: (d.w * 0.1).clamp(180.0, 220.0) as f32,
-                h: 32.0,
+                h: (d.menu_bar as f32 - 5.0).clamp(20.0, 25.0),
                 has: false,
                 screen: (d.w as f32, d.h as f32),
             },
@@ -120,7 +121,7 @@ pub fn pick(
 ) -> Option<&crate::platform::Display> {
     let main = all.iter().find(|d| d.main).or(all.first());
     match mode {
-        DisplayMode::Notch => all
+        DisplayMode::Notch | DisplayMode::All => all
             .iter()
             .find(|d| d.notch.is_some())
             .or_else(|| all.iter().find(|d| d.builtin))
@@ -138,6 +139,30 @@ pub fn pick(
     }
 }
 
+/// Ordered target displays for `mode`: one display for single-screen modes, or all connected
+/// displays (primary/notch display first so slot 0 stays anchored) for [`DisplayMode::All`].
+pub fn pick_all(
+    mode: DisplayMode,
+    all: &[crate::platform::Display],
+    pointer: (f64, f64),
+) -> Vec<crate::platform::Display> {
+    match mode {
+        DisplayMode::All => {
+            let mut out = Vec::with_capacity(all.len());
+            if let Some(first) = pick(DisplayMode::Notch, all, pointer).copied() {
+                out.push(first);
+            }
+            for &d in all {
+                if !out.iter().any(|seen| seen.id == d.id) {
+                    out.push(d);
+                }
+            }
+            out
+        }
+        _ => pick(mode, all, pointer).copied().into_iter().collect(),
+    }
+}
+
 /// What the display watcher needs from the layout, read off the UI thread.
 pub static DISPLAY_MODE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 pub static HIDE_IN_FULL_SCREEN: std::sync::atomic::AtomicBool =
@@ -147,6 +172,7 @@ pub fn display_mode() -> DisplayMode {
     match DISPLAY_MODE.load(std::sync::atomic::Ordering::Relaxed) {
         1 => DisplayMode::Main,
         2 => DisplayMode::Pointer,
+        3 => DisplayMode::All,
         _ => DisplayMode::Notch,
     }
 }
@@ -157,6 +183,7 @@ fn share_options(o: &crate::home::IslandOptions) {
         DisplayMode::Notch => 0,
         DisplayMode::Main => 1,
         DisplayMode::Pointer => 2,
+        DisplayMode::All => 3,
     };
     DISPLAY_MODE.store(mode, Ordering::Relaxed);
     HIDE_IN_FULL_SCREEN.store(o.hide_in_full_screen, Ordering::Relaxed);
@@ -218,8 +245,14 @@ pub struct Island {
     /// How far the tab strip is scrolled, and where it was drawn (window points).
     tabs_offset: f32,
     tabs_rect: Cell<Option<[f32; 4]>>,
+    /// macOS CGWindowID for syncing native AppKit overlays such as IME text input.
+    pub window_number: Option<u32>,
+    /// Dispatches events from the native watermark `NSTextField` back into the island.
+    pub watermark_dispatch: Option<std::rc::Rc<dyn Fn(crate::platform::WatermarkInputEvent)>>,
     /// Hanging AI model companions below the closed notch.
     pub dolls: crate::dolls::Dolls,
+    /// Only the primary overlay publishes shared store topics (`island`, `layout`, `theme`).
+    pub publishes_island: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -285,7 +318,10 @@ impl Island {
             body_origin: Cell::new((0.0, 0.0)),
             tabs_offset: 0.0,
             tabs_rect: Cell::new(None),
+            window_number: None,
+            watermark_dispatch: None,
             dolls: crate::dolls::Dolls::new(),
+            publishes_island: true,
         }
     }
 
@@ -695,7 +731,9 @@ impl Island {
             }
         }
         self.theme = theme;
-        if let Some(m) = &self.mods {
+        if self.publishes_island
+            && let Some(m) = &self.mods
+        {
             m.publish("layout", raw);
             m.publish("theme", self.theme.to_json());
             m.publish("themes", crate::theme::list(&dir, &layout.theme));
@@ -795,10 +833,25 @@ impl Island {
         } else {
             None
         });
+        let wm_rect = if self.expanded
+            && self.selected.as_deref() == Some("file-shelf")
+            && self.file_shelf.watermark_panel_open()
+        {
+            cx.layout("shelf/watermark-input")
+        } else {
+            None
+        };
+        if let (Some(win), Some(cb)) = (self.window_number, self.watermark_dispatch.clone()) {
+            let initial = self.file_shelf.current_watermark_input();
+            crate::platform::sync_watermark_field(win, wm_rect, &initial, cb);
+        }
     }
 
     /// The island's state for mods (`island()`).
     pub fn publish(&self) {
+        if !self.publishes_island {
+            return;
+        }
         let Some(m) = &self.mods else { return };
         m.publish("island", self.state_json());
     }
@@ -900,8 +953,10 @@ impl Island {
         let arg = |k: &str| args.get(k).and_then(Value::as_str).map(str::to_owned);
         match command {
             "island.app-launcher-fullscreen" => {
-                let enabled = args.get("enabled").and_then(Value::as_bool).unwrap_or(true);
-                self.set_launcher_fullscreen(enabled.then_some(self.notch.screen));
+                if self.publishes_island {
+                    let enabled = args.get("enabled").and_then(Value::as_bool).unwrap_or(true);
+                    self.set_launcher_fullscreen(enabled.then_some(self.notch.screen));
+                }
             }
             "island.expand" => self.set_expanded(true),
             "island.collapse" => self.set_expanded(false),
@@ -925,7 +980,9 @@ impl Island {
             }
             "settings.open" => {
                 self.set_expanded(false);
-                if let Some(open) = &self.open_settings {
+                if self.publishes_island
+                    && let Some(open) = &self.open_settings
+                {
                     open();
                 }
             }
@@ -1120,6 +1177,7 @@ mod display_tests {
             w: 1800.0,
             h: 1169.0,
             notch: notch.then_some((220.0, 38.0)),
+            menu_bar: if notch { 38.0 } else { 22.0 },
             builtin: notch,
             main,
         }
@@ -1144,7 +1202,23 @@ mod display_tests {
         // No notch anywhere (an iMac, a closed MacBook): the main display.
         let flat = [d(3, 0.0, false, true)];
         assert_eq!(pick(DisplayMode::Notch, &flat, (0.0, 0.0)).unwrap().id, 3);
-        assert!(!Notch::of(&flat[0]).has);
+        let flat_notch = Notch::of(&flat[0]);
+        assert!(!flat_notch.has);
+        assert_eq!(flat_notch.h, 20.0);
+
+        // All mode: notch display anchors slot 0, followed by every connected display.
+        let picked_ids: Vec<u32> = pick_all(DisplayMode::All, &[d(2, 1800.0, false, true), d(1, 0.0, true, false)], (0.0, 0.0))
+            .into_iter()
+            .map(|d| d.id)
+            .collect();
+        assert_eq!(picked_ids, [1, 2]);
+        assert_eq!(
+            pick_all(DisplayMode::Main, &all, (0.0, 0.0))
+                .into_iter()
+                .map(|d| d.id)
+                .collect::<Vec<_>>(),
+            [2]
+        );
     }
 }
 
@@ -1205,6 +1279,7 @@ pub fn poll(s: &mut Island, _t: f64, tx: &mut Tx) -> bool {
         && s.launcher_fullscreen.is_none()
         && !s.hover
         && !s.fields.typing()
+        && !s.file_shelf.keeps_open()
         && !s.mod_dragging
         && !s.file_drop_hover
         && !s.context_menu_open
@@ -1242,9 +1317,10 @@ pub fn key(s: &mut Island, event: &rune::KeyEvent, tx: &mut Tx) -> bool {
 }
 
 pub fn window_focus(s: &mut Island, focused: bool, tx: &mut Tx) {
-    if !focused && s.fields.typing() {
+    if !focused && (s.fields.typing() || s.file_shelf.keeps_open()) {
         tx.blur();
         s.fields.blur_all(s.mods.as_ref());
+        s.file_shelf.blur();
         if s.expanded && !s.hover {
             s.left_at = Some(Instant::now());
             tx.wake_after(Duration::from_millis(s.layout.island.collapse_delay_ms));

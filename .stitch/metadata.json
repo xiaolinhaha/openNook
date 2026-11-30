@@ -1,0 +1,854 @@
+{
+  "projectId": "7629676853865999007",
+  "name": "projects/7629676853865999007",
+  "title": "openNook",
+  "url": "https://stitch.withgoogle.com/projects/7629676853865999007",
+  "designSystem": {
+    "name": "assets/18023689317531435698",
+    "specification": ".stitch/DESIGN.md",
+    "primaryColor": "#0a84ff",
+    "secondaryColor": "#30d158",
+    "backgroundColor": "#000000",
+    "fontFamily": "INTER"
+  },
+  "screens": [
+    {
+      "slug": "home",
+      "title": "01 首页 · 小组件总览",
+      "sources": [
+        "crates/nook/mods/dashboard/main.js",
+        "user screenshot"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "dff7cd60b4634684812d426d993a84de",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/dff7cd60b4634684812d426d993a84de",
+          "id": "dff7cd60b4634684812d426d993a84de",
+          "title": "01 首页 · 小组件总览",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/home.html",
+            ".stitch/designs/home.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成对「01 首页 · 小组件总览」的两个精确布局修正：\n\n### 调整详情：\n1. **灵动岛面板贴顶 (y=0) 与下垂形态**：\n   - 移除画板内所有顶部外边距与内补丁，将主面板直接贴合画布顶边（`y=0`），水平方向维持精准居中，背景保持纯黑深邃。\n   - 顶部两个角设为直角（`border-top-left-radius: 0; border-top-right-radius: 0;`），无缝契合从屏幕物理顶缘垂下的灵动岛物理形态；底部保持优雅的大圆角弧度。\n\n2. **快捷启动按钮规格与对齐**：\n   - 最右侧 5 个快捷启动按钮全部重构为统一规格的紧凑正方形（严格 `56px × 56px`），移除了纵向拉伸，内部图标与触控区域保持居中。\n   - 按钮之间设置了 `8px` 的标准间距，并在下排卡片行中保持垂直居中对齐。\n\n所有其他已修正的文字、颜色、数值、圆环配置及功能模块均完整原样保留。",
+        "调整快捷启动按钮的背景色或悬浮动效",
+        "微调面板垂下部分的宽度与左右留白",
+        "为灵动岛收起/展开添加动画过渡状态"
+      ]
+    },
+    {
+      "slug": "home-edit",
+      "title": "02 首页 · 编辑布局",
+      "sources": [
+        "crates/nook/mods/dashboard/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "73cc42590df846da8888f5fbaf76fbe4",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/73cc42590df846da8888f5fbaf76fbe4",
+          "id": "73cc42590df846da8888f5fbaf76fbe4",
+          "title": "02 首页 · 编辑布局",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/home-edit.html",
+            ".stitch/designs/home-edit.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已按照规范重构并生成「02 首页 · 编辑布局」界面（02 首页 · 编辑布局）：\n\n### 核心布局与交互状态重构：\n1. **原生灵动岛 HUD 宿主架构**：\n   - 居中置于 1440×900 宽屏纯净暗色 macOS 桌面背景上，面板宽度严格契合规格，顶部紧贴屏幕刘海与摄像头间隙，底部呈优雅圆角，外围桌面沉静无多余干扰。\n   - 顶部导航栏内嵌：左侧紧凑「首页 / 应用网格 / 文件夹」图标 Tab，中间摄像头防遮挡安全区，右侧显示「● 编辑布局」指示及设置齿轮按钮。\n\n2. **编辑工具栏（Edit Toolbar）**：\n   - 顶部提供完整操作条：「按住卡片拖动，松手保存位置」手势提示；\n   - 「一键换肤」支持「玻璃（当前高亮选中态）」、「霓虹」、「黑金」、「哑光」四种皮肤快捷切换；\n   - 右侧包含「重置」与「完成」主操作按钮。\n\n3. **两行网格与卡片编辑态（与 01 首页保持一致）**：\n   - **上排（2倍高度）**：\n     - **Codex 卡片**：37% 绿色额度条与重置周期，右上角附带 `[玻璃] [✕]` 皮肤标签与删除操作。\n     - **MAP 调度池卡片**：GPT 6.1 / Gemini 3.8 状态指示，附带 `[玻璃] [✕]`。\n     - **时钟天气卡片（正在拖拽态）**：浮动悬空带阴影与光晕边框，标示「拖拽中」，呈现半透明拖拽动势。\n     - **放置占位符（Placeholder Slot）**：卡片原位置呈现虚线轮廓占位槽，生动还原原生拖拽反馈。\n     - **日历热力格**：7 列 5 行方格月历，周三高亮，右上角附带 `[玻璃] [✕]`。\n     - **行尾插槽**：紧随其后放置「+ 添加小组件」虚线插槽。\n   - **下排（紧凑高度）**：\n     - **网络卡片**：深紫底 `#241039` 与细紫红边 `#db39ff`，琥珀金 `#ffb000` 进度条与速率，带 `[霓虹] [✕]`。\n     - **系统遥测四环**：CPU（蓝）、GPU（紫）、内存（橙）、存储（青），带 `[玻璃] [✕]`。\n     - **电池电源卡片**：100% 满电状态条，带 `[默认] [✕]`。\n     - **快捷启动卡片**：紧凑应用图标组，带 `[默认] [✕]`。\n     - **行尾插槽**：放置「+ 添加插槽」卡片。\n\n4. **底部状态与微动效细节**：\n   - 底部提示「openNook Native Island · 布局编辑模式 · 支持拖拽排序与微调尺寸」及快捷键撤销退出指引。\n   - 统一使用 Obsidian Pulse 设计语言规范，保持专业原生 macOS 效能工具的高保真质感。",
+        "切换到「霓虹」或「黑金」皮肤预览编辑态样式",
+        "在拖拽卡片上增加尺寸微调与吸附吸附网格网格线",
+        "返回 01 首页对比编辑态与展示态的细节一致性"
+      ]
+    },
+    {
+      "slug": "widget-picker",
+      "title": "03 首页 · 组件仓库",
+      "sources": [
+        "crates/nook/mods/dashboard/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "1fd6f83dfba752e2971b07152b6d4907",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/ad31ce9f4dae45e6bc268a5121f0e98d",
+          "id": "ad31ce9f4dae45e6bc268a5121f0e98d",
+          "title": "03 首页 · 组件仓库",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/widget-picker.html",
+            ".stitch/designs/widget-picker.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您精确重建 openNook 的「03 首页 · 组件仓库」界面：\n\n### 设计与架构要点\n1. **macOS 原生刘海吸附岛（Notch-Attached Island）**：\n   - 布局呈现于 1440×900 桌面画布中央顶部，保持约 1200px 宽度及自适应内容高度。\n   - 顶部导航栏精确设置了中央硬件摄像头避空区域（Camera Exclusion Gap）与状态指示点。\n2. **全局导航与仓库操作**：\n   - 左侧保留微型页面图标标签组（首页、组件仓库选中态、文件夹），中央摄像头区域留白，右侧提供清晰的「返回首页」操作按钮及设置齿轮图标。\n3. **组件仓库内容呈现**：\n   - 包含音乐播控（NowPlaying 音乐）、AI 智能便签（Codex 智能体）、时钟与微气象、系统遥测环（CPU/GPU/内存实时仪表）4款紧凑预览卡片。\n   - 每张卡片均呈现组件图标、中英文名称、风格标签（如“黑胶霓虹”、“深邃脉冲”）、微缩实时动态效果模拟、单行功能说明以及「放入首页」/「调整位置」操作。\n4. **设计系统一致性**：\n   - 完整遵循 `Obsidian Pulse` 暗色主题色谱、磨砂毛玻璃材质、纯净克制的静谧桌面背景，严谨还原中文字符与品牌视觉规范。",
+        "切换组件添加后的成功反馈状态",
+        "查看组件仓库更多规格选择（如 2×1、2×2）",
+        "调整为单色极简暗黑风格"
+      ]
+    },
+    {
+      "slug": "app-launcher",
+      "title": "04 应用 · 启动器",
+      "sources": [
+        "crates/nook/mods/app-launcher/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "9791b00f21fd59d1b6fc61b470deed6b",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/0acad360f4e340c7a228044246c74daa",
+          "id": "0acad360f4e340c7a228044246c74daa",
+          "title": "04 应用 · 启动器",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/app-launcher.html",
+            ".stitch/designs/app-launcher.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "我已按照 openNook 系统的设计系统与视觉规范，精准复现并构建了 **“04 应用 · 启动器”** 屏幕（桌面端 macOS 灵动岛顶端展开态）。\n\n### 核心结构与设计细节：\n1. **macOS 沉浸式外层环境**：顶部标准系统菜单栏（openNook 标志、菜单项及电量、聚焦搜索、控制中心与时间），底部保留键盘快捷提示 `⌥ + 空格`。\n2. **顶吸式灵动岛面板 (Native Island)**：\n   - 顶部居中集成物理硬件刘海（摄像头镜头、绿色指示灯与光感传感器）与宽幅避让间隙；\n   - 采用 `Obsidian Pulse` 暗色磨砂玻璃材质与柔和圆角轮廓。\n3. **顶栏多标签导航与状态**：\n   - 左侧为小组件首页、**应用启动器（高亮选中态，品牌蓝底）**与抽屉工具导航；\n   - 右侧显示当前功能名“应用启动器”与设置齿轮按钮。\n4. **居中搜索与操作**：\n   - 带有搜索图标、`⌘ F` 快捷键徽标及筛选图标的“搜索应用”输入框；\n   - 右侧配置“展开全部”全屏/扩展视图按钮。\n5. **精准 7 列应用图标网格**：\n   - 第一排：Finder、Safari、App Store、Terminal、Code、Codex（AI 助手带在线指示灯）、MAP（多模型网关带状态灯）；\n   - 第二排：Music、Notes、Calendar（动态周三 16 日历面板）、System Settings、Chrome、Preview、Photos；\n   - 细致复现各经典 Mac 应用图标色彩、拟真渐变与微交互悬浮态。\n6. **分页指示器**：底部居中对齐的三联分页圆点（当前第 2 页处于长条形高亮）。",
+        "查看应用图标的悬浮详情弹窗或右键上下文菜单",
+        "补充“展开全部”后的分类聚合或全屏列表视图",
+        "切换到“03 抽屉 · 工具箱”屏幕设计"
+      ]
+    },
+    {
+      "slug": "app-launcher-fullscreen",
+      "title": "05 应用 · 全屏启动器",
+      "sources": [
+        "crates/nook/mods/app-launcher/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "6759fb9731394df2be768b85987a0320",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/6759fb9731394df2be768b85987a0320",
+          "id": "6759fb9731394df2be768b85987a0320",
+          "title": "05 应用 · 全屏启动器",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/app-launcher-fullscreen.html",
+            ".stitch/designs/app-launcher-fullscreen.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已成功重构并生成 openNook 系统的全屏应用启动器界面 **“05 应用 · 全屏启动器”**（1440×900 桌面原生规格）：\n\n### 核心结构与设计系统考量\n1. **统一 macOS 原生体验**：\n   - 顶部保留 openNook 原生系统状态栏（包括应用菜单、三态指示胶囊、电量与时钟 `周三 16:09`），与已有首页小组件屏幕保持严格连续性与品牌语言统一。\n2. **启动器顶部控制与交互条**：\n   - **模式切换器**：首页 / 应用库（当前高亮激活态）/ 工作区。\n   - **居中全局搜索栏**：聚焦发光状态、快捷键标识（`⌘K` / `ESC`）与实时快捷占位符。\n   - **退出全屏与控制按钮**：位于右上角，支持快捷键 `⎋` (ESC) 退出全屏启动器。\n3. **分类筛选与 7 列网格布局**：\n   - 支持全部分类与子分类快速筛选（全部应用 42、开发工具、AI & 模型、生产效率、系统与监测、多媒体）。\n   - **7 列 × 3 行** 标准 Apple Squircle（平滑圆角）大图标网格，忠实延续小组件页面的应用生态（Codex Pro、MAP 调度池、Docker、系统遥测、快捷启动等），每款应用均配有副标题/运行状态标识。\n4. **底部微动效分页与键盘操作提示**：\n   - 居中三点分页控制器（当前处于第 1 页），底部提供原生按键映射指南（`←/→` 翻页、`⏎` 启动、`⌥ + 空格` 切换常驻收起状态）。",
+        "增加搜索状态下的即时过滤匹配视图",
+        "添加应用右键上下文菜单（强制退出、查看信息、移除）",
+        "为全屏启动器设计文件夹展开浮层态"
+      ]
+    },
+    {
+      "slug": "file-shelf",
+      "title": "06 文件暂存",
+      "sources": [
+        "crates/nook/src/file_shelf.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "86ab07ec3b8d4c0996b614f9bdcddb5b",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/86ab07ec3b8d4c0996b614f9bdcddb5b",
+          "id": "86ab07ec3b8d4c0996b614f9bdcddb5b",
+          "title": "06 文件暂存",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/file-shelf.html",
+            ".stitch/designs/file-shelf.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成对「06 文件暂存」页面布局的精准纠正与重构，将其彻底还原为符合 openNook 系统原生设计规范的贴顶单体灵动岛（Dynamic Island HUD）：\n\n### 核心布局与功能调整：\n1. **外围杂项彻底剥离**：\n   - 彻底移除了全高左侧侧边栏、左上品牌区域与侧栏导航列表。\n   - 移除了顶部的 macOS 全局菜单栏/状态栏（时间、电池、WiFi、状态指示等）。\n   - 清理了页面外部的手势提示文案、吸附暂存说明、底部全局快捷键提示（`⌥ + 空格`）及页外激活状态点，背景保持深邃纯净的安静画布。\n\n2. **原生灵动岛悬垂容器（1200px × 320px）**：\n   - 容器居中贴齐屏幕顶边（`y=0`），顶部双角平直，底部双角采用大圆角（`rounded-b-[28px]`）。\n   - 顶栏精简为三段式：左侧为「首页、应用网格、**文件暂存（高亮选中）**」按钮组，中央预留硬件摄像头留白，右侧保留系统设置齿轮图标。\n\n3. **紧凑文件缩略图网格**：\n   - 在岛内完整排列 6 个暂存项目：高亮选中的 `design.png`（带选中边框与角标，2.4 MB）、`项目说明.pdf`（480 KB）、`截图.png`（1.8 MB）、`notes.txt`（12 KB）、`Assets`（8 项文件）、`archive.zip`（145 MB）。\n\n4. **岛内紧凑操作底栏**：\n   - 左侧直观显示当前选中文件的元信息：`design.png · 2.4 MB · 刚刚`（已剔除 `Cloud Synced` 标签）。\n   - 右侧收纳高频快捷操作：`预览 (空格)`、`移出`、`拖走全部 6`（品牌强调蓝）、`多选`、`+` 及 `···` 更多操作按钮。所有交互完全封装在单一原生岛屿内部。",
+        "为选中的 design.png 增加浮层展开的快捷大图预览卡片",
+        "微调 6 个文件卡片的尺寸或间距以适配更高密度的文件排布",
+        "切换为文件批量多选激活时的操作底栏状态"
+      ]
+    },
+    {
+      "slug": "codex",
+      "title": "07 Codex · 状态与额度",
+      "sources": [
+        "crates/nook/mods/codex/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "0312c11709eb5ac8917763e334ea9bbc",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/aa1525e5b2db4927b423849317c2124b",
+          "id": "aa1525e5b2db4927b423849317c2124b",
+          "title": "07 Codex · 状态与额度",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/codex.html",
+            ".stitch/designs/codex.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您重构并生成 openNook 系统的原生桌面端屏幕 **“07 Codex · 状态与额度”** (07 Codex · 状态与额度)。\n\n### 界面核心设计与结构实现：\n1. **macOS 原生挂顶灵动岛架构 (Native Island)**：\n   - 顶部贴合 macOS 菜单栏与中央刘海排布区域，设计了微型指示点（状态绿点/蓝点）与刘海避让凹槽。\n   - 左侧集成极简导航图标切换项（首页、应用、工作区），右侧配有页面定位与系统设置齿轮图标。\n   - 底部采用 Obsidian Pulse 设计规范的经典高斯模糊与暗色半透微光质感容器，附带全局快捷呼出提示 `⌥ + 空格`。\n\n2. **独立 Codex 核心状态模块**：\n   - **头部信息**：机器人图标与醒目的「已完成 / 已就绪」在线状态指示徽标；次级信息展示「模型：GPT-6.2 Sol」及「↻ 刷新额度」操作组件。\n   - **双重配额仪表盘**：并排呈现 **5 小时周期 (37%)** 与 **每周额度 (72%)** 的精准水平进度条与倒计时重置信息。\n   - **活跃会话列表**：清晰列出 3 条近期任务记录（`openNook` · 运行中打开、`UI polish` · 打开会话、`workspace review` · 打开会话）。\n   - **模块底部状态**：标注数据刷新时间 `更新于 16:09` 以及系统遥测快捷键提示。",
+        "增加点击刷新额度时的脉冲加载动画与状态变动提示",
+        "为会话列表添加右键快捷操作或直接在灵动岛内呼出聊天抽屉",
+        "创建 Codex 模型的参数调节面板（如上下文深度与推理档位）"
+      ]
+    },
+    {
+      "slug": "system-monitor",
+      "title": "08 系统 · 状态监控",
+      "sources": [
+        "crates/nook/mods/system-monitor/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "b05e4d6ea2394594894894e3bfbbe4b9",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/b05e4d6ea2394594894894e3bfbbe4b9",
+          "id": "b05e4d6ea2394594894894e3bfbbe4b9",
+          "title": "08 系统 · 状态监控",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/system-monitor.html",
+            ".stitch/designs/system-monitor.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已严格按照需求与项目设计系统（Obsidian Pulse）重建 openNook 桌面原生刘海岛展开态监控界面：**「08 系统 · 状态监控」**。\n\n### 设计与排版实现细节：\n1. **macOS 沉浸式桌面与刘海集成**：\n   - 采用标准 1440×900 桌面画布，顶部带有原生 macOS 菜单栏（openNook 品牌、状态指示器及时间显示）。\n   - 顶部中央刘海灵动岛以平顶贴边、底部大圆角（rounded-b-3xl）与微质感暗黑毛玻璃边框呈现，居中预留了摄像头硬件避让区域与指示灯。\n2. **灵动岛头部导航与控制栏**：\n   - 左侧为小巧的原生切换标签组（包含首页、监控等图标）；\n   - 右侧标识当前模块名称「系统 · 状态监控」及快捷设置齿轮。\n3. **系统状态核心监控面板**：\n   - 顶部主标题「系统状态」并列展示「每 5 秒更新」动态状态标签与芯片规格标识（Apple M3 Max）。\n   - **三大横向层叠监控条**（区分于首页环形仪表，采用类似原生监控器的条状数据架构）：\n     - **处理器**：43% 负载（明亮科技青蓝渐变条），细分「31% 用户 · 12% 系统」；\n     - **内存**：68% 压力（霓虹紫罗兰渐变条），指标「21.8 GB / 32 GB」；\n     - **磁盘**：77% 已用（琥珀暖橙渐变条），指标「230 GB 可用 / 1 TB 总量」。\n   - 底部提供紧凑的运行时长、温度、风扇转速信息以及活动监视器快速入口，并在外部配有 `⌥ + 空格` 快捷键呼出说明。",
+        "添加温度与网络速率实时折线图展开项",
+        "调整各硬件监控条的报警色彩阈值",
+        "添加快捷释放内存或终止高占用进程功能"
+      ]
+    },
+    {
+      "slug": "now-playing",
+      "title": "09 正在播放",
+      "sources": [
+        "crates/nook/mods/now-playing/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "c38cb65b92fb4a9485f183d0f75322dd",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/c38cb65b92fb4a9485f183d0f75322dd",
+          "id": "c38cb65b92fb4a9485f183d0f75322dd",
+          "title": "09 正在播放",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/now-playing-1.html",
+            ".stitch/designs/now-playing-1.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成「09 正在播放」页面的高保真重构：\n\n1. **宿主与挂顶形态**：\n   - 采用 openNook 标志性的 macOS 顶部刘海吸附形态（Notch Island），挂置于屏幕顶部中央，保持扁平顶边缘与底部圆角轮廓（`rounded-b-xl`）及环境光晕投影。\n   - 顶部工具栏左侧集成紧凑页面图标切换栏（音乐标签处于激活状态），居中保留硬件摄像头避让槽与状态灯，右侧带有「正在播放」标识与偏好设置齿轮。\n\n2. **精简横向播放器模块**：\n   - **左侧**：72pt 原生规格方形唱片封面，搭配微质感圆角与阴影。\n   - **中段**：曲目《夜空中最亮的星》、艺人与专辑信息《逃跑计划 — 世界》，配合精准纤细进度条，标注当前时间「1:24」与总时长「4:12」。\n   - **右侧**：上一首、播放/暂停、下一首控制按钮，以及原生动态活动语言的音频频谱动态指示计。\n   - 整体背景安静极简，完全收敛在紧凑灵动岛内部，无多余冗杂列表，精准忠于原生 macOS 实用工具规范。",
+        "切换为折叠/小胶囊形态预览",
+        "调整音频均衡器动效或专辑流派标签",
+        "为灵动岛添加快捷键呼出展开交互动效"
+      ]
+    },
+    {
+      "slug": "weather",
+      "title": "10 天气",
+      "sources": [
+        "crates/nook/mods/weather/main.js",
+        "assets/screens/weather.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "edce118480704a4980e3429eecb936dc",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/edce118480704a4980e3429eecb936dc",
+          "id": "edce118480704a4980e3429eecb936dc",
+          "title": "10 天气",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/weather.html",
+            ".stitch/designs/weather.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成 openNook **“10 天气”** 灵动岛展开面板的高保真重构：\n\n- **布局与形态**：采用严格贴合 macOS 顶部刘海的居中展开岛屿面板，具备扁平顶部与精致圆润的底部边角，置于沉浸克制的深色桌面背景之上。\n- **导航与顶栏**：左侧内置紧凑页面图标切换项，中央保留相机刘海避空区与状态指示，右侧配有页面标示及设置齿轮按钮。\n- **全景夜空天气卡片**：\n  - **左侧**：醒目突出的大字号 **5°** 实时气温，下方排布清晰的「晴朗夜晚 · 柏林 / Clear night · Berlin」状态与 **H 7° / L 1°** 最高最低温指示。\n  - **中部**：细腻渲染的深邃星空夜幕、散落的微弱星点与柔和发光的月牙插画。\n  - **右侧**：紧凑对齐的垂直指标栏，包含 **WIND 8 km/h**、**HUMIDITY 80%** 与 **UV 0** 及配套线性图标。\n- 整体全面遵循 `Obsidian Pulse` 设计系统的深黑质感与极简微交互风格。",
+        "切换为白天多云或雨天动效预报模式",
+        "展开展示未来 24 小时逐小时气温走势折线",
+        "添加空气质量 (AQI) 与气压趋势卡片"
+      ]
+    },
+    {
+      "slug": "world-clock",
+      "title": "11 世界时钟",
+      "sources": [
+        "crates/nook/mods/world-clock/main.js",
+        "assets/screens/world-clock.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "7b0846b9110d464eaef38701e7391f94",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/7b0846b9110d464eaef38701e7391f94",
+          "id": "7b0846b9110d464eaef38701e7391f94",
+          "title": "11 世界时钟",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/world-clock.html",
+            ".stitch/designs/world-clock.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已按照要求精确重建 openNook 的「11 世界时钟」原生 macOS 灵动岛实用小组件页面：\n\n### 设计与实现要点：\n1. **原生刘海吸附式扩展岛（Expanded Island HUD）**：\n   - 顶部居中吸附展开，采用扁平顶边与大倒角底边（`rounded-b-[32px]`）轮廓。\n   - 顶栏保留左侧紧凑页面图标切换按钮（首页、应用抽屉，以及高亮选中的「世界时钟」药丸标签）；中央保留物理摄像头避让间隙（Notch hardware gap）；右侧带有「世界时钟 · 全球时刻」与设置齿轮图标。\n   - 桌面背景保持静谧深邃，所有控件与地图均收纳在灵动岛主体内部。\n\n2. **宽幅点阵世界地图与明暗交界线（Day/Night Terminator）**：\n   - 全幅高精度点阵（Dot-Matrix）各大洲分布，包含清晨日照区、渐变过渡与黑夜阴影区。\n   - 带有明显的太阳光照衰减曲线与明暗交界虚线指示。\n\n3. **五大城市定位气泡与精准时刻**：\n   - **San Francisco**：`12:35`（日行区，高亮天青蓝针点与胶囊）\n   - **New York**：`15:35`（日行区，高亮天青蓝针点与胶囊）\n   - **London**：`20:35`（黄昏/夜行区，微光针点与胶囊）\n   - **Berlin**：`21:35`（当前所在位置，配备高亮雷达脉冲光环、当前位置标记与「当前」徽章）\n   - **Tokyo**：`05:35`（黎明前夜间区域，微光针点与胶囊）\n   - 每个城市均采用自包含的小型悬浮胶囊卡片，没有任何多余的侧边栏、独立列表或底部卡片堆叠，保持极致的纯净与聚焦。",
+        "将世界时钟与顶部状态栏更紧密地吸附对齐",
+        "增加城市切换与时区换算交互展开弹窗",
+        "将白昼/黑夜区域随当前真实时间动态渲染"
+      ]
+    },
+    {
+      "slug": "iss",
+      "title": "12 国际空间站",
+      "sources": [
+        "crates/nook/mods/iss/main.js",
+        "assets/screens/iss.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "131067028dd74a45af2a6ebe64e930e8",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/131067028dd74a45af2a6ebe64e930e8",
+          "id": "131067028dd74a45af2a6ebe64e930e8",
+          "title": "12 国际空间站",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/iss.html",
+            ".stitch/designs/iss.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已成功重建并生成 openNook 原生 macOS 灵动岛屏幕「12 国际空间站」（12 国际空间站）：\n\n### 核心设计与架构实现：\n\n1. **macOS 顶部悬垂灵动岛容器**：\n   - **贴顶布局 (y=0)**：面板整体位于 1440×900 画布顶端正中央，顶部两角平直 (`border-top-left-radius: 0; border-top-right-radius: 0;`)，完全契合物理刘海下垂形态；底部拥有双侧大圆角，宽度约为 1200px。\n   - **安静画板**：移除了外部 macOS 状态栏、菜单栏、全局快捷键等杂项文本，保持纯粹的灵动岛窗口呈现。\n\n2. **顶栏导航与刘海避让 (Header)**：\n   - **左侧页签**：包含首页、应用网格、文件暂存，以及处于选中激活状态的「国际空间站 · ISS」高亮胶囊项。\n   - **中央留空**：保留宽阔的摄像头物理排除区域，带有环境状态指示点。\n   - **右侧操作**：展示 Orbit 编号、页面名称「12 国际空间站」以及设置齿轮图标。\n\n3. **全景高精度点阵世界地图 (Panoramic Dot-Matrix World Map)**：\n   - 沿用并拓展了世界时钟的点阵大陆轮廓与星空底色。\n   - **昼夜晨昏分界 (Day/Night Terminator)**：通过柔和的光影曲面明确划分出昼夜半球区域。\n   - **正弦地面投影轨道 (Ground Track)**：绘制出倾角约 51.6° 的发光虚线当前周期运行轨迹。\n   - **双重定位标记**：\n     - **ISS (Zarya)** 实时定位坐标点（位于东经 125.6°、北纬 31.2°），带发光扩散晕圈与卫星标识。\n     - **YOU (本地位置)** 用户当前观测原点，带可视脉冲雷达环。\n\n4. **四维遥测指标行 (Metrics Row)**：\n   - **OVER / 经纬度位置**：`31.2° N, 125.6° E`，搭配东海海域与 51.6° 倾角说明。\n   - **ALTITUDE / 轨道高度**：`420 km`，标注近地点 418 km 与远地点 422 km。\n   - **SPEED / 地速**：荧光绿 `27,580 km/h`，标注 7.66 km/s 与 92.8 min 周期。\n   - **FROM YOU / 视距**：琥珀橙 `1,230 km`，提供当前 14.2° 仰角与 21:44 下次可见预报。\n   - 底部辅以 TLE 历元同步与 HD 空间站实时画面入口。",
+        "切换为 3D 地球视角投影模式",
+        "添加下三次过境倒计时与仰角轨迹曲线卡片",
+        "调整指标行数值为实时动态模拟模拟动画"
+      ]
+    },
+    {
+      "slug": "timer",
+      "title": "13 计时器",
+      "sources": [
+        "crates/nook/mods/timer/main.js",
+        "assets/screens/timer.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "904917e22c4d5ca19b156dda1f96f6e3",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/f21cd108840f4ce5bbafec06a06b4da4",
+          "id": "f21cd108840f4ce5bbafec06a06b4da4",
+          "title": "13 计时器",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/timer.html",
+            ".stitch/designs/timer.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已精确重建 openNook 系统的「13 计时器」灵动岛面板界面：\n\n### 核心结构与设计实现：\n1. **原生刘海贴顶扩展岛（Notch-Attached Expanded Island）**：\n   - 处于 `1440×900` 桌面画布正中央顶端贴顶（`y=0`），宽度精确设为 `1200px`，顶部平直，底部呈现细腻大圆角（`rounded-b-[32px]`），四周桌面环境保持静谧纯净。\n   - 顶栏左侧设置快捷页面标签组（首页、应用网格、文件暂存，以及高亮激活的「计时器 · Timer」药丸徽标）；中央带有硬件摄像头遮挡排他区；右侧为「就绪 · Idle」状态绿点、页面标题「13 计时器」及设置齿轮。\n\n2. **左侧大倒计时环形进度区（Left Ring Area）**：\n   - 内置高质量矢量环形倒计时进度圈，具有暖橙色发光进度弧（`#ff9f0a`）与背景轨道；\n   - 居中显示高密度等宽数字 `05:00`，下方辅以「5 min · 准备就绪」胶囊标签，底部备注到达提示音设置。\n\n3. **右侧 2 行 3 列胶囊预设矩阵（Preset Grid）**：\n   - 完整收录 `1 min`（速记/提醒）、`3 min`（快速休息）、`5 min`（高亮选中激活态，带高光橙色边框与光晕）、`10 min`（短会/伸展）、`25 min`（番茄工作法）、`1 h`（深度聚焦）；\n   - 预设卡片右侧带有快捷时长角标与平滑微交互响应。\n\n4. **底部时长微调与启动控制（Action Row）**：\n   - 左侧提供 `−1 min` 和 `+1 min` 快捷微调按键以及重置项；\n   - 右侧配备醒目的「开始计时 (Start)」主操作按钮（openNook 经典主题蓝 `#0e84ff`，附带回车快捷键指示）。",
+        "为计时器添加动态倒计时与声音动效交互",
+        "生成计时进行中（Active Running）状态的灵动岛紧凑胶囊视图",
+        "切换预设至 25 min 番茄钟模式并更新专属标签"
+      ]
+    },
+    {
+      "slug": "herdr",
+      "title": "14 Herdr · Agent 会话",
+      "sources": [
+        "crates/nook/mods/herdr/main.js",
+        "assets/screens/herdr.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "0b7115fe74e455d0999e59d02d39256b",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/1b29df8f3d0146daa2c55a4571647512",
+          "id": "1b29df8f3d0146daa2c55a4571647512",
+          "title": "14 Herdr · Agent 会话",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/herdr.html",
+            ".stitch/designs/herdr.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已成功重构并生成 openNook 系统的「14 Herdr · Agent 会话」屏幕：\n\n### 设计实现细节与亮点：\n1. **灵动岛 HUD 宿主结构 (Native Expanded Island)**：\n   - 顶部吸附式原生 macOS 灵动岛 HUD 造型，尺寸为双倍渲染宽度（约 1200px），顶部与屏幕边框平齐，中间预留宽幅前置摄像头避让凹口及状态脉冲点。\n   - 左侧集成极简紧凑页面图标切换标签（首页、应用网格、文件暂存、HUD/Herdr 会话），右侧为页面标题 `14 Herdr · Agent 会话` 与系统齿轮偏好设置按钮。\n\n2. **Herdr 编码 Agent 任务流会话列表 (6 个会话)**：\n   - 包含真实的开发工具产品：**Claude Code**、**Codex** 和 **Gemini CLI**，覆盖真实开发任务（如 Native Island 布局重构、Token 遥测接口对接、截图视觉比对、CoreAudio 流管道、快捷键守护进程及安全审计）。\n   - 覆盖全部要求的会话状态类型：\n     - **待处理 (Needs Input)**：如 *Claude Code · 重构 Native Island 布局*（带琥珀色 `待处理输入` 状态与 `确认 3 个文件修改` 操作）。\n     - **运行中 (Working)**：如 *Codex · Token 与配额遥测接口*（带翠绿脉冲高亮与单元测试进度 `[4/7]`）、*Gemini CLI · 视觉比对*（分析截图 diff 88%）。\n     - **已就绪 / 闲置 (Idle)**：如 *Gemini CLI · 依赖漏洞扫描*（待命）。\n     - **已完成 (Done)**：如 *Codex · 全局 ⌥ + 空格 事件总线*（PR 已生成）。\n   - 每行均呈现产品图标、项目上下文/代码路径、对应模型与相对时间，并配备跳转进入会话的快捷交互按钮。\n\n3. **底部全局动作与状态遥测**：\n   - 底部指示当前「4 个 Agent 在线 · 2 个任务等待介入」状态，以及右下角的快捷呼出动作「打开 Herdr (⌥ H)」。\n   - 严格遵循 Obsidian Pulse 深色模式规范（`#10131a`、`#181c23` 背景配微光描边与高对比度排版），保持桌面画布宁静整洁。",
+        "添加会话详情展开侧边抽屉或浮层",
+        "为各 Agent 任务增加一键批量批准与终止按钮",
+        "调整状态筛选标签与排序规则（按时间或按优先级）"
+      ]
+    },
+    {
+      "slug": "containers",
+      "title": "15 Containers · 容器管理",
+      "sources": [
+        "crates/nook/mods/containers/main.js"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "a2149b8a14414d688deb37d148b7f3f2",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/a2149b8a14414d688deb37d148b7f3f2",
+          "id": "a2149b8a14414d688deb37d148b7f3f2",
+          "title": "15 Containers · 容器管理",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/containers.html",
+            ".stitch/designs/containers.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成对「15 Containers · 容器管理」的产品内容与架构纠正，使其完全符合 openNook 原生灵动岛与 Apple container 规范：\n\n### 核心改进说明：\n1. **修正产品定位与运行时**：\n   - 彻底移除了原有的 Docker、Docker Engine 26.0.0、Docker Desktop / Colima Socket 提示。\n   - 顶栏及状态更正为 **Apple container** 命令行运行时（`CONTAINER CLI: ACTIVE`），精简为单行集成状态监控（3 实例 · 2 运行 / 1 停止，系统 CPU 与内存负载）。\n\n2. **精简管理操作，仅保留极简启停**：\n   - 删除了原有的「新建容器」、「重启引擎」、「清理未用镜像」、「终端」和垃圾桶移除等桌面级冗余操作。\n   - **容器条目聚焦**：仅保留 `api-server`、`postgres`、`redis` 三个容器，显示对应镜像、运行状态、CPU 与内存微型进度条、运行时长及端口映射。\n   - **单向按键**：运行中容器仅提供单一的「停止」按钮，已停止容器仅提供单一的「启动」按钮。\n\n3. **保留并净化 Builder 构建引擎行**：\n   - 保留了 `container-builder` 构建引擎行，仅展示「构建就绪」、负载与工作内存占用等只读遥测信息，彻底去除了「清理缓存 (Prune)」等破坏性管理动作。\n\n4. **规范原生灵动岛悬垂形态**：\n   - 顶部贴合屏幕边缘居中下垂，顶部两角平直、底部大圆角收口；\n   - 彻底移除了原页面外部底部的 Unix Socket 路径与开发描述，页面纯净高密度。",
+        "为停止/启动按钮增加操作反馈状态与确认动画",
+        "在灵动岛顶栏增加一键展开详细日志抽屉的快捷手势说明",
+        "调整微遥测条为更加细腻的双色发光质感"
+      ]
+    },
+    {
+      "slug": "settings-widgets",
+      "title": "16 设置 · 小组件",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "e1ee00ac31ee4e8bbec3a6c1ce370d2b",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/e1ee00ac31ee4e8bbec3a6c1ce370d2b",
+          "id": "e1ee00ac31ee4e8bbec3a6c1ce370d2b",
+          "title": "16 设置 · 小组件",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-widgets.html",
+            ".stitch/designs/settings-widgets.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您重构并生成 **「16 设置 · 小组件」**（`16 设置 · 小组件`），采用 **Obsidian Pulse** 深色设计系统与原生 macOS 设置窗口规范：\n\n### 界面结构与核心要素\n1. **原生窗口框架**：\n   - 1440×900 画布居中呈现 880×640 原生 macOS 设置窗口，左上角配备红/黄/绿三色交通灯按钮。\n   - 左侧 190px 固定侧边栏包含 `openNook` 标题及全部 10 个导航项（`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、`模块管理`、`自定义`、`关于`），当前仅高亮 **「小组件」**。\n2. **灵动岛实时预览与已启用标签**：\n   - 顶部展示「小组件」分类标题及灵动岛实时预览条。\n   - 组件目录上方呈现当前已启用的小组件标签，附带对应皮肤名称与 `×` 移除控制。\n3. **分类筛选与组件预览卡片**：\n   - 完整保留 `全部小组件`、`音乐 (汽水音乐)`、`笔记与 AI`、`时钟与天气`、`系统状态与电量`、`常用应用` 筛选胶囊。\n   - 下方网格紧凑呈现 **Codex**、**MAP**、**汽水音乐**、**时钟/天气**、**电池**、**网络** 以及 **系统遥测四环** 预览卡片，每张卡片均包含皮肤选择器与添加/移除操作。",
+        "调整小组件卡片的排列密度",
+        "切换某个小组件的默认皮肤预览",
+        "继续生成「通用」或「外观」设置页"
+      ]
+    },
+    {
+      "slug": "settings-general",
+      "title": "17 设置 · 通用",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "08b2717de066454f93a82eafad073198",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/08b2717de066454f93a82eafad073198",
+          "id": "08b2717de066454f93a82eafad073198",
+          "title": "17 设置 · 通用",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-general.html",
+            ".stitch/designs/settings-general.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成对 openNook 屏幕「**17 设置 · 通用**」的精确重构与呈现：\n\n### 核心还原与设计实现：\n1. **画布与窗口规范 (1440×900 / 880×640)**：\n   - 窗口居中放置于 1440×900 黑色/暗色底板之上，窗口尺寸严格定为 880×640，采用双层微发光投影与原生圆角。\n   - 顶部左上角配备经典 macOS 红黄绿红绿灯交通控制按钮。\n\n2. **190px 导航侧边栏**：\n   - 包含品牌 `openNook`，底栏包含版本号 `v2.6.0-beta` 与用户状态图标。\n   - 严格列出全部导航项：`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、`模块管理`、`自定义`、`关于`。\n   - 准确仅高亮本页面对应的「**通用**」分类（采用设计系统主强调色 `#0e84ff` 填充胶囊与高亮文本），其余为沉浸暗态。\n\n3. **「通用」内容区控件与层级**：\n   - **基础与交互行为分组**：\n     - **灵动岛展开方式**：下拉选择器（预设「悬停预览」）。\n     - **悬停触发延迟**：原生滑动条配合高亮精确标注「`0.12 秒`」。\n     - **目标显示器**：下拉选择器（内含状态绿点与「`刘海屏 (内建 Liquid Retina XDR)`」）。\n     - **全屏时自动隐藏**：原生开启状态绿色开关（Switch ON, `#30d158`），配完整说明文案。\n     - **触控板触感反馈**：原生开启状态绿色开关（Switch ON, Taptic Engine 震感反馈）。\n     - **登录时启动**：原生开启状态绿色开关（Switch ON）。\n   - **定位与地理环境分组**：\n     - 单选选项一：「`使用这台 Mac 的当前位置`」，附「精确定位」状态标签。\n     - 单选选项二：「`固定自选地点`」，并嵌入完整的城市地点搜索输入框（`Berlin, Germany` 与 `UTC+2` 时区徽标）。\n   - 底部提供状态同步提示与 macOS 原生 `⌘ ,` 快捷键指示。\n\n4. **色彩与质感契合**：\n   - 严格遵循 `Obsidian Pulse` 暗黑设计规范与 macOS 原生实用工具层次结构。",
+        "查看「16 设置 · 小组件」与「17 设置 · 通用」之间的跳转动效",
+        "切换「定位」分组为固定自选地点的交互状态",
+        "补充「外观」或「权限」设置子页面"
+      ]
+    },
+    {
+      "slug": "settings-appearance",
+      "title": "18 设置 · 外观",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "67f41fd180d85d89aa61723c829987db",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/54d34fcfc37c46779d8e0d83faa56396",
+          "id": "54d34fcfc37c46779d8e0d83faa56396",
+          "title": "18 设置 · 外观",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-appearance.html",
+            ".stitch/designs/settings-appearance.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您精准重构完成 openNook 原生设置屏幕 **「18 设置 · 外观」**。\n\n### 核心布局与设计系统实现详情：\n1. **macOS 原生设置窗口架构 (880×640 on 1440×900)**：\n   - 整体窗口在 1440×900 画布中央居中呈现，带 `backdrop-blur`、标准红黄绿交通灯以及 `openNook` 品牌区。\n   - 严格限定左侧侧边栏宽度为 `190px`，完整收纳了需求指定的 10 项设置条目：**小组件**、**通用**、**外观**（当前选中高亮 `#0e84ff`）、**系统状态**、**笔记与剪贴板**、**常用应用**、**权限**、**模块管理**、**自定义**、**关于**。\n\n2. **紧凑灵动岛即时外观预览 (Island Preview)**：\n   - 顶部提供 `600 × 168 点 · 悬停展开状态` 紧凑预览面板，直观反映当前选定色彩主题与流动拟玻底衬效果，内置 WiFi 吞吐状态、双色时钟（`16:09`）与微型系统遥测环。\n\n3. **主题色彩预设 (Theme Selector)**：\n   - 提供 6 个原生内置主题选项：**石墨黑**（默认选中高亮）、**霓虹流光**、**曜石黑金**、**深海幽蓝**、**极光绿境** 与 **纯粹哑光**。\n\n4. **灵动岛背景材质与精密滑块参数**：\n   - **材质渲染模式分段控件**：支持 **流动拟玻 (Liquid Glass)** 与 **完全纯黑哑光 (Opaque)**。\n   - **顶部黑色渐变融合滑块**：展示专属 Liquid 模式调节条（默认设为 `75%`），提供平滑消隐与 MacBook 刘海物理黑区的边缘过渡控制。\n   - **展开宽度限制滑块**：严格对准需求设定在 **`600 点 (pt)`**。\n   - **展开内容留白滑块**：严格对准需求设定在 **`16 点 (pt)`**。\n   - 补充了 Specular Rim 物理倒角边框与阻尼回弹动效开关，保持完整的 macOS 原生设置面板层级。",
+        "切换预览中的主题颜色（如黑金或霓虹）查看效果",
+        "调整灵动岛材质为纯黑哑光模式并观察控件联动",
+        "微调展开宽度与内容留白滑块的数值范围"
+      ]
+    },
+    {
+      "slug": "settings-system",
+      "title": "19 设置 · 系统状态",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "5cc77a01e8934c4d94d16fa9c7b46f7a",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/5cc77a01e8934c4d94d16fa9c7b46f7a",
+          "id": "5cc77a01e8934c4d94d16fa9c7b46f7a",
+          "title": "19 设置 · 系统状态",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-system.html",
+            ".stitch/designs/settings-system.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已严格按照规范与设计系统重构生成「19 设置 · 系统状态」原生 macOS 设置窗口页面：\n\n### 设计与还原特点：\n1. **视口与窗口规格**：\n   - 保持 1440×900 整体深黑画布，居中呈现标准 880×640 的 macOS 原生设置窗口。\n   - 包含左上角标准红黄绿交通灯，深色 Obsidian Pulse 质感边框与柔和投影。\n\n2. **190px 导航侧边栏**：\n   - 顶部呈现 `openNook` 应用标题。\n   - 完整且精确地列出 10 项侧边栏导航条目：`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、`模块管理`、`自定义`，底部固定为 `关于`。\n   - 仅且准确高亮当前选中的 **系统状态**（macOS Accent 蓝 `#0e84ff` 激活态底色与白色图标文字）。\n\n3. **系统状态内容区与分组行**：\n   - 标题标为「系统状态」，副标题为「配置灵动岛系统硬件与电量遥测模块的数据源和显示逻辑」，右侧配有原生用户图标。\n   - 分组「硬件监控选项」内严格仅保留三行纯描述性信息行（非编辑型控件）：\n     - **CPU 与内存监控** / 实时显示处理器占用率与系统内存使用比（右侧展示就绪指示点与 `CPU 14% · MEM 42%` 静态数据胶囊）。\n     - **磁盘剩余容量** / 监控主分区可用存储空间与占用比例（右侧展示 `230 GB 可用 (77% 已用)`）。\n     - **电池与充电状态** / 显示当前电池电量百分比、充电指示与健康状态（右侧展示充电图标、`100%` 与已连接电源状态）。\n   - 其余区域保持克制、静雅的 macOS 工具风格，底部配有守护进程状态栏。",
+        "切换到其他设置面板（如「小组件」或「通用」）",
+        "调整监控数据项的展示细节或添加交互悬浮效果",
+        "将系统状态页面适配为移动端或抽屉形态"
+      ]
+    },
+    {
+      "slug": "settings-notes",
+      "title": "20 设置 · 笔记与剪贴板",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "579578889a1a55dfb34ae5417121f8a6",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/5e3ea9db6bc742549de76a5c3a4107ac",
+          "id": "5e3ea9db6bc742549de76a5c3a4107ac",
+          "title": "20 设置 · 笔记与剪贴板",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-notes.html",
+            ".stitch/designs/settings-notes.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您精准重构 openNook 原生设置屏幕「20 设置 · 笔记与剪贴板」：\n\n### 核心设计规范与结构实现：\n1. **原生 macOS 视窗规格**：\n   - 在 1440×900 画布中央精确呈现 880×640 的 macOS 风格原生设置窗口，具备柔和环境暗场背景与圆角毛玻璃微质感。\n   - 窗口左上角配备红黄绿标准红绿灯控件。\n\n2. **侧边栏导航（190px）**：\n   - 严格包含指定的全部 10 项导航条目：`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、`模块管理`、`自定义`、`关于`。\n   - 仅且精准高亮当前页面对应的 `笔记与剪贴板`（采用 Obsidian Pulse 主题的高亮蓝色 `#0e84ff` 激活状态）。\n\n3. **内容区域与信息卡片层级**：\n   - 标题区包含「笔记与剪贴板」主标题、`Dynamic Island` 胶囊标记及功能副文案。\n   - 包含且仅包含指定的两行原生分组设置列表（无多余臆造组件）：\n     - **便签备忘录**：搭配金色主题备忘图标、状态标签及「在灵动岛常驻显示临时备忘与待办清单」说明，右侧配置 macOS 原生风格开启开关。\n     - **剪贴板历史记录**：搭配蓝色剪贴板图标、就绪标签及「保存最近复制的文本与代码片段，支持快捷点击回填」说明，右侧配置 macOS 原生风格开启开关。\n   - 底部保留原生的快捷键辅助说明。",
+        "切换查看其他分类（如通用、外观或系统状态）的设置界面",
+        "微调开关状态或快捷键提示文案"
+      ]
+    },
+    {
+      "slug": "settings-launchers",
+      "title": "21 设置 · 常用应用",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "6444767430c544f5a663ee0f59d336c6",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/6444767430c544f5a663ee0f59d336c6",
+          "id": "6444767430c544f5a663ee0f59d336c6",
+          "title": "21 设置 · 常用应用",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-launchers.html",
+            ".stitch/designs/settings-launchers.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已严格按照 openNook 原生设计系统（Obsidian Pulse）及 macOS 系统偏好设置规范，高保真重构并呈现了「21 设置 · 常用应用」界面：\n\n### 核心设计与结构实现：\n1. **视口与原生 macOS 窗口规格**：\n   - 在 `1440×900` 的深邃纯净工作画布中央，呈现尺寸精准为 `880×640` 的原生 macOS 设置窗口（双圆角平滑半径、暗黑金属细边框及系统阴影）。\n   - 左上角完整配备标准三色红黄绿控制按钮（Traffic Lights）。\n\n2. **190px 导航边栏与目录完备性**：\n   - 严格固定 `190px` 侧边栏宽度，顶部带有 `openNook` 品牌标志。\n   - 完整囊括 10 项导航目录项：**小组件、通用、外观、系统状态、笔记与剪贴板、常用应用、权限、模块管理、自定义、关于**。\n   - 仅且精准高亮当前的 **「常用应用」** 目录项（采用 `#0e84ff` 主题蓝高亮胶囊样式搭配白色九宫格图标），其余项保持沉稳的次级层级。\n   - 底部保留极具辨识度的 `v2.6.0-beta` 版本标记与用户头像槽位。\n\n3. **设置正文内容与层级排版**：\n   - 顶部标头呈现大标题「常用应用」，辅以 `Dynamic Island` 系统徽标及绿点「常驻后台激活」状态指示。\n   - 完整保留分类描述文案：“管理灵动岛启动抽屉常驻常用应用，支持在 dashboard 模块中自由排列与快捷唤出”。\n   - **双原生分组行（Grouped Rows）**：\n     - **常用应用启动抽屉**：配备终端/播放器紫蓝图标、`已启用` 绿色徽标、详细功能说明，右侧对应开启状态的原生开关（Toggle Switch）。\n     - **应用图标顺序**：配备列表排序琥珀色图标、`自动同步` 蓝色徽标、排布说明，右侧提供「自定义」与「进入排列」次级交互按钮。\n   - 底部配备快捷键呼出说明提示栏（`⌥ + 空格` 呼出灵动岛快捷栏）。\n\n设计忠实还原了应用的原生层级与中文文案，未添加任何非设计规范内的冗余控制项。",
+        "查看「21 设置 · 常用应用」点击进入排列后的模态交互效果",
+        "将设置窗口切换为其他未完成分类（如「权限」或「模块管理」）进行比对设计",
+        "在常用应用分组中添加应用排序的静态预览抽屉效果"
+      ]
+    },
+    {
+      "slug": "settings-permissions",
+      "title": "22 设置 · 权限",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "b78a138edc58445a85f086dd5cb20523",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/b78a138edc58445a85f086dd5cb20523",
+          "id": "b78a138edc58445a85f086dd5cb20523",
+          "title": "22 设置 · 权限",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-permissions.html",
+            ".stitch/designs/settings-permissions.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已按照 openNook 系统的规范与 Obsidian Pulse 设计系统完成「22 设置 · 权限」屏幕的重构：\n\n### 关键架构与视觉细节：\n1. **macOS 原生设置窗口规范**：\n   - 在 1440×900 居中展示 880×640 的深色原生应用偏好设置窗口，左上角包含 macOS 红黄绿交通灯控制。\n   - 190px 固定宽度侧边栏，完整保留 openNook 品牌标识与 10 个系统导航项（小组件、通用、外观、系统状态、笔记与剪贴板、常用应用、**权限**、模块管理、自定义、关于），并精准高亮激活「权限」项。\n\n2. **核心权限列表与层级**：\n   - 严格仅展示要求的 3 项系统核心权限行，采用统一的卡片化分组及视网膜级别图标排版：\n     - **系统音频录制**：说明「根据正在播放的声音显示音量，不会录制或保存音频内容」，包含「已允许」状态与「打开系统设置」快捷操作。\n     - **定位服务**：说明「天气、世界时钟和国际空间站地图会使用你的位置，也可手动指定地点」，配备「已授权」状态与系统设置直达操作。\n     - **自动化**：说明「控制 Apple Music 和 Spotify」，配备「已允许」状态与对应管理入口。\n   - 底部辅以系统权限生效说明与重载提示，保持 openNook 一贯的精致工具质感。",
+        "调整某个权限条目的状态或交互按钮",
+        "生成同系列的「18 设置 · 外观」页面",
+        "生成同系列的「21 设置 · 常用应用」页面"
+      ]
+    },
+    {
+      "slug": "settings-mods",
+      "title": "23 设置 · 模块管理",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "504e1bb242d55f1da73bfcb72cddeb5f",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/19d296cecb364816a48ee07f3abd95c6",
+          "id": "19d296cecb364816a48ee07f3abd95c6",
+          "title": "23 设置 · 模块管理",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-mods.html",
+            ".stitch/designs/settings-mods.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已成功重构 openNook「23 设置 · 模块管理」界面（`23 设置 · 模块管理`）：\n\n### 界面与设计亮点：\n1. **macOS 原生设置窗口规格与排版**：\n   - 采用标准的 880×640 窗口规格，完美居中置于 1440×900 桌面画布中央；\n   - 顶部保留精致的红黄绿交通灯微控件，贴合 macOS 原生交互质感。\n\n2. **190px 经典左侧侧边栏导航**：\n   - 顶部品牌标识 `openNook`，紧跟完整 10 个系统设置类目：`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、**`模块管理`（当前高亮选中态）**、`自定义`、`关于`；\n   - 底部稳妥收纳 `v2.6.0` 运行时版本号与用户头像状态。\n\n3. **完整收录 11 个内置模块与开关状态**：\n   - 严格对照 `layout.json` 的预设状态，按顺序呈现：\n     1. **首页 (Home)** — 灵动岛多组件聚合看板、时间天候与日历网格【开启】\n     2. **应用 (Apps)** — 全屏与抽屉式应用启动器，支持按键快速呼出【开启】\n     3. **Codex** — 大模型推理状态、Token 吞吐遥测与最近会话直达【关闭】\n     4. **系统 (System Telemetry)** — CPU、GPU、内存及存储使用率实时四环监控【关闭】\n     5. **Now Playing** — 媒体播放控制、实时声波与 Apple Music 灵动岛胶囊联动【关闭】\n     6. **Weather** — 本地气温、微气候预警与多云降水雷达趋势【关闭】\n     7. **World Clock** — 全球重点时区时钟与昼夜晨昏线光影投影【关闭】\n     8. **ISS** — 国际空间站实时地面投影轨迹与过境倒计时遥测【关闭】\n     9. **Timer** — 番茄工作法预设、快捷倒计时与结束提示音调度【关闭】\n     10. **Herdr** — 多模型 Agent 运行时调度、代码执行任务与终端管线【关闭】\n     11. **Containers** — Apple container 运行时容器轻量监控与极简启停【关闭】\n   - 每一行均配备专属微拟物原生图标、中英双语标签与单行功能描述。\n\n4. **底部快捷管理与同步说明**：\n   - 底部配置「打开模块文件夹」与「打开 AGENTS.md 指南」操作入口；\n   - 附带与 `~/.config/opennook/layout.json` 双向同步的状态提示。",
+        "调整部分模块的默认启用状态（如开启 Codex 或 系统监控）",
+        "为模块卡片行添加拖拽重新排序把手（Reorder handles）",
+        "查看与该页面联动的「24 设置 · 自定义」或「16 设置 · 小组件」页面"
+      ]
+    },
+    {
+      "slug": "settings-custom",
+      "title": "24 设置 · 自定义",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "040d9bc1b7a45634b88f8c36d12f9a43",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/0819df48f380419ba8b325cfb0d475bc",
+          "id": "0819df48f380419ba8b325cfb0d475bc",
+          "title": "24 设置 · 自定义",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-custom.html",
+            ".stitch/designs/settings-custom.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已严格按照规范与 openNook 系统设计语言完成「24 设置 · 自定义」原生设置界面的重构：\n\n### 设计与布局还原要点：\n1. **macOS 原生设置窗口规格（880×640）**：\n   - 在 1440×900 画布中央构建了精准的 880×640 窗口体系，采用深色玻璃曜石质感底色与细腻边框，顶部配有标准红黄绿交通灯控制键与用户信息入口。\n2. **190px 导航侧边栏与精准高亮**：\n   - 侧边栏宽度严格定为 190px，完整收纳了 10 个系统设置分类：`小组件`、`通用`、`外观`、`系统状态`、`笔记与剪贴板`、`常用应用`、`权限`、`模块管理`、**`自定义`（专属高亮选中状态）**、`关于`。\n3. **自然语言模块生成与交接界面**：\n   - **导言与分类标题**：标题「自定义」配合说明文案「*openNook 由小型脚本模块组成。描述你希望在刘海屏显示什么，然后交给编程助手来创建。*」。\n   - **大尺寸描述框**：高度为 96px（`h-24`）的原生输入框，附带预设占位文案 `例如：显示我未合并的 GitHub PR 和番茄钟`。\n   - **操作栏与工具联动**：配置了「编程助手选择器」（如 Claude Code / Codex）、次级操作按钮「复制任务说明」以及主行动按钮「在 Herdr 中用 Codex 启动」。\n4. **原生分组行（Grouped Native Rows）与助手配置**：\n   - 下方配置了「配置编程助手」分组条目，附带说明「*检测本地已安装的 Claude Code、Codex CLI 或自定义 Agent 运行时环境*」以及操作按钮「开始配置」。\n   - 保留了模块沙盒权限控制与已加载自定义模块状态列表，整体层级与视觉质感与现有设置页面完全统一。",
+        "添加自定义脚本模块的手工编辑与代码调试模式弹窗",
+        "调整编程助手选择器中的可用 Agent 模型列表",
+        "查看关于页面或模块管理页面的联动交互效果"
+      ]
+    },
+    {
+      "slug": "settings-about",
+      "title": "25 设置 · 关于",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "91c41e88e10e5670a52397d60a54586d",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/f9f804f8ae6241f486fd6fe9cfc32748",
+          "id": "f9f804f8ae6241f486fd6fe9cfc32748",
+          "title": "25 设置 · 关于",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/settings-about.html",
+            ".stitch/designs/settings-about.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已完成对「25 设置 · 关于」原生 macOS 设置窗口界面的精确重构：\n\n### 结构与视觉规范对齐：\n1. **画布与窗口规格**：\n   - 采用标准的 `1440 × 900` 居中深色画布，内部构建一个 `880 × 640` 的原生 macOS 质感设置窗口。\n   - 左上角配置标准的红黄绿三色 Traffic Light 视窗控制按钮。\n2. **190px 紧凑左侧导航边栏**：\n   - 品牌名设为 `openNook`。\n   - 严格包含指定的 10 个分类导航条目：**小组件**、**通用**、**外观**、**系统状态**、**笔记与剪贴板**、**常用应用**、**权限**、**模块管理**、**自定义**、**关于**。\n   - 仅且唯一点亮高亮选中当前页分类「**关于**」（使用系统标准品牌蓝 `#0e84ff` 高亮态胶囊样式），并保留底部版本小标 `v2.0-alpha`。\n3. **内容区域与紧凑分组列表**：\n   - 顶部标明「关于」主标题及 `openNook` 标签，右侧标注「常驻后台激活」状态。\n   - 核心紧凑分组卡片包含三行标准条目：\n     - **openNook**：带有应用图标、描述「原生灵动岛桌面增强工具」，右侧版本标签清晰展示为 `2.0 alpha`。\n     - **源代码**：GitHub 图标、地址 `github.com/prodBirdy/openNook`，右侧配备标准「打开」按钮及外部跳转图标。\n     - **openNook 数据目录**：文件夹图标、路径 `~/.config/opennook`，右侧配备标准「显示」按钮。\n   - 严格遵循克制的设计原则，保留大量通透的留白空间，底部附有微型本地配置说明。\n\n所有中文原本文案与英文产品名称均完全忠实保留。",
+        "查看检查更新及发布说明弹窗设计",
+        "调整边栏条目或分组行样式细节",
+        "设计「权限」或「模块管理」等未完成的设置页"
+      ]
+    },
+    {
+      "slug": "island-compact",
+      "title": "26 灵动岛 · 收起状态",
+      "sources": [
+        "crates/nook/src/island.rs",
+        "assets/screens/closed.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "ed6d82fe94775076b015f5d3dca6b2b9",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/e6939240d3514cbf83d378cdf3b62d8c",
+          "id": "e6939240d3514cbf83d378cdf3b62d8c",
+          "title": "26 灵动岛 · 收起状态",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/island-compact.html",
+            ".stitch/designs/island-compact.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已忠实重构 openNook 原生收起状态屏幕「**26 灵动岛 · 收起状态**」（`26 灵动岛 · 收起状态`）：\n\n### 设计与规格实现细节：\n1. **尺寸与物理形态**：\n   - 严格贴合 macOS 物理显示屏顶部正中央（`y = 0`，水平居中），尺寸规格设定为精准的 `342px × 39px`。\n   - 顶缘与屏幕外壳边框平齐直接（`border-t: 0`），底部双角保持原生优雅的 `20px` 物理大圆角收口，辅以极细腻的暗色微晶边缘与投影。\n\n2. **内部结构与硬件刘海避让**：\n   - **中央硬件刘海区**：准确划出宽阔的物理硬件摄像头/传感器黑区，具备镜头微光反射与硬件边界。\n   - **左侧引导区 (Leading)**：展示 Codex 机器人微标与当前活跃状态，伴随绿色就绪呼吸指示点（`#30d158`）。\n   - **右侧状态区 (Trailing)**：展示多模态遥测音波与当前并发活动队列胶囊（`2 运行中`）。\n\n3. **纯净收起状态 (Closed State)**：\n   - 严格遵循收起微交互态规范，完全不包含展开的大卡片面板或多态拼贴，呈现深邃、沉静的 1440×900 macOS 桌面展示基底。",
+        "查看展开状态下的悬浮 HUD 控制面板",
+        "调整右侧活动的遥测类型（如切换为网络/电量指示）",
+        "查看与其他模式（如全屏启动器）的呼出过渡效果"
+      ]
+    },
+    {
+      "slug": "island-hover",
+      "title": "27 灵动岛 · 悬停预览",
+      "sources": [
+        "crates/nook/src/island.rs",
+        "assets/screens/hover.png"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "1d551d616e455597a9f749f70967b611",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/54bc873682ec4de59779d292bd7c76ce",
+          "id": "54bc873682ec4de59779d292bd7c76ce",
+          "title": "27 灵动岛 · 悬停预览",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/island-hover.html",
+            ".stitch/designs/island-hover.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已成功重构并生成 openNook 系统的「27 灵动岛 · 悬停预览」（Peek / Hover state）界面：\n\n### 核心设计与架构实现：\n1. **macOS 原生 1440×900 桌面画布**：\n   - 采用标准 1440×900 macOS 桌面视口，搭配深邃纯净的 Obsidian 暗色桌面背景，去除了多余的说明文字、技术参数框与外部杂项，营造原生安静的桌面操作环境。\n   - 保留顶部精细的 macOS 原生系统菜单栏（左侧 Apple 标、openNook、快捷菜单项；右侧电量、WiFi、控制中心及本地时间）。\n\n2. **物理刘海贴顶（y=0）悬停浅层展开态（Peek Preview）**：\n   - **尺寸与形态**：悬垂于顶部正中，宽度约 530px，展开高度约 94px，比收起态仅略微加宽变深。顶部两角与屏幕顶缘保持水平无缝贴合（直角），底部两角采用有机大圆角过渡，呈现精准的刘海扩展物理质感。\n   - **紧凑首行**：包含中央摄像头硬件遮蔽区与工作状态指示灯、左侧微型活动挂件（Codex 实时状态与模型标识）、右侧迷你音频律动与电量时钟。\n   - **悬停下挂展开行（Peek Detail）**：\n     - 精准呈现悬停披露条目：`GPT-6.2 Sol · 已完成 · 5h 剩余 37%`。\n     - 配备专用状态指示绿点与微型配额进度条（绿色 `#30d158`），完整还原介于紧凑胶囊与全屏仪表盘之间的轻量级即时预览态。",
+        "查看从悬停态点击展开至完整仪表盘的交互动效规范",
+        "调整悬停预览中展示的内容模块（如正在播放或系统遥测）",
+        "对齐所有设置页与灵动岛状态的统一设计规范"
+      ]
+    },
+    {
+      "slug": "onboarding-welcome",
+      "title": "28 首次启动 · 欢迎",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "2b8228f240255adebb6ea83a360c3434",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/1be8a88108eb4662a2a2801f2c27f13b",
+          "id": "1be8a88108eb4662a2a2801f2c27f13b",
+          "title": "28 首次启动 · 欢迎",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/onboarding-welcome.html",
+            ".stitch/designs/onboarding-welcome.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您忠实重构 openNook 的「28 首次启动 · 欢迎」初始化向导界面：\n\n### 核心布局与设计实现：\n1. **macOS 原生独立窗口规格**：\n   - 窗口严格设定为 `880px × 640px`，居中悬浮于 `1440×900` 的深邃极简桌面底板上；\n   - 顶部左上角配置标准 macOS 原生三色交通灯（红、黄、绿控制按钮）；\n   - 遵循初始化第一步的严格要求，完全移除了设置侧边栏及复杂导航，保持纯净专注的向导体验。\n\n2. **460 像素核心居中文案列**：\n   - 顶部搭配精心设计的 openNook 原生灵动岛品牌徽标与 `macOS Native Island · v2.6.0` 徽标胶囊；\n   - 核心标题逐字保留：**「欢迎使用 openNook」**；\n   - 核心正文严谨呈现：**「用模块打造你的刘海屏。悬停可预览，点击或双指下滑可展开，左右滑动可切换页面。」**；\n   - 辅以紧凑的原生手势指引胶囊（悬停预览 · 点击或下滑展开 · 双指切换）。\n\n3. **原生主按钮与向导反馈**：\n   - 配置高对比度的品牌主色「**继续 →**」行动按钮；\n   - 底部点缀极简步进指示点（第 1 步激活），并在边缘附带原生系统的就绪说明。",
+        "继续制作第 2 步：权限授予与辅助功能设置向导",
+        "制作第 3 步：挑选首批常驻小组件向导",
+        "微调「继续」按钮的交互悬停与按压态细节"
+      ]
+    },
+    {
+      "slug": "onboarding-customize",
+      "title": "29 首次启动 · 自定义",
+      "sources": [
+        "crates/nook/src/settings.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "dfdd8ac957275adfa601c94181521ae6",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/b39e4ff7e10841118e8645253259c7b2",
+          "id": "b39e4ff7e10841118e8645253259c7b2",
+          "title": "29 首次启动 · 自定义",
+          "status": "COMPLETE",
+          "files": [
+            ".stitch/designs/onboarding-customize.html",
+            ".stitch/designs/onboarding-customize.png"
+          ]
+        }
+      ],
+      "feedback": [
+        "已为您精确重构 openNook「29 首次启动 · 自定义」页面，严格遵循系统设计规范与 macOS 原生窗口布局：\n\n### 核心结构与视觉规范：\n1. **画布与窗口规格 (1440×900 / 880×640)**：\n   - 处于 1440×900 的宁静暗色原生桌面背景中，中央居中呈现 880×640 规格的 macOS 原生工具引导窗口。\n   - 窗口顶栏具备原生红黄绿三色控制灯（Traffic Lights）、`openNook` 应用标题、`2 / 2 步骤` 指示器及实时活跃的 `Daemon 正常运行` 遥测状态。\n   - 无侧边栏干扰，专注于首次启动阶段的核心引导流程。\n\n2. **560px 居中内容流**：\n   - **标题与说明**：主标题「自定义你的灵动岛」，副标注明 `Dynamic Island SDK v2.6.0`，并带有清晰自然的模块解释文案。\n   - **96px 任务提示输入框**：支持自然语言描述需求，提供 `例如：显示我未合并的 GitHub PR 和番茄钟` 动态光标、示例模版快捷标签以及 `⌘ + ↵` 快速提交提示。\n   - **助手与快捷操作条**：包含「Claude Code (Sonnet 3.7)」下拉选择器、「复制任务说明」按钮以及在 Herdr 中快速启动的联动入口。\n   - **配置编程助手与权限卡片**：集成本地环境检测行（Claude Code / Codex CLI，状态标记为「已就绪」），并配备模块沙盒与本地脚本权限的 Apple 原生风格开关。\n   - **底栏动作区**：左侧提供「上一步」返回导航，右下角配备醒目的品牌高亮蓝色「完成」确认按钮（附快捷键 `按 ↵ 确认`）。",
+        "调整编程助手下拉选项或默认状态",
+        "微调任务输入框内的模版提示词与快捷指令",
+        "查看第一步首次启动引导页面（1/2 步骤）"
+      ]
+    },
+    {
+      "slug": "app-manager",
+      "title": "09 应用管理 · 运行中与后台应用守护",
+      "sources": [
+        "user screenshot",
+        "crates/nook/src/island.rs"
+      ],
+      "deviceType": "DESKTOP",
+      "status": "COMPLETE",
+      "canvasInstanceId": "12353834128106382249",
+      "remoteScreens": [
+        {
+          "name": "projects/7629676853865999007/screens/12353834128106382249",
+          "id": "12353834128106382249",
+          "title": "09 应用管理 · 运行中与后台应用守护",
+          "status": "COMPLETE"
+        }
+      ]
+    }
+  ]
+}

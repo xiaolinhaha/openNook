@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17 设置 · 通用</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0b0e15;
+      color: #e2e8f0;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    /* macOS range slider custom track and thumb */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: #2a313d;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #0e84ff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      margin-top: -6px;
+    }
+  </style>
+</head>
+<body class="w-[1440px] h-[900px] flex items-center justify-center overflow-hidden bg-[#0b0e15] relative">
+
+  <!-- Centered macOS Settings Window (880 x 640) -->
+  <div class="w-[880px] h-[640px] rounded-2xl bg-[#10131a] border border-[#232936] shadow-2xl flex overflow-hidden ring-1 ring-white/5">
+    
+    <!-- Sidebar (190px width) -->
+    <aside class="w-[190px] h-full bg-[#131720]/95 border-r border-[#1e2430] flex flex-col justify-between shrink-0 p-3 select-none">
+      <div class="space-y-4">
+        <!-- Traffic lights & Brand Header -->
+        <div class="px-2 pt-1 pb-1">
+          <div class="flex items-center space-x-2 mb-4">
+            <span class="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-sm"></span>
+            <span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-sm"></span>
+            <span class="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-sm"></span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-base font-bold tracking-tight text-white">openNook</span>
+          </div>
+        </div>
+
+        <!-- Navigation Entries -->
+        <nav class="space-y-0.5 text-[13px] font-medium">
+          <!-- 小组件 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            小组件
+          </a>
+
+          <!-- 通用 (Active Highlighted Item) -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg bg-[#0e84ff] text-white shadow-sm font-medium">
+            <svg class="w-4 h-4 mr-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 21v-7"></path>
+              <path d="M4 10V3"></path>
+              <path d="M12 21v-9"></path>
+              <path d="M12 8V3"></path>
+              <path d="M20 21v-5"></path>
+              <path d="M20 12V3"></path>
+              <path d="M1 14h6"></path>
+              <path d="M9 8h6"></path>
+              <path d="M17 16h6"></path>
+            </svg>
+            通用
+          </a>
+
+          <!-- 外观 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 0 18v-18z"></path>
+            </svg>
+            外观
+          </a>
+
+          <!-- 系统状态 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18"></path>
+              <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
+            </svg>
+            系统状态
+          </a>
+
+          <!-- 笔记与剪贴板 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            笔记与剪贴板
+          </a>
+
+          <!-- 常用应用 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="1.5"></circle>
+              <circle cx="19" cy="12" r="1.5"></circle>
+              <circle cx="5" cy="12" r="1.5"></circle>
+              <circle cx="12" cy="5" r="1.5"></circle>
+              <circle cx="19" cy="5" r="1.5"></circle>
+              <circle cx="5" cy="5" r="1.5"></circle>
+              <circle cx="12" cy="19" r="1.5"></circle>
+              <circle cx="19" cy="19" r="1.5"></circle>
+              <circle cx="5" cy="19" r="1.5"></circle>
+            </svg>
+            常用应用
+          </a>
+
+          <!-- 权限 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            权限
+          </a>
+
+          <!-- 模块管理 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            模块管理
+          </a>
+
+          <!-- 自定义 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            自定义
+          </a>
+
+          <!-- 关于 -->
+          <a href="#" class="flex items-center px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1a202c] transition-colors">
+            <svg class="w-4 h-4 mr-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            关于
+          </a>
+        </nav>
+      </div>
+
+      <!-- User avatar footer in sidebar -->
+      <div class="pt-2 px-1 border-t border-[#1e2430]/60 flex items-center justify-between text-slate-500">
+        <span class="text-[11px] text-slate-500 font-mono">v2.6.0-beta</span>
+        <div class="w-6 h-6 rounded-full bg-[#1e2433] flex items-center justify-center text-slate-400 text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content Area (690px width) -->
+    <main class="flex-1 h-full bg-[#10131a] overflow-y-auto px-8 py-6 flex flex-col justify-between">
+      <div>
+        <!-- Top bar with heading and user icon/pill -->
+        <div class="flex items-center justify-between pb-5 border-b border-[#1f2430]">
+          <div class="flex items-center space-x-3">
+            <h1 class="text-xl font-bold text-white tracking-tight">通用</h1>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#1e2433] text-slate-400 border border-[#2b3345]">System</span>
+          </div>
+          <div class="flex items-center space-x-2 text-xs text-slate-400">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#30d158]"></span>
+            <span>常驻后台激活</span>
+          </div>
+        </div>
+
+        <!-- Setting Groups -->
+        <div class="mt-6 space-y-6">
+          
+          <!-- Group 1: 交互与显示 -->
+          <div>
+            <div class="text-[12px] font-semibold text-slate-400 px-1 mb-2 tracking-wide uppercase">基础与交互行为</div>
+            <div class="rounded-xl bg-[#161a23] border border-[#232936] divide-y divide-[#1f2533] overflow-hidden shadow-sm">
+              
+              <!-- Row 1: 灵动岛展开方式 picker -->
+              <div class="flex items-center justify-between px-4 py-3">
+                <div>
+                  <div class="text-[13px] font-medium text-slate-100">灵动岛展开方式</div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">鼠标经过顶部刘海区域时的展开策略</div>
+                </div>
+                <div class="relative">
+                  <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#1f2533] border border-[#2e3748] text-[13px] text-slate-200 shadow-sm cursor-pointer hover:border-[#3b475e] transition-colors">
+                    <span>悬停预览</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 9l6 6 6-6"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: 悬停触发延迟 slider with 0.12 秒 -->
+              <div class="flex items-center justify-between px-4 py-3">
+                <div class="pr-4">
+                  <div class="text-[13px] font-medium text-slate-100">悬停触发延迟</div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">控制鼠标指针进入响应区域时的触发响应间隔</div>
+                </div>
+                <div class="flex items-center space-x-3 shrink-0">
+                  <input type="range" min="0" max="1" step="0.01" value="0.12" class="w-32 accent-[#0e84ff] cursor-pointer">
+                  <span class="w-14 text-right text-[12px] font-mono font-medium text-[#0e84ff] bg-[#0e84ff]/10 px-2 py-0.5 rounded border border-[#0e84ff]/20">0.12 秒</span>
+                </div>
+              </div>
+
+              <!-- Row 3: 显示器 picker (刘海屏) -->
+              <div class="flex items-center justify-between px-4 py-3">
+                <div>
+                  <div class="text-[13px] font-medium text-slate-100">目标显示器</div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">选择灵动岛依附的主屏幕设备</div>
+                </div>
+                <div class="relative">
+                  <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#1f2533] border border-[#2e3748] text-[13px] text-slate-200 shadow-sm cursor-pointer hover:border-[#3b475e] transition-colors">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1"></span>
+                    <span>刘海屏 (内建 Liquid Retina XDR)</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 9l6 6 6-6"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 4: 全屏时隐藏 switch on with subtitle -->
+              <div class="flex items-center justify-between px-4 py-3">
+                <div class="pr-6">
+                  <div class="text-[13px] font-medium text-slate-100">全屏时自动隐藏</div>
+                  <div class="text-[12px] text-slate-400 mt-0.5 leading-relaxed">在进入游戏或其它应用全屏模式时，完全收起灵动岛避开误触与视觉干扰</div>
+                </div>
+                <!-- Switch ON -->
+                <button type="button" class="w-11 h-6 bg-[#30d158] rounded-full relative p-0.5 transition-colors focus:outline-none shrink-0 shadow-inner">
+                  <span class="block w-5 h-5 bg-white rounded-full shadow-md transform translate-x-5 transition-transform"></span>
+                </button>
+              </div>
+
+              <!-- Row 5: 触感反馈 switch on -->
+              <div class="flex items-center justify-between px-4 py-3">
+                <div>
+                  <div class="text-[13px] font-medium text-slate-100">触控板触感反馈</div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">在灵动岛吸附、展开与折叠时提供温和的 Taptic Engine 震感</div>
+                </div>
+                <!-- Switch ON -->
+                <button type="button" class="w-11 h-6 bg-[#30d158] rounded-full relative p-0.5 transition-colors focus:outline-none shrink-0 shadow-inner">
+                  <span class="block w-5 h-5 bg-white rounded-full shadow-md transform translate-x-5 transition-transform"></span>
+                </button>
+              </div>
+
+              <!-- Row 6: 登录时启动 switch -->
+              <div class="flex items-center justify-between px-4 py-3">
+                <div>
+                  <div class="text-[13px] font-medium text-slate-100">登录时启动</div>
+                  <div class="text-[12px] text-slate-400 mt-0.5">随 macOS 系统自启动并静默常驻菜单栏顶部</div>
+                </div>
+                <!-- Switch ON -->
+                <button type="button" class="w-11 h-6 bg-[#30d158] rounded-full relative p-0.5 transition-colors focus:outline-none shrink-0 shadow-inner">
+                  <span class="block w-5 h-5 bg-white rounded-full shadow-md transform translate-x-5 transition-transform"></span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Group 2: 定位 -->
+          <div>
+            <div class="text-[12px] font-semibold text-slate-400 px-1 mb-2 tracking-wide uppercase">定位与地理环境</div>
+            <div class="rounded-xl bg-[#161a23] border border-[#232936] divide-y divide-[#1f2533] overflow-hidden shadow-sm">
+              
+              <!-- Choice 1: 这台 Mac 的位置 -->
+              <div class="flex items-center justify-between px-4 py-3 hover:bg-[#1a202c]/50 transition-colors cursor-pointer">
+                <div class="flex items-center space-x-3">
+                  <!-- Radio selected -->
+                  <div class="w-4 h-4 rounded-full border-2 border-[#0e84ff] flex items-center justify-center">
+                    <div class="w-2 h-2 rounded-full bg-[#0e84ff]"></div>
+                  </div>
+                  <div>
+                    <div class="text-[13px] font-medium text-slate-100">使用这台 Mac 的当前位置</div>
+                    <div class="text-[12px] text-slate-400 mt-0.5">利用定位服务自动更新时区、天气微气候与世界时钟</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">精确定位</span>
+              </div>
+
+              <!-- Choice 2: 自选地点 choices + search field -->
+              <div class="px-4 py-3 bg-[#131720]/40">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-3">
+                    <!-- Radio unselected -->
+                    <div class="w-4 h-4 rounded-full border border-slate-500 flex items-center justify-center"></div>
+                    <div>
+                      <div class="text-[13px] font-medium text-slate-300">固定自选地点</div>
+                      <div class="text-[12px] text-slate-500 mt-0.5">忽略当前物理坐标，指定固定城市作为气象与时间基准</div>
+                    </div>
+                  </div>
+                  <span class="text-[12px] text-slate-400">当前已选：<span class="text-slate-200 font-medium">柏林 (Berlin, DE)</span></span>
+                </div>
+
+                <!-- Place search field -->
+                <div class="mt-3 relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                  <input type="text" placeholder="搜索城市、行政区或机场代码 (如：北京、SFO、Tokyo)..." value="Berlin, Germany" class="w-full pl-9 pr-24 py-2 rounded-lg bg-[#1f2533] border border-[#2d3647] text-[13px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#0e84ff] focus:ring-1 focus:ring-[#0e84ff] transition-all">
+                  <div class="absolute inset-y-0 right-0 pr-2 flex items-center">
+                    <span class="text-[11px] font-mono text-slate-400 bg-[#293244] px-1.5 py-0.5 rounded border border-slate-600/50">UTC+2</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Info / Shortcut hint -->
+      <div class="pt-4 border-t border-[#1f2430]/60 flex items-center justify-between text-[11px] text-slate-500">
+        <div class="flex items-center space-x-1.5">
+          <span>所有通用偏好设置均即时保存并同步至系统内核</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span>快捷调出设置</span>
+          <kbd class="px-1.5 py-0.5 bg-[#1a202c] border border-slate-700/60 rounded text-[10px] font-mono text-slate-400">⌘ ,</kbd>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

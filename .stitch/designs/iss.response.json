@@ -1,0 +1,345 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Obsidian Pulse",
+                "styleGuidelines": "## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#0e84ff",
+                  "font": "INTER",
+                  "headlineFont": "INTER",
+                  "headlineFontFamily": "Inter",
+                  "labelFont": "PUBLIC_SANS",
+                  "labelFontFamily": "Public Sans",
+                  "namedColors": {
+                    "background": "#10131a",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2d3038",
+                    "inverse_primary": "#005db8",
+                    "inverse_surface": "#e0e2ec",
+                    "on_background": "#e0e2ec",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#002f64",
+                    "on_primary_container": "#002958",
+                    "on_primary_fixed": "#001b3e",
+                    "on_primary_fixed_variant": "#00458d",
+                    "on_secondary": "#07305f",
+                    "on_secondary_container": "#97b6ed",
+                    "on_secondary_fixed": "#001b3d",
+                    "on_secondary_fixed_variant": "#264777",
+                    "on_surface": "#e0e2ec",
+                    "on_surface_variant": "#c1c6d6",
+                    "on_tertiary": "#552000",
+                    "on_tertiary_container": "#4a1b00",
+                    "on_tertiary_fixed": "#341100",
+                    "on_tertiary_fixed_variant": "#793100",
+                    "outline": "#8b91a0",
+                    "outline_variant": "#414754",
+                    "primary": "#aac7ff",
+                    "primary_container": "#3e90ff",
+                    "primary_fixed": "#d6e3ff",
+                    "primary_fixed_dim": "#aac7ff",
+                    "secondary": "#a9c8ff",
+                    "secondary_container": "#264777",
+                    "secondary_fixed": "#d6e3ff",
+                    "secondary_fixed_dim": "#a9c8ff",
+                    "surface": "#10131a",
+                    "surface_bright": "#363941",
+                    "surface_container": "#1c2027",
+                    "surface_container_high": "#272a32",
+                    "surface_container_highest": "#31353d",
+                    "surface_container_low": "#181c23",
+                    "surface_container_lowest": "#0b0e15",
+                    "surface_dim": "#10131a",
+                    "surface_tint": "#aac7ff",
+                    "surface_variant": "#31353d",
+                    "tertiary": "#ffb691",
+                    "tertiary_container": "#eb6a12",
+                    "tertiary_fixed": "#ffdbcb",
+                    "tertiary_fixed_dim": "#ffb691"
+                  },
+                  "overrideNeutralColor": "#747780",
+                  "overridePrimaryColor": "#0e84ff",
+                  "overrideSecondaryColor": "#5978ab",
+                  "overrideTertiaryColor": "#dd6001",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "16px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Inter",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/18023689317531435698",
+              "version": "2"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/90e7454a8cc04604804f4b2ea2c07c7c:download",
+              "mimeType": "text/html",
+              "name": "projects/7629676853865999007/files/90e7454a8cc04604804f4b2ea2c07c7c"
+            },
+            "id": "131067028dd74a45af2a6ebe64e930e8",
+            "name": "projects/7629676853865999007/screens/131067028dd74a45af2a6ebe64e930e8",
+            "prompt": "Construct the macOS native notch-attached island screen titled \"12 国际空间站\".\n\nLAYOUT SPECIFICATIONS:\n- Presentation Canvas: Clean, quiet dark backdrop (background: #0b0e15 or #10131a). No outer menu bars, no external captions or footer hotkey texts.\n- Utility Panel: Placed at the top center of the canvas, flush with the top edge (y=0, margin-top: 0, border-top-left-radius: 0, border-top-right-radius: 0). Width is approximately 1180px - 1200px. Bottom corners have generous radius (rounded-b-[32px] or rounded-b-[28px]).\n- Glassmorphism & Styling: Deep obsidian acrylic background (#12151d / rgba(18, 21, 29, 0.95)), subtle border (#262a35 or rgba(255,255,255,0.08)), fine inner highlight and backdrop blur.\n\nHEADER ROW:\n- Left: Compact page navigation tabs with icon pills:\n  * Home / Dashboard icon\n  * App grid icon\n  * Folder / Stash icon\n  * Selected ISS station pill: An active pill button with a space station / satellite icon and label \"国际空间站\" or \"ISS\", styled with the active cyan/blue accent pill treatment (#0a84ff or rgba(10, 132, 255, 0.2) with blue dot/highlight).\n- Center: Broad central camera notch exclusion gap (a sleek pill shape or camera cut-out indicator with status LED dot, keeping the center notch area realistically clear).\n- Right: Section indicator / page name \"12 国际空间站\" (or \"ISS · 实时过境\") and a clean settings gear button (icon button).\n\nBODY - PANORAMIC DOT-MATRIX WORLD MAP:\n- A wide panoramic world map module using high-density dot matrix continents (matching the aesthetic of Screen 11 世界时钟):\n  * Fine dot matrix grid outlining North America, South America, Europe, Africa, Asia, Australia, and Antarctica.\n  * Day/Night Terminator (昼夜晨昏线): A smooth curved visual gradient or shaded region distinguishing the sunlit daylight hemisphere from the dark night hemisphere.\n  * Orbital Track (轨道路径): A prominent curved dotted or dashed sinusoidal orbital path traversing across the continents and oceans with a luminous gradient glow (cyan/neon blue #0a84ff / #64e9d2).\n  * ISS Current Position Marker: An eye-catching animated pulsing target marker or high-fidelity ISS satellite glyph at coordinates 31.2° N, 125.6° E (East China Sea / Pacific coast). Include a radiant glowing halo, pulse ping ring, and label pill: \"ISS (Zarya) · 31.2° N, 125.6° E\".\n  * Local Location Dot (\"YOU\"): A distinct glowing marker for the user's location with subtle radar ring or beacon dot and label \"本地位置\" or \"You\".\n  * Minimal coordinate/telemetry legend in the map corner (e.g., \"地面投影轨迹 (Ground Track)\", \"下一次过境 ~48m\").\n\nMETRICS ROW (UNDER MAP):\nA dedicated single metrics row spanning the container width, divided into four clean groups with crisp typography, uppercase muted micro-labels and luminous values:\n1. OVER:\n   - Micro-label: \"OVER / 经纬度位置\"\n   - Value: \"31.2° N, 125.6° E\" (accent font, crisp white/cyan)\n   - Subtext: \"东海海域 · 轨道倾角 51.6°\"\n2. ALTITUDE:\n   - Micro-label: \"ALTITUDE / 轨道高度\"\n   - Value: \"420 km\" (bold 24px)\n   - Subtext: \"近地点 418 km · 远地点 422 km\"\n3. SPEED:\n   - Micro-label: \"SPEED / 地速\"\n   - Value: \"27,580 km/h\" (bold 24px, #30d158 or bright emerald)\n   - Subtext: \"7.66 km/s · 周期 92.8 min\"\n4. FROM YOU:\n   - Micro-label: \"FROM YOU / 视距\"\n   - Value: \"1,230 km\" (bold 24px, #ff9f0a or warm amber)\n   - Subtext: \"仰角 14.2° · 下次可见 21:44\"\n\nMake sure all styling adheres rigorously to the Obsidian Pulse design system tokens and openNook native macOS island aesthetic. Everything is self-contained inside the island container.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/5d193097eb2546a0b76aa4bc51e76086:download",
+              "name": "projects/7629676853865999007/files/5d193097eb2546a0b76aa4bc51e76086"
+            },
+            "theme": {
+              "bodyFont": "INTER",
+              "bodyFontFamily": "Inter",
+              "colorMode": "DARK",
+              "colorVariant": "FIDELITY",
+              "customColor": "#0e84ff",
+              "font": "INTER",
+              "headlineFont": "INTER",
+              "headlineFontFamily": "Inter",
+              "labelFont": "PUBLIC_SANS",
+              "labelFontFamily": "Public Sans",
+              "namedColors": {
+                "background": "#10131a",
+                "error": "#ffb4ab",
+                "error_container": "#93000a",
+                "inverse_on_surface": "#2d3038",
+                "inverse_primary": "#005db8",
+                "inverse_surface": "#e0e2ec",
+                "on_background": "#e0e2ec",
+                "on_error": "#690005",
+                "on_error_container": "#ffdad6",
+                "on_primary": "#002f64",
+                "on_primary_container": "#002958",
+                "on_primary_fixed": "#001b3e",
+                "on_primary_fixed_variant": "#00458d",
+                "on_secondary": "#07305f",
+                "on_secondary_container": "#97b6ed",
+                "on_secondary_fixed": "#001b3d",
+                "on_secondary_fixed_variant": "#264777",
+                "on_surface": "#e0e2ec",
+                "on_surface_variant": "#c1c6d6",
+                "on_tertiary": "#552000",
+                "on_tertiary_container": "#4a1b00",
+                "on_tertiary_fixed": "#341100",
+                "on_tertiary_fixed_variant": "#793100",
+                "outline": "#8b91a0",
+                "outline_variant": "#414754",
+                "primary": "#aac7ff",
+                "primary_container": "#3e90ff",
+                "primary_fixed": "#d6e3ff",
+                "primary_fixed_dim": "#aac7ff",
+                "secondary": "#a9c8ff",
+                "secondary_container": "#264777",
+                "secondary_fixed": "#d6e3ff",
+                "secondary_fixed_dim": "#a9c8ff",
+                "surface": "#10131a",
+                "surface_bright": "#363941",
+                "surface_container": "#1c2027",
+                "surface_container_high": "#272a32",
+                "surface_container_highest": "#31353d",
+                "surface_container_low": "#181c23",
+                "surface_container_lowest": "#0b0e15",
+                "surface_dim": "#10131a",
+                "surface_tint": "#aac7ff",
+                "surface_variant": "#31353d",
+                "tertiary": "#ffb691",
+                "tertiary_container": "#eb6a12",
+                "tertiary_fixed": "#ffdbcb",
+                "tertiary_fixed_dim": "#ffb691"
+              },
+              "overrideNeutralColor": "#747780",
+              "overridePrimaryColor": "#0e84ff",
+              "overrideSecondaryColor": "#5978ab",
+              "overrideTertiaryColor": "#dd6001",
+              "roundness": "ROUND_EIGHT",
+              "spacing": {
+                "gutter": "1rem",
+                "margin": "1.5rem",
+                "space-lg": "1.5rem",
+                "space-md": "1rem",
+                "space-sm": "0.5rem",
+                "space-xl": "2rem",
+                "space-xs": "0.25rem"
+              },
+              "spacingScale": 2,
+              "typography": {
+                "body-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "16px",
+                  "fontWeight": "400",
+                  "lineHeight": "24px"
+                },
+                "body-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px"
+                },
+                "body-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "16px"
+                },
+                "headline-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "36px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.02em",
+                  "lineHeight": "44px"
+                },
+                "headline-lg-mobile": {
+                  "fontFamily": "Inter",
+                  "fontSize": "28px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.015em",
+                  "lineHeight": "36px"
+                },
+                "headline-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "24px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "32px"
+                },
+                "headline-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "20px",
+                  "fontWeight": "600",
+                  "lineHeight": "28px"
+                },
+                "label-lg": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.01em",
+                  "lineHeight": "20px"
+                },
+                "label-md": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "12px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.02em",
+                  "lineHeight": "16px"
+                },
+                "label-sm": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "11px",
+                  "fontWeight": "500",
+                  "letterSpacing": "0.03em",
+                  "lineHeight": "14px"
+                }
+              }
+            },
+            "title": "12 国际空间站",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "已成功重建并生成 openNook 原生 macOS 灵动岛屏幕「12 国际空间站」（12 国际空间站）：\n\n### 核心设计与架构实现：\n\n1. **macOS 顶部悬垂灵动岛容器**：\n   - **贴顶布局 (y=0)**：面板整体位于 1440×900 画布顶端正中央，顶部两角平直 (`border-top-left-radius: 0; border-top-right-radius: 0;`)，完全契合物理刘海下垂形态；底部拥有双侧大圆角，宽度约为 1200px。\n   - **安静画板**：移除了外部 macOS 状态栏、菜单栏、全局快捷键等杂项文本，保持纯粹的灵动岛窗口呈现。\n\n2. **顶栏导航与刘海避让 (Header)**：\n   - **左侧页签**：包含首页、应用网格、文件暂存，以及处于选中激活状态的「国际空间站 · ISS」高亮胶囊项。\n   - **中央留空**：保留宽阔的摄像头物理排除区域，带有环境状态指示点。\n   - **右侧操作**：展示 Orbit 编号、页面名称「12 国际空间站」以及设置齿轮图标。\n\n3. **全景高精度点阵世界地图 (Panoramic Dot-Matrix World Map)**：\n   - 沿用并拓展了世界时钟的点阵大陆轮廓与星空底色。\n   - **昼夜晨昏分界 (Day/Night Terminator)**：通过柔和的光影曲面明确划分出昼夜半球区域。\n   - **正弦地面投影轨道 (Ground Track)**：绘制出倾角约 51.6° 的发光虚线当前周期运行轨迹。\n   - **双重定位标记**：\n     - **ISS (Zarya)** 实时定位坐标点（位于东经 125.6°、北纬 31.2°），带发光扩散晕圈与卫星标识。\n     - **YOU (本地位置)** 用户当前观测原点，带可视脉冲雷达环。\n\n4. **四维遥测指标行 (Metrics Row)**：\n   - **OVER / 经纬度位置**：`31.2° N, 125.6° E`，搭配东海海域与 51.6° 倾角说明。\n   - **ALTITUDE / 轨道高度**：`420 km`，标注近地点 418 km 与远地点 422 km。\n   - **SPEED / 地速**：荧光绿 `27,580 km/h`，标注 7.66 km/s 与 92.8 min 周期。\n   - **FROM YOU / 视距**：琥珀橙 `1,230 km`，提供当前 14.2° 仰角与 21:44 下次可见预报。\n   - 底部辅以 TLE 历元同步与 HD 空间站实时画面入口。"
+    },
+    {
+      "suggestion": "切换为 3D 地球视角投影模式"
+    },
+    {
+      "suggestion": "添加下三次过境倒计时与仰角轨迹曲线卡片"
+    },
+    {
+      "suggestion": "调整指标行数值为实时动态模拟模拟动画"
+    }
+  ],
+  "projectId": "7629676853865999007",
+  "sessionId": "16506564436946863449"
+}

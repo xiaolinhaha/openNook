@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Public+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#181c23", "surface-container-lowest": "#0b0e15", "on-secondary-fixed-variant": "#264777", "on-secondary-container": "#97b6ed", "on-error-container": "#ffdad6", "surface-tint": "#aac7ff", "primary": "#aac7ff", "surface-dim": "#10131a", "inverse-surface": "#e0e2ec", "outline-variant": "#414754", "on-primary-fixed-variant": "#00458d", "inverse-on-surface": "#2d3038", "outline": "#8b91a0", "on-error": "#690005", "surface": "#10131a", "on-primary-container": "#002958", "on-secondary": "#07305f", "primary-fixed-dim": "#aac7ff", "secondary-container": "#264777", "on-secondary-fixed": "#001b3d", "surface-variant": "#31353d", "on-tertiary-container": "#4a1b00", "on-primary": "#002f64", "on-surface": "#e0e2ec", "on-tertiary": "#552000", "surface-container": "#1c2027", "surface-container-high": "#272a32", "error": "#ffb4ab", "secondary-fixed": "#d6e3ff", "on-surface-variant": "#c1c6d6", "tertiary-container": "#eb6a12", "tertiary-fixed": "#ffdbcb", "on-background": "#e0e2ec", "tertiary-fixed-dim": "#ffb691", "surface-container-highest": "#31353d", "secondary-fixed-dim": "#a9c8ff", "on-tertiary-fixed": "#341100", "error-container": "#93000a", "inverse-primary": "#005db8", "secondary": "#a9c8ff", "on-primary-fixed": "#001b3e", "background": "#10131a", "tertiary": "#ffb691", "primary-fixed": "#d6e3ff", "on-tertiary-fixed-variant": "#793100", "surface-bright": "#363941", "primary-container": "#3e90ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter": "1rem", "margin": "1.5rem", "space-lg": "1.5rem", "space-xl": "2rem" }, "fontFamily": { "body-lg": ["Inter"], "label-lg": ["Public Sans"], "body-sm": ["Inter"], "label-md": ["Public Sans"], "headline-sm": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "label-sm": ["Public Sans"], "headline-md": ["Inter"] }, "fontSize": { "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500"}], "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex items-center justify-center"><main class="w-full flex items-center justify-center p-space-md"><div class="flex flex-col w-full items-center justify-start select-none py-6 px-4">
+<!-- macOS Canvas Frame (1200px max container) -->
+<div class="w-full max-w-[1220px] flex flex-col items-center">
+<!-- Top Native Notch & HUD Header Attachment -->
+<div class="w-full relative bg-surface-container-low/90 backdrop-blur-2xl rounded-3xl border border-outline-variant/30 shadow-2xl p-space-md pt-3 overflow-hidden">
+<!-- Top Screen Notch Anchor & Status Bar -->
+<div class="flex items-center justify-between pb-3 mb-space-sm border-b border-outline-variant/20">
+<!-- Left: Island Navigation Tabs -->
+<div class="flex items-center gap-1.5 bg-surface-container-lowest/70 px-2 py-1 rounded-lg">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[17px] text-primary">home</span>
+<span class="font-label-md text-label-md">首页</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[17px]">grid_view</span>
+<span class="font-label-md text-label-md">应用网格</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[17px]">folder_open</span>
+<span class="font-label-md text-label-md">文件夹</span>
+</button>
+</div>
+<!-- Center: Simulated Hardware Notch Simulator -->
+<div class="flex items-center justify-center">
+<div class="h-6 w-44 bg-surface-container-lowest rounded-full flex items-center justify-center gap-3 px-3 shadow-inner">
+<div class="w-2.5 h-2.5 rounded-full bg-black flex items-center justify-center ring-1 ring-white/10">
+<span class="w-1 h-1 rounded-full bg-primary/40"></span>
+</div>
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500/80 animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-outline tracking-wider">OPENNOOK</span>
+</div>
+</div>
+<!-- Right: Active Edit Status Indicator & Exit -->
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-tertiary-container/20 text-tertiary rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-md text-label-md font-semibold tracking-wide">编辑布局</span>
+</div>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface transition-colors" title="组件设置">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</div>
+<!-- EDIT TOOLBAR STRIP -->
+<div class="w-full bg-surface-container/60 rounded-xl px-4 py-2.5 flex items-center justify-between mb-space-md border border-outline-variant/15">
+<!-- Prompt / Tip -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[19px]">drag_pan</span>
+<span class="font-body-sm text-body-sm font-medium">按住卡片拖动，松手保存位置</span>
+</div>
+<!-- Central Skin Selector -->
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-outline">一键换肤：</span>
+<div class="flex items-center gap-1.5 bg-surface-container-lowest/80 p-0.5 rounded-lg border border-outline-variant/20">
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-primary bg-primary-container shadow-sm transition-all flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+              玻璃
+            </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+              霓虹
+            </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+              黑金
+            </button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+              哑光
+            </button>
+</div>
+</div>
+<!-- Action CTA Buttons -->
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors border border-outline-variant/30">
+            重置
+          </button>
+<button class="px-4 py-1 rounded font-label-md text-label-md font-semibold text-on-primary bg-primary-container hover:bg-primary transition-all shadow-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+            完成
+          </button>
+</div>
+</div>
+<!-- MAIN EDITABLE WIDGET GRID -->
+<div class="w-full flex flex-col gap-space-md">
+<!-- ================= UPPER ROW (TALL CARDS) ================= -->
+<div class="grid grid-cols-12 gap-space-md relative min-h-[168px]">
+<!-- Card 1: Codex Model Quota (Col span 3) -->
+<div class="col-span-3 group relative bg-surface-container-high/60 backdrop-blur-md rounded-xl p-3 flex flex-col justify-between border border-dashed border-outline-variant/50 hover:border-primary/50 transition-all cursor-grab">
+<!-- Edit Tag / Del Overlay -->
+<div class="absolute top-2 right-2 flex items-center gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container-lowest/80 text-primary border border-primary/30">玻璃</span>
+<button class="w-4 h-4 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors" title="移除卡片">
+<span class="text-[10px] leading-none">✕</span>
+</button>
+</div>
+<!-- Content -->
+<div>
+<div class="flex items-center gap-1.5 mb-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">terminal</span>
+<span class="font-headline-sm text-sm font-semibold">Codex</span>
+</div>
+<div class="text-[11px] font-label-sm text-on-surface-variant flex items-center justify-between mt-1">
+<span>GPT-6.2 Sol</span>
+<span class="text-emerald-400 font-semibold">37%</span>
+</div>
+</div>
+<div class="space-y-1.5 my-auto">
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 rounded-full w-[37%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] text-outline font-body-sm">
+<span>5h 周期额度</span>
+<span>3小时后重置</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-outline pt-1 border-t border-outline-variant/20">
+<span class="material-symbols-outlined text-[12px]">drag_indicator</span>
+<span>拖动以重组位置</span>
+</div>
+</div>
+<!-- Card 2: MAP Pool Status (Col span 3) -->
+<div class="col-span-3 group relative bg-surface-container-high/60 backdrop-blur-md rounded-xl p-3 flex flex-col justify-between border border-dashed border-outline-variant/50 hover:border-primary/50 transition-all cursor-grab">
+<!-- Edit Controls -->
+<div class="absolute top-2 right-2 flex items-center gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container-lowest/80 text-primary border border-primary/30">玻璃</span>
+<button class="w-4 h-4 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors">
+<span class="text-[10px] leading-none">✕</span>
+</button>
+</div>
+<div>
+<div class="flex items-center gap-1.5 mb-1 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">hub</span>
+<span class="font-headline-sm text-sm font-semibold">MAP 调度池</span>
+</div>
+<div class="text-[11px] font-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>2 实例在线</span>
+</div>
+</div>
+<div class="space-y-1 my-1">
+<div class="flex items-center justify-between text-[11px] bg-surface-container-lowest/50 p-1 rounded">
+<span class="text-on-surface">GPT 6.1 Sol</span>
+<span class="text-emerald-400 text-[10px]">空闲</span>
+</div>
+<div class="flex items-center justify-between text-[11px] bg-surface-container-lowest/50 p-1 rounded">
+<span class="text-on-surface">Gemini 3.8 Flash</span>
+<span class="text-emerald-400 text-[10px]">空闲</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-outline pt-1 border-t border-outline-variant/20">
+<span class="material-symbols-outlined text-[12px]">drag_indicator</span>
+<span>高吞吐调度</span>
+</div>
+</div>
+<!-- Card 3: PLACEHOLDER SLOT (ORIGIN/DROP TARGET) (Col span 2) -->
+<div class="col-span-2 relative rounded-xl border-2 border-dashed border-primary/60 bg-primary/5 flex flex-col items-center justify-center gap-1.5 p-3 animate-pulse">
+<span class="material-symbols-outlined text-primary text-[28px]">move_to_inbox</span>
+<span class="font-label-md text-label-md text-primary font-semibold">放置于此处</span>
+<span class="text-[10px] text-outline font-body-sm">松开释放卡片</span>
+</div>
+<!-- Card 4: Monthly Calendar dot grid (Col span 3) -->
+<div class="col-span-3 group relative bg-surface-container-high/60 backdrop-blur-md rounded-xl p-3 flex flex-col justify-between border border-dashed border-outline-variant/50 hover:border-primary/50 transition-all cursor-grab">
+<!-- Edit Controls -->
+<div class="absolute top-2 right-2 flex items-center gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container-lowest/80 text-primary border border-primary/30">玻璃</span>
+<button class="w-4 h-4 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors">
+<span class="text-[10px] leading-none">✕</span>
+</button>
+</div>
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-tertiary">calendar_month</span>
+<span class="font-label-md text-label-md font-semibold">本月活跃度</span>
+</div>
+<span class="text-[10px] font-label-sm text-outline">周三高频</span>
+</div>
+<!-- Calendar Mini Activity Grid (7 cols, 5 rows) -->
+<div class="grid grid-cols-7 gap-1 py-1 px-1">
+<!-- Row 1 -->
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<!-- Row 2 -->
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<!-- Row 3 -->
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#39c96a]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#9be9b5] ring-1 ring-primary"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<!-- Row 4 -->
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<!-- Row 5 -->
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-[#292b2e]"></span>
+</div>
+<div class="flex items-center justify-between text-[10px] text-outline font-body-sm pt-1 border-t border-outline-variant/20">
+<span>今日 14 提交</span>
+<span class="text-emerald-400">持续中</span>
+</div>
+</div>
+<!-- Upper Row End: Add Widget Slot (Col span 1) -->
+<button class="col-span-1 rounded-xl border border-dashed border-outline-variant/60 hover:border-primary hover:bg-surface-container-high/40 transition-all flex flex-col items-center justify-center p-2 text-outline hover:text-primary gap-1 group">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">add_circle</span>
+<span class="font-label-sm text-[10px] text-center leading-tight">添加<br/>小组件</span>
+</button>
+<!-- FLOATING DRAGGING STATE CARD: Clock & Weather -->
+<!-- Absolute positioned offset with rotation, elevation and drop-shadow -->
+<div class="absolute left-[47%] -top-4 w-[210px] pointer-events-none z-30 transform rotate-3 scale-105 bg-surface-container-high/95 backdrop-blur-xl rounded-xl p-3 border-2 border-primary shadow-[0_20px_35px_-5px_rgba(0,132,255,0.4)]">
+<div class="flex items-center justify-between mb-1">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-label-sm bg-primary/20 text-primary border border-primary/30">拖拽中</span>
+<span class="material-symbols-outlined text-primary text-[14px]">open_with</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg font-bold tracking-tight text-on-surface">16:</span>
+<span class="font-headline-lg text-headline-lg font-bold tracking-tight text-[#ff9f0a]">09</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-outline-variant/30 text-[11px] text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">partly_cloudy_day</span>
+<span>多云</span>
+</div>
+<span class="font-mono text-outline">▼2° ▲12°</span>
+</div>
+</div>
+</div>
+<!-- ================= LOWER ROW (COMPACT CARDS) ================= -->
+<div class="grid grid-cols-12 gap-space-md">
+<!-- Card 1: Network Neon Widget (Col span 3) -->
+<div class="col-span-3 group relative rounded-xl p-2.5 flex flex-col justify-between border border-dashed border-[#db39ff]/60 bg-[#241039]/90 shadow-sm cursor-grab">
+<!-- Edit Controls -->
+<div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-label-sm bg-[#db39ff]/30 text-[#db39ff] border border-[#db39ff]/40">霓虹</span>
+<button class="w-3.5 h-3.5 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors">
+<span class="text-[9px] leading-none">✕</span>
+</button>
+</div>
+<div class="flex items-center justify-between pr-14">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-[#db39ff]">network_wifi</span>
+<span class="font-label-md text-label-md font-semibold">网络遥测</span>
+</div>
+<span class="text-[11px] font-bold text-[#ffb000]">68%</span>
+</div>
+<div class="w-full h-1 bg-black/40 rounded-full overflow-hidden my-1">
+<div class="h-full bg-[#ffb000] rounded-full w-[68%]"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] font-mono text-[#ffb691]/80">
+<span>↓ 1420 KB/s</span>
+<span>↑ 4600 KB/s</span>
+</div>
+</div>
+<!-- Card 2: System Telemetry Gauges (Col span 3) -->
+<div class="col-span-3 group relative bg-surface-container-high/60 backdrop-blur-md rounded-xl p-2.5 flex flex-col justify-between border border-dashed border-outline-variant/50 hover:border-primary/50 transition-all cursor-grab">
+<!-- Edit Controls -->
+<div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-label-sm bg-surface-container-lowest/80 text-primary border border-primary/30">玻璃</span>
+<button class="w-3.5 h-3.5 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors">
+<span class="text-[9px] leading-none">✕</span>
+</button>
+</div>
+<div class="flex items-center justify-between pr-14">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary">speed</span>
+<span class="font-label-md text-label-md font-semibold">系统遥测</span>
+</div>
+</div>
+<!-- Concentric Telemetry Indicators -->
+<div class="grid grid-cols-4 gap-1.5 pt-1 text-center">
+<div class="bg-surface-container-lowest/70 rounded p-1">
+<div class="text-[9px] text-[#0a84ff] font-semibold">CPU</div>
+<div class="text-[10px] font-mono text-on-surface font-bold">93%</div>
+</div>
+<div class="bg-surface-container-lowest/70 rounded p-1">
+<div class="text-[9px] text-[#bf5af2] font-semibold">GPU</div>
+<div class="text-[10px] font-mono text-on-surface font-bold">47%</div>
+</div>
+<div class="bg-surface-container-lowest/70 rounded p-1">
+<div class="text-[9px] text-[#ff9f0a] font-semibold">内存</div>
+<div class="text-[10px] font-mono text-on-surface font-bold">94%</div>
+</div>
+<div class="bg-surface-container-lowest/70 rounded p-1">
+<div class="text-[9px] text-[#64e9d2] font-semibold">存储</div>
+<div class="text-[10px] font-mono text-on-surface font-bold">77%</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Battery Status (Col span 3) -->
+<div class="col-span-3 group relative bg-surface-container-high/60 backdrop-blur-md rounded-xl p-2.5 flex flex-col justify-between border border-dashed border-outline-variant/50 hover:border-primary/50 transition-all cursor-grab">
+<!-- Edit Controls -->
+<div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
+<span class="px-1.5 py-0.5 rounded text-[9px] font-label-sm bg-surface-container-lowest/80 text-outline">默认</span>
+<button class="w-3.5 h-3.5 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors">
+<span class="text-[9px] leading-none">✕</span>
+</button>
+</div>
+<div class="flex items-center justify-between pr-14">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-emerald-400">battery_charging_full</span>
+<span class="font-label-md text-label-md font-semibold">电池电源</span>
+</div>
+<span class="text-[11px] font-mono font-bold text-emerald-400">100%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-lowest rounded-full overflow-hidden my-1">
+<div class="h-full bg-emerald-400 rounded-full w-full"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] text-outline font-body-sm">
+<span class="truncate">电源适配器已连接</span>
+<span class="font-mono">0:00</span>
+</div>
+</div>
+<!-- Card 4: Quick Launch (Col span 2) -->
+<div class="col-span-2 group relative bg-surface-container-high/60 backdrop-blur-md rounded-xl p-2.5 flex flex-col justify-between border border-dashed border-outline-variant/50 hover:border-primary/50 transition-all cursor-grab">
+<!-- Edit Controls -->
+<div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10">
+<span class="px-1 py-0.5 rounded text-[8px] font-label-sm bg-surface-container-lowest/80 text-outline">默认</span>
+<button class="w-3.5 h-3.5 rounded-full bg-error-container/80 text-on-error-container flex items-center justify-center hover:bg-error-container transition-colors">
+<span class="text-[9px] leading-none">✕</span>
+</button>
+</div>
+<span class="font-label-sm text-[10px] text-outline">快捷启动坞</span>
+<div class="flex items-center justify-between pt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface hover:text-primary transition-colors">file_download</span>
+<span class="material-symbols-outlined text-[16px] text-rose-400 hover:text-rose-300 transition-colors">music_note</span>
+<span class="material-symbols-outlined text-[16px] text-primary hover:text-primary-fixed transition-colors">add_box</span>
+<span class="material-symbols-outlined text-[16px] text-amber-400 hover:text-amber-300 transition-colors">bolt</span>
+<span class="material-symbols-outlined text-[16px] text-purple-400 hover:text-purple-300 transition-colors">apps</span>
+</div>
+</div>
+<!-- Lower Row End: Add Slot (Col span 1) -->
+<button class="col-span-1 rounded-xl border border-dashed border-outline-variant/60 hover:border-primary hover:bg-surface-container-high/40 transition-all flex flex-col items-center justify-center p-1.5 text-outline hover:text-primary gap-0.5 group">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform">add</span>
+<span class="font-label-sm text-[10px] text-center leading-tight">添加<br/>插槽</span>
+</button>
+</div>
+</div>
+<!-- Island Bottom Dock Footer Status Hint -->
+<div class="mt-space-md pt-2 flex items-center justify-between border-t border-outline-variant/20 text-outline">
+<div class="flex items-center gap-2">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary/70"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">openNook Native Island · 布局编辑模式 · 支持拖拽排序与微调尺寸</span>
+</div>
+<div class="flex items-center gap-3 text-xs font-label-sm">
+<span class="hover:text-on-surface transition-colors cursor-pointer">快捷键: Esc 退出</span>
+<span class="hover:text-on-surface transition-colors cursor-pointer">⌘Z 撤销</span>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

@@ -1,0 +1,36 @@
+{
+  "slug": "now-playing",
+  "title": "09 正在播放",
+  "sources": [
+    "crates/nook/mods/now-playing/main.js"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/c38cb65b92fb4a9485f183d0f75322dd",
+      "id": "c38cb65b92fb4a9485f183d0f75322dd",
+      "title": "09 正在播放",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/now-playing-1.html",
+        ".stitch/designs/now-playing-1.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已完成「09 正在播放」页面的高保真重构：\n\n1. **宿主与挂顶形态**：\n   - 采用 openNook 标志性的 macOS 顶部刘海吸附形态（Notch Island），挂置于屏幕顶部中央，保持扁平顶边缘与底部圆角轮廓（`rounded-b-xl`）及环境光晕投影。\n   - 顶部工具栏左侧集成紧凑页面图标切换栏（音乐标签处于激活状态），居中保留硬件摄像头避让槽与状态灯，右侧带有「正在播放」标识与偏好设置齿轮。\n\n2. **精简横向播放器模块**：\n   - **左侧**：72pt 原生规格方形唱片封面，搭配微质感圆角与阴影。\n   - **中段**：曲目《夜空中最亮的星》、艺人与专辑信息《逃跑计划 — 世界》，配合精准纤细进度条，标注当前时间「1:24」与总时长「4:12」。\n   - **右侧**：上一首、播放/暂停、下一首控制按钮，以及原生动态活动语言的音频频谱动态指示计。\n   - 整体背景安静极简，完全收敛在紧凑灵动岛内部，无多余冗杂列表，精准忠于原生 macOS 实用工具规范。",
+    "切换为折叠/小胶囊形态预览",
+    "调整音频均衡器动效或专辑流派标签",
+    "为灵动岛添加快捷键呼出展开交互动效"
+  ],
+  "auxiliaryAssets": [
+    {
+      "name": "projects/7629676853865999007/screens/4f05773f165248528cb5fa81f534db0b",
+      "id": "4f05773f165248528cb5fa81f534db0b",
+      "title": "Vibrant album cover artwork for indie rock song The Brightest Star in the Night Sky (夜空中最亮的星) by Escape Plan (逃跑计划), deep midnight blue starry night sky, glowing cosmic dust, vinyl record aesthetic, high fidelity, polished album art",
+      "status": "COMPLETE",
+      "files": [],
+      "downloadError": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+    }
+  ],
+  "canvasInstanceId": "c38cb65b92fb4a9485f183d0f75322dd"
+}

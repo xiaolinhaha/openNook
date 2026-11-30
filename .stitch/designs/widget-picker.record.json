@@ -1,0 +1,26 @@
+{
+  "slug": "widget-picker",
+  "title": "03 首页 · 组件仓库",
+  "sources": [
+    "crates/nook/mods/dashboard/main.js"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/ad31ce9f4dae45e6bc268a5121f0e98d",
+      "id": "ad31ce9f4dae45e6bc268a5121f0e98d",
+      "title": "03 首页 · 组件仓库",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/widget-picker.html",
+        ".stitch/designs/widget-picker.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已为您精确重建 openNook 的「03 首页 · 组件仓库」界面：\n\n### 设计与架构要点\n1. **macOS 原生刘海吸附岛（Notch-Attached Island）**：\n   - 布局呈现于 1440×900 桌面画布中央顶部，保持约 1200px 宽度及自适应内容高度。\n   - 顶部导航栏精确设置了中央硬件摄像头避空区域（Camera Exclusion Gap）与状态指示点。\n2. **全局导航与仓库操作**：\n   - 左侧保留微型页面图标标签组（首页、组件仓库选中态、文件夹），中央摄像头区域留白，右侧提供清晰的「返回首页」操作按钮及设置齿轮图标。\n3. **组件仓库内容呈现**：\n   - 包含音乐播控（NowPlaying 音乐）、AI 智能便签（Codex 智能体）、时钟与微气象、系统遥测环（CPU/GPU/内存实时仪表）4款紧凑预览卡片。\n   - 每张卡片均呈现组件图标、中英文名称、风格标签（如“黑胶霓虹”、“深邃脉冲”）、微缩实时动态效果模拟、单行功能说明以及「放入首页」/「调整位置」操作。\n4. **设计系统一致性**：\n   - 完整遵循 `Obsidian Pulse` 暗色主题色谱、磨砂毛玻璃材质、纯净克制的静谧桌面背景，严谨还原中文字符与品牌视觉规范。",
+    "切换组件添加后的成功反馈状态",
+    "查看组件仓库更多规格选择（如 2×1、2×2）",
+    "调整为单色极简暗黑风格"
+  ],
+  "canvasInstanceId": "1fd6f83dfba752e2971b07152b6d4907"
+}

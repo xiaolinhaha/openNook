@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18 设置 · 外观</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* macOS-style custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    /* Custom range input styling matching macOS Ventura/Sonoma */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: #232730;
+      height: 4px;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 1px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-[#08090d] text-[#e1e2ea] min-h-screen w-full flex items-center justify-center p-0 m-0 overflow-hidden select-none">
+
+  <!-- Native macOS Window: 880x640 -->
+  <div class="w-[880px] h-[640px] bg-[#12151c]/95 backdrop-blur-2xl border border-white/10 rounded-[18px] shadow-2xl flex overflow-hidden relative">
+
+    <!-- Left Sidebar: exactly 190px -->
+    <aside class="w-[190px] h-full bg-[#10131a] border-r border-white/[0.07] flex flex-col justify-between shrink-0">
+      <div class="flex flex-col">
+        <!-- macOS Window Traffic Lights -->
+        <div class="pt-4 pl-4 pb-3 flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-[#ff5f57] border border-[#e0443e]/50 hover:opacity-80 transition cursor-pointer"></div>
+          <div class="w-3 h-3 rounded-full bg-[#febc2e] border border-[#d89e24]/50 hover:opacity-80 transition cursor-pointer"></div>
+          <div class="w-3 h-3 rounded-full bg-[#28c840] border border-[#1aab29]/50 hover:opacity-80 transition cursor-pointer"></div>
+        </div>
+
+        <!-- Brand Name -->
+        <div class="px-4 pt-1 pb-3">
+          <div class="text-[15px] font-semibold tracking-tight text-white flex items-center gap-1.5">
+            <span>openNook</span>
+          </div>
+        </div>
+
+        <!-- Navigation Items -->
+        <nav class="px-2 space-y-[2px] text-[13px]">
+          <!-- 1. 小组件 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span class="truncate">小组件</span>
+          </a>
+
+          <!-- 2. 通用 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            <span class="truncate">通用</span>
+          </a>
+
+          <!-- 3. 外观 (Selected Category) -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#0e84ff] text-white font-medium shadow-sm transition">
+            <svg class="w-4 h-4 text-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+            <span class="truncate">外观</span>
+          </a>
+
+          <!-- 4. 系统状态 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span class="truncate">系统状态</span>
+          </a>
+
+          <!-- 5. 笔记与剪贴板 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span class="truncate">笔记与剪贴板</span>
+          </a>
+
+          <!-- 6. 常用应用 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+            </svg>
+            <span class="truncate">常用应用</span>
+          </a>
+
+          <!-- 7. 权限 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span class="truncate">权限</span>
+          </a>
+
+          <!-- 8. 模块管理 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            <span class="truncate">模块管理</span>
+          </a>
+
+          <!-- 9. 自定义 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="truncate">自定义</span>
+          </a>
+
+          <!-- 10. 关于 -->
+          <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] transition">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="truncate">关于</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="px-3.5 py-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-slate-500">
+        <span class="font-mono">v2.6.0</span>
+        <div class="w-5 h-5 rounded-full bg-white/[0.06] flex items-center justify-center text-slate-400 hover:text-white cursor-pointer transition">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area: 690px width -->
+    <main class="flex-1 h-full bg-[#141822] flex flex-col overflow-hidden">
+      
+      <!-- Content Header -->
+      <header class="px-7 pt-5 pb-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-[18px] font-semibold text-white tracking-tight">外观</h1>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-400 border border-white/[0.04]">Appearance</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
+          <span class="text-[12px] text-slate-400 font-medium">常驻后台激活</span>
+        </div>
+      </header>
+
+      <!-- Scrollable Settings Content -->
+      <div class="flex-1 overflow-y-auto px-7 pb-6 space-y-4">
+
+        <!-- 1. Compact Island Preview -->
+        <div class="p-3.5 rounded-xl bg-[#181c26] border border-white/[0.07] flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-slate-400 font-medium flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#0e84ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              灵动岛即时外观预览
+            </span>
+            <span class="text-[11px] font-mono text-slate-500">600 × 168 点 · 悬停展开状态</span>
+          </div>
+
+          <!-- The Island Visual Representation -->
+          <div class="w-full h-[96px] bg-[#0c0e14] rounded-lg border border-white/[0.06] relative flex flex-col items-center justify-start overflow-hidden pt-1.5 shadow-inner">
+            <!-- Top Notch Notch Alignment -->
+            <div class="w-[124px] h-[16px] bg-black rounded-b-xl flex items-center justify-center gap-2 px-3 border-x border-b border-white/[0.08] shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-[9px] font-mono text-slate-400">Codex 37%</span>
+            </div>
+
+            <!-- Island Expanded Mini Preview Container -->
+            <div class="w-[380px] h-[64px] mt-1.5 rounded-b-[18px] bg-[#10131a]/90 backdrop-blur-xl border-x border-b border-white/[0.12] p-2 flex items-center justify-between shadow-lg">
+              <!-- Left Item -->
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-md bg-[#241039] border border-[#db39ff]/60 flex items-center justify-center text-[10px] text-[#ffb000] font-bold">
+                  WiFi
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-[11px] font-medium text-slate-200">1420 KB/s</span>
+                  <span class="text-[9px] text-slate-500">双频聚合 · 极速</span>
+                </div>
+              </div>
+
+              <!-- Center Clock -->
+              <div class="flex flex-col items-center">
+                <span class="text-[13px] font-bold tracking-tight text-white font-mono">16:<span class="text-[#ff9f0a]">09</span></span>
+                <span class="text-[9px] text-slate-400">多云 ▼2° ▲12°</span>
+              </div>
+
+              <!-- Right Rings Mini -->
+              <div class="flex items-center gap-1.5 pr-1">
+                <div class="w-5 h-5 rounded-full border-2 border-[#0a84ff] flex items-center justify-center text-[8px] font-mono text-slate-300">93</div>
+                <div class="w-5 h-5 rounded-full border-2 border-[#bf5af2] flex items-center justify-center text-[8px] font-mono text-slate-300">47</div>
+                <div class="w-5 h-5 rounded-full border-2 border-[#ff9f0a] flex items-center justify-center text-[8px] font-mono text-slate-300">94</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Group: 主题色彩 (Theme Selector) -->
+        <section class="space-y-1.5">
+          <div class="text-[12px] font-medium text-slate-400 px-0.5">主题色彩预设</div>
+          <div class="rounded-xl bg-[#181c26] border border-white/[0.07] p-3.5">
+            <div class="grid grid-cols-6 gap-2.5">
+              <!-- 1: 石墨深黑 (Graphite) - SELECTED -->
+              <div class="relative flex flex-col items-center gap-1.5 p-2 rounded-lg bg-[#222736] border-2 border-[#0e84ff] shadow-sm cursor-pointer">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#2a2e3a] to-[#12141c] border border-white/20 flex items-center justify-center shadow-inner">
+                  <svg class="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-white">石墨黑</span>
+                <span class="text-[9px] text-[#0e84ff] font-medium">默认使用</span>
+              </div>
+
+              <!-- 2: 霓虹流光 (Neon Pulse) -->
+              <div class="relative flex flex-col items-center gap-1.5 p-2 rounded-lg bg-[#141822] border border-white/[0.06] hover:border-white/20 transition cursor-pointer">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#6366f1] via-[#db39ff] to-[#0e84ff] border border-white/20 shadow-inner"></div>
+                <span class="text-[11px] font-medium text-slate-300">霓虹流光</span>
+                <span class="text-[9px] text-slate-500">多色渐变</span>
+              </div>
+
+              <!-- 3: 曜石黑金 (Obsidian Gold) -->
+              <div class="relative flex flex-col items-center gap-1.5 p-2 rounded-lg bg-[#141822] border border-white/[0.06] hover:border-white/20 transition cursor-pointer">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#f59e0b] to-[#78350f] border border-white/20 shadow-inner"></div>
+                <span class="text-[11px] font-medium text-slate-300">曜石黑金</span>
+                <span class="text-[9px] text-slate-500">琥珀暖调</span>
+              </div>
+
+              <!-- 4: 深海幽蓝 (Oceanic Abyss) -->
+              <div class="relative flex flex-col items-center gap-1.5 p-2 rounded-lg bg-[#141822] border border-white/[0.06] hover:border-white/20 transition cursor-pointer">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#0284c7] to-[#082f49] border border-white/20 shadow-inner"></div>
+                <span class="text-[11px] font-medium text-slate-300">深海幽蓝</span>
+                <span class="text-[9px] text-slate-500">冷感科技</span>
+              </div>
+
+              <!-- 5: 森林极光 (Aurora Borealis) -->
+              <div class="relative flex flex-col items-center gap-1.5 p-2 rounded-lg bg-[#141822] border border-white/[0.06] hover:border-white/20 transition cursor-pointer">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#10b981] to-[#064e3b] border border-white/20 shadow-inner"></div>
+                <span class="text-[11px] font-medium text-slate-300">极光绿境</span>
+                <span class="text-[9px] text-slate-500">低噪沉稳</span>
+              </div>
+
+              <!-- 6: 纯粹哑光 (Monochrome Matte) -->
+              <div class="relative flex flex-col items-center gap-1.5 p-2 rounded-lg bg-[#141822] border border-white/[0.06] hover:border-white/20 transition cursor-pointer">
+                <div class="w-7 h-7 rounded-full bg-[#1e2026] border border-white/10 shadow-inner"></div>
+                <span class="text-[11px] font-medium text-slate-300">纯粹哑光</span>
+                <span class="text-[9px] text-slate-500">无反光漫射</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Group: 灵动岛背景与材质 (Island Background Mode) -->
+        <section class="space-y-1.5">
+          <div class="text-[12px] font-medium text-slate-400 px-0.5">灵动岛背景材质</div>
+          <div class="rounded-xl bg-[#181c26] border border-white/[0.07] divide-y divide-white/[0.06]">
+
+            <!-- Material Option Row: Liquid Glass vs Opaque -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div class="flex flex-col pr-4">
+                <span class="text-[13px] font-medium text-white">材质渲染模式</span>
+                <span class="text-[11px] text-slate-400">选择灵动岛在桌面上展开时的底衬光学效果</span>
+              </div>
+              
+              <!-- Segmented Control -->
+              <div class="p-0.5 bg-[#10121a] rounded-lg border border-white/[0.08] flex items-center text-[12px] shrink-0">
+                <button class="px-3 py-1 rounded-[6px] bg-[#0e84ff] text-white font-medium shadow-sm transition">
+                  流动拟玻 (Liquid Glass)
+                </button>
+                <button class="px-3 py-1 rounded-[6px] text-slate-400 hover:text-slate-200 transition">
+                  完全纯黑哑光 (Opaque)
+                </button>
+              </div>
+            </div>
+
+            <!-- Slider 1: 顶部黑色渐变 (Shown for liquid mode) -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div class="flex flex-col pr-6">
+                <div class="flex items-center gap-2">
+                  <span class="text-[13px] font-medium text-white">顶部黑色渐变融合</span>
+                  <span class="text-[10px] px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">Liquid 模式专属</span>
+                </div>
+                <span class="text-[11px] text-slate-400">平滑消隐与 MacBook 刘海物理黑区的边缘过渡</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <input type="range" min="0" max="100" value="75" class="w-36 accent-[#0e84ff]">
+                <span class="text-[12px] font-mono text-slate-300 w-10 text-right">75%</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: 展开宽度 (600 点) -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div class="flex flex-col pr-6">
+                <span class="text-[13px] font-medium text-white">展开宽度限制</span>
+                <span class="text-[11px] text-slate-400">灵动岛完全展开呈现小组件总览时的全局横向尺寸</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <input type="range" min="480" max="840" value="600" step="10" class="w-36 accent-[#0e84ff]">
+                <div class="flex items-baseline gap-1 w-14 justify-end">
+                  <span class="text-[12px] font-mono font-medium text-[#0e84ff]">600</span>
+                  <span class="text-[10px] text-slate-500">点 (pt)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slider 3: 展开内容留白 (16 点) -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div class="flex flex-col pr-6">
+                <span class="text-[13px] font-medium text-white">展开内容留白</span>
+                <span class="text-[11px] text-slate-400">内部卡片网格与灵动岛外框侧边沿的间距 Padding</span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <input type="range" min="8" max="32" value="16" step="2" class="w-36 accent-[#0e84ff]">
+                <div class="flex items-baseline gap-1 w-14 justify-end">
+                  <span class="text-[12px] font-mono font-medium text-[#0e84ff]">16</span>
+                  <span class="text-[10px] text-slate-500">点 (pt)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. Group: 细节与动效微调 (Detail & Motion Nuances) -->
+        <section class="space-y-1.5">
+          <div class="text-[12px] font-medium text-slate-400 px-0.5">边框与动效渲染</div>
+          <div class="rounded-xl bg-[#181c26] border border-white/[0.07] divide-y divide-white/[0.06]">
+            
+            <!-- Row: 细微边框光泽 -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div class="flex flex-col pr-4">
+                <span class="text-[13px] font-medium text-white">高光倒角高对比边框 (Specular Rim)</span>
+                <span class="text-[11px] text-slate-400">在灵动岛外缘叠加 0.5px 哑光物理高光倒角</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-9 h-5 bg-[#232732] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0e84ff]"></div>
+              </label>
+            </div>
+
+            <!-- Row: 触觉与折叠回弹 -->
+            <div class="p-3.5 flex items-center justify-between">
+              <div class="flex flex-col pr-4">
+                <span class="text-[13px] font-medium text-white">自然阻尼回弹动效 (Spring Physics)</span>
+                <span class="text-[11px] text-slate-400">使用与 macOS Dock 同步的 CoreAnimation 弹簧曲线</span>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-9 h-5 bg-[#232732] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#0e84ff]"></div>
+              </label>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Bottom Guidance Note -->
+        <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-500">
+          <svg class="w-3.5 h-3.5 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>外观调整即时生效于顶部灵动岛，无需重启后台守护进程 openNook Daemon。</span>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

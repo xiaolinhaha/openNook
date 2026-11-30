@@ -1,0 +1,345 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Obsidian Pulse",
+                "styleGuidelines": "## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#0e84ff",
+                  "font": "INTER",
+                  "headlineFont": "INTER",
+                  "headlineFontFamily": "Inter",
+                  "labelFont": "PUBLIC_SANS",
+                  "labelFontFamily": "Public Sans",
+                  "namedColors": {
+                    "background": "#10131a",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2d3038",
+                    "inverse_primary": "#005db8",
+                    "inverse_surface": "#e0e2ec",
+                    "on_background": "#e0e2ec",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#002f64",
+                    "on_primary_container": "#002958",
+                    "on_primary_fixed": "#001b3e",
+                    "on_primary_fixed_variant": "#00458d",
+                    "on_secondary": "#07305f",
+                    "on_secondary_container": "#97b6ed",
+                    "on_secondary_fixed": "#001b3d",
+                    "on_secondary_fixed_variant": "#264777",
+                    "on_surface": "#e0e2ec",
+                    "on_surface_variant": "#c1c6d6",
+                    "on_tertiary": "#552000",
+                    "on_tertiary_container": "#4a1b00",
+                    "on_tertiary_fixed": "#341100",
+                    "on_tertiary_fixed_variant": "#793100",
+                    "outline": "#8b91a0",
+                    "outline_variant": "#414754",
+                    "primary": "#aac7ff",
+                    "primary_container": "#3e90ff",
+                    "primary_fixed": "#d6e3ff",
+                    "primary_fixed_dim": "#aac7ff",
+                    "secondary": "#a9c8ff",
+                    "secondary_container": "#264777",
+                    "secondary_fixed": "#d6e3ff",
+                    "secondary_fixed_dim": "#a9c8ff",
+                    "surface": "#10131a",
+                    "surface_bright": "#363941",
+                    "surface_container": "#1c2027",
+                    "surface_container_high": "#272a32",
+                    "surface_container_highest": "#31353d",
+                    "surface_container_low": "#181c23",
+                    "surface_container_lowest": "#0b0e15",
+                    "surface_dim": "#10131a",
+                    "surface_tint": "#aac7ff",
+                    "surface_variant": "#31353d",
+                    "tertiary": "#ffb691",
+                    "tertiary_container": "#eb6a12",
+                    "tertiary_fixed": "#ffdbcb",
+                    "tertiary_fixed_dim": "#ffb691"
+                  },
+                  "overrideNeutralColor": "#747780",
+                  "overridePrimaryColor": "#0e84ff",
+                  "overrideSecondaryColor": "#5978ab",
+                  "overrideTertiaryColor": "#dd6001",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "16px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Inter",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/18023689317531435698",
+              "version": "2"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/b827e3282b0d4448bee500891e0eaca2:download",
+              "mimeType": "text/html",
+              "name": "projects/7629676853865999007/files/b827e3282b0d4448bee500891e0eaca2"
+            },
+            "id": "cce0a1697cd24eab95c791577e170c8d",
+            "name": "projects/7629676853865999007/screens/cce0a1697cd24eab95c791577e170c8d",
+            "prompt": "Build the screen titled \"15 Containers · 容器管理\" for the openNook native macOS utility island series.\n\nLayout & Canvas:\n- Exactly follows the openNook macOS notch-attached expanded island panel: top-centered dark floating HUD panel (around 1200px wide, compact height conforming directly to contents, subtle border, rounded bottom corners, flat top edge against the screen bezel).\n- The presentation canvas background is a quiet deep charcoal / near black desktop canvas (#0b0e15 or #10131a).\n\nHeader of the Island Panel:\n- Left: compact navigation tabs (Home icon, Grid icon, Active Container icon tab highlighted with blue pill/glow \"容器\" or \"Containers\", and File icon).\n- Center: clean camera exclusion notch gap / hardware indicator pills (green/orange dot indicator for runtime active status).\n- Right: page title \"15 Containers · 容器管理\" or \"容器管理 · 状态监控\" along with quick refresh button (🔄) and settings gear icon (⚙️).\n\nMain Content Structure - Native Lightweight Container Overview:\n1. Top summary banner/row:\n   - \"Docker Engine 26.0.0\" runtime badge with running indicator (\"已连接 · Docker Desktop / Colima\"), total CPU usage (e.g. 14.2%), Memory allocation (e.g. 3.4 GB / 8.0 GB), Active containers: \"3 运行中 · 1 已停止\".\n   - Quick action pill buttons: \"+ 新建容器\", \"重启引擎\", \"清理未用镜像\".\n\n2. Container Rows / Cards:\n   Faithfully display container items with clean micro-telemetry meters, realistic ports, status, and control actions:\n   - Row 1: `api-server`\n     * Image: `ghcr.io/app/api-core:v2.4.1`\n     * Status: Running (active bright green dot \"运行中\"), Uptime: `4d 18h`\n     * Telemetry: CPU meter (12.4% with inline smooth progress bar), Memory meter (412 MB / 1 GB)\n     * Network / Ports: `0.0.0.0:8080 -> 8080/tcp` (clickable badge)\n     * Actions: Stop button icon (Square / Stop icon with subtle hover), Logs (终端图标), Terminal CLI button.\n   - Row 2: `postgres`\n     * Image: `postgres:16.2-alpine`\n     * Status: Running (active bright green dot \"运行中\"), Uptime: `12d 6h`\n     * Telemetry: CPU meter (2.1%), Memory meter (840 MB / 2 GB)\n     * Network / Ports: `127.0.0.1:5432 -> 5432/tcp`\n     * Actions: Stop button icon, DB inspect / Logs icon.\n   - Row 3: `redis`\n     * Image: `redis:7.2-alpine`\n     * Status: Stopped (subtle muted gray/red dot \"已停止\"), Last exit: `Exited (0) 2h ago`\n     * Telemetry: CPU meter (0.0% muted), Memory meter (0 MB)\n     * Network / Ports: `6379/tcp`\n     * Actions: Start button icon (Play / Triangle icon highlighted in blue/green to resume), Remove icon.\n\n3. Builder row (enabled as requested by showBuilder prop):\n   - Card/row: `buildkitd (Builder)`\n     * Image: `moby/buildkit:v0.13.0`\n     * Status: Active Builder Daemon (\"构建就绪 · BuildKit v0.13\"), Cache Size: `4.8 GB 缓存占用`\n     * Telemetry: CPU (Idle), Memory (180 MB)\n     * Action: \"清理缓存 (Prune)\" button, builder logs switch.\n\nVisual Polish:\n- Dark glassmorphism cards with fine subtle borders (`border-white/10` or obsidian tokens).\n- Monospace font for image tags, ports, and metrics.\n- Keep the aesthetic 100% faithful to the other openNook Island screens (like \"08 系统 · 状态监控\" and \"07 Codex · 状态与额度\").\n- Clean typography in Inter and system-ui Chinese. All original Chinese labels and English tech terminology.\n",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/d768b5ae92b74a76aee67a2315f24511:download",
+              "name": "projects/7629676853865999007/files/d768b5ae92b74a76aee67a2315f24511"
+            },
+            "theme": {
+              "bodyFont": "INTER",
+              "bodyFontFamily": "Inter",
+              "colorMode": "DARK",
+              "colorVariant": "FIDELITY",
+              "customColor": "#0e84ff",
+              "font": "INTER",
+              "headlineFont": "INTER",
+              "headlineFontFamily": "Inter",
+              "labelFont": "PUBLIC_SANS",
+              "labelFontFamily": "Public Sans",
+              "namedColors": {
+                "background": "#10131a",
+                "error": "#ffb4ab",
+                "error_container": "#93000a",
+                "inverse_on_surface": "#2d3038",
+                "inverse_primary": "#005db8",
+                "inverse_surface": "#e0e2ec",
+                "on_background": "#e0e2ec",
+                "on_error": "#690005",
+                "on_error_container": "#ffdad6",
+                "on_primary": "#002f64",
+                "on_primary_container": "#002958",
+                "on_primary_fixed": "#001b3e",
+                "on_primary_fixed_variant": "#00458d",
+                "on_secondary": "#07305f",
+                "on_secondary_container": "#97b6ed",
+                "on_secondary_fixed": "#001b3d",
+                "on_secondary_fixed_variant": "#264777",
+                "on_surface": "#e0e2ec",
+                "on_surface_variant": "#c1c6d6",
+                "on_tertiary": "#552000",
+                "on_tertiary_container": "#4a1b00",
+                "on_tertiary_fixed": "#341100",
+                "on_tertiary_fixed_variant": "#793100",
+                "outline": "#8b91a0",
+                "outline_variant": "#414754",
+                "primary": "#aac7ff",
+                "primary_container": "#3e90ff",
+                "primary_fixed": "#d6e3ff",
+                "primary_fixed_dim": "#aac7ff",
+                "secondary": "#a9c8ff",
+                "secondary_container": "#264777",
+                "secondary_fixed": "#d6e3ff",
+                "secondary_fixed_dim": "#a9c8ff",
+                "surface": "#10131a",
+                "surface_bright": "#363941",
+                "surface_container": "#1c2027",
+                "surface_container_high": "#272a32",
+                "surface_container_highest": "#31353d",
+                "surface_container_low": "#181c23",
+                "surface_container_lowest": "#0b0e15",
+                "surface_dim": "#10131a",
+                "surface_tint": "#aac7ff",
+                "surface_variant": "#31353d",
+                "tertiary": "#ffb691",
+                "tertiary_container": "#eb6a12",
+                "tertiary_fixed": "#ffdbcb",
+                "tertiary_fixed_dim": "#ffb691"
+              },
+              "overrideNeutralColor": "#747780",
+              "overridePrimaryColor": "#0e84ff",
+              "overrideSecondaryColor": "#5978ab",
+              "overrideTertiaryColor": "#dd6001",
+              "roundness": "ROUND_EIGHT",
+              "spacing": {
+                "gutter": "1rem",
+                "margin": "1.5rem",
+                "space-lg": "1.5rem",
+                "space-md": "1rem",
+                "space-sm": "0.5rem",
+                "space-xl": "2rem",
+                "space-xs": "0.25rem"
+              },
+              "spacingScale": 2,
+              "typography": {
+                "body-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "16px",
+                  "fontWeight": "400",
+                  "lineHeight": "24px"
+                },
+                "body-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px"
+                },
+                "body-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "16px"
+                },
+                "headline-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "36px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.02em",
+                  "lineHeight": "44px"
+                },
+                "headline-lg-mobile": {
+                  "fontFamily": "Inter",
+                  "fontSize": "28px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.015em",
+                  "lineHeight": "36px"
+                },
+                "headline-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "24px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "32px"
+                },
+                "headline-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "20px",
+                  "fontWeight": "600",
+                  "lineHeight": "28px"
+                },
+                "label-lg": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.01em",
+                  "lineHeight": "20px"
+                },
+                "label-md": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "12px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.02em",
+                  "lineHeight": "16px"
+                },
+                "label-sm": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "11px",
+                  "fontWeight": "500",
+                  "letterSpacing": "0.03em",
+                  "lineHeight": "14px"
+                }
+              }
+            },
+            "title": "15 Containers · 容器管理",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "已为您精确重构并生成 openNook 灵动岛实用小组件界面——「15 Containers · 容器管理」。\n\n### 设计与还原重点：\n1. **原生灵动岛形态与布局**：\n   - 采用 1440×900 桌面画布上的顶部中央刘海吸附设计，宽度遵循 2× 缩放下的约 1200px 尺寸，高度自适应内容。\n   - 顶部导航保留左侧紧凑图标标签（高亮当前「容器」页签）、中央摄像头避让凹槽与硬件运行状态指示灯、右侧页面标题及设置齿轮。\n\n2. **引擎概览与全局控制**：\n   - 顶部概览栏集成 Docker Engine 运行时状态（`26.0.0`、连接状态、CPU/内存总占用、容器统计），并提供「新建容器」、「重启引擎」与「清理未用镜像」等便捷动作。\n\n3. **容器条目卡片 (api-server, postgres, redis)**：\n   - **`api-server`** 与 **`postgres`**：标为绿色运行中，显示镜像版本、正常运行时间（Uptime）、平滑的双进度条 CPU 与内存微测遥测指标、本地/主机端口映射及停止与终端控制按钮。\n   - **`redis`**：标为已停止状态（退出代码与时间），配备一键启动（Play）与移除操作。\n\n4. **集成 BuildKit 构建器条目**：\n   - 根据 `showBuilder` 规范启用了 `buildkitd` 专用行，展示构建缓存占用大小（4.8 GB）及快捷「清理缓存 (Prune)」操作。\n\n5. **设计规范一致性**：\n   - 全面沿用 Obsidian Pulse 深色玻璃拟态及系统等宽字体排版，保持极简专注的 macOS 原生实用工具体验。"
+    },
+    {
+      "suggestion": "增加容器日志与实时控制台抽屉浮层"
+    },
+    {
+      "suggestion": "添加网络模式 (Bridge/Host) 与卷挂载详情展开"
+    },
+    {
+      "suggestion": "调整容器排序方式或增加快速筛选标签"
+    }
+  ],
+  "projectId": "7629676853865999007",
+  "sessionId": "8741432195884604605"
+}

@@ -1,0 +1,345 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Obsidian Pulse",
+                "styleGuidelines": "## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#0e84ff",
+                  "font": "INTER",
+                  "headlineFont": "INTER",
+                  "headlineFontFamily": "Inter",
+                  "labelFont": "PUBLIC_SANS",
+                  "labelFontFamily": "Public Sans",
+                  "namedColors": {
+                    "background": "#10131a",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2d3038",
+                    "inverse_primary": "#005db8",
+                    "inverse_surface": "#e0e2ec",
+                    "on_background": "#e0e2ec",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#002f64",
+                    "on_primary_container": "#002958",
+                    "on_primary_fixed": "#001b3e",
+                    "on_primary_fixed_variant": "#00458d",
+                    "on_secondary": "#07305f",
+                    "on_secondary_container": "#97b6ed",
+                    "on_secondary_fixed": "#001b3d",
+                    "on_secondary_fixed_variant": "#264777",
+                    "on_surface": "#e0e2ec",
+                    "on_surface_variant": "#c1c6d6",
+                    "on_tertiary": "#552000",
+                    "on_tertiary_container": "#4a1b00",
+                    "on_tertiary_fixed": "#341100",
+                    "on_tertiary_fixed_variant": "#793100",
+                    "outline": "#8b91a0",
+                    "outline_variant": "#414754",
+                    "primary": "#aac7ff",
+                    "primary_container": "#3e90ff",
+                    "primary_fixed": "#d6e3ff",
+                    "primary_fixed_dim": "#aac7ff",
+                    "secondary": "#a9c8ff",
+                    "secondary_container": "#264777",
+                    "secondary_fixed": "#d6e3ff",
+                    "secondary_fixed_dim": "#a9c8ff",
+                    "surface": "#10131a",
+                    "surface_bright": "#363941",
+                    "surface_container": "#1c2027",
+                    "surface_container_high": "#272a32",
+                    "surface_container_highest": "#31353d",
+                    "surface_container_low": "#181c23",
+                    "surface_container_lowest": "#0b0e15",
+                    "surface_dim": "#10131a",
+                    "surface_tint": "#aac7ff",
+                    "surface_variant": "#31353d",
+                    "tertiary": "#ffb691",
+                    "tertiary_container": "#eb6a12",
+                    "tertiary_fixed": "#ffdbcb",
+                    "tertiary_fixed_dim": "#ffb691"
+                  },
+                  "overrideNeutralColor": "#747780",
+                  "overridePrimaryColor": "#0e84ff",
+                  "overrideSecondaryColor": "#5978ab",
+                  "overrideTertiaryColor": "#dd6001",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "16px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Inter",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/18023689317531435698",
+              "version": "2"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/4d66e7dedcaf42429046d4cca2e097c7:download",
+              "mimeType": "text/html",
+              "name": "projects/7629676853865999007/files/4d66e7dedcaf42429046d4cca2e097c7"
+            },
+            "id": "b78a138edc58445a85f086dd5cb20523",
+            "name": "projects/7629676853865999007/screens/b78a138edc58445a85f086dd5cb20523",
+            "prompt": "Reconstruct the openNook native macOS settings screen titled \"22 设置 · 权限\".\n\nIn the main content area of the 880x640 macOS window (with the left sidebar highlighting \"权限\"):\n\n1. Header Area:\n   - Category heading: \"权限\" in bold clean typography (text-2xl or text-xl font-semibold text-white).\n   - Beside or below the title: a subtle tag/badge \"System Privacy\" or \"macOS Native\" with subdued background.\n   - Subtitle/Description text: \"openNook 需要以下系统权限以在灵动岛内展示实时遥测与外设联动。所有数据均仅在本地处理。\"\n\n2. Grouped Native macOS Permission Rows:\n   A clean dark container card (rounded-xl, border border-white/5 or border-slate-800, bg-surface-container-low/60) containing exactly these THREE permission items, separated by subtle hairline dividers:\n\n   Row 1: 系统音频录制\n   - Icon: A rounded square container with a vibrant amber/orange or cyan waveform/microphone icon.\n   - Primary Label: \"系统音频录制\"\n   - Subtext / Purpose explanation: \"根据正在播放的声音显示音量，不会录制或保存音频内容\"\n   - Status / Action: Green indicator dot with \"已允许\" text, or an active badge. Alternatively, a toggle or action button. Show status badge \"已允许\" with green checkmark/dot and a subtle secondary button \"打开系统设置\" or \"管理\" link to macOS System Settings.\n\n   Row 2: 定位服务\n   - Icon: A rounded square container with a blue location arrow/pin icon.\n   - Primary Label: \"定位服务\"\n   - Subtext / Purpose explanation: \"天气、世界时钟和国际空间站地图会使用你的位置，也可手动指定地点\"\n   - Status / Action: Status badge \"已允许\" (green dot + 已授权) and a compact secondary button \"在系统设置中管理\" with external link arrow icon.\n\n   Row 3: 自动化\n   - Icon: A rounded square container with a purple gear/shortcuts/script automation icon.\n   - Primary Label: \"自动化\"\n   - Subtext / Purpose explanation: \"控制 Apple Music 和 Spotify\"\n   - Status / Action: Status badge \"已允许\" or toggle enabled, with \"打开系统设置\" subtle button.\n\n3. Bottom Information Note:\n   - A subtle callout or hint at the bottom: an info icon followed by \"如果修改了 macOS 系统设置中的权限，可能需要重新启动 openNook 生效。\" with keyboard shortcut or reload quick action.\n\nFollow the exact Obsidian Pulse dark aesthetic, typography, and spacing from the existing screens (SCREEN_2 and SCREEN_4). Only show these actual three permissions. No extra permissions.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/46bdfaba37bb4d1ea3f790d2facc11ba:download",
+              "name": "projects/7629676853865999007/files/46bdfaba37bb4d1ea3f790d2facc11ba"
+            },
+            "theme": {
+              "bodyFont": "INTER",
+              "bodyFontFamily": "Inter",
+              "colorMode": "DARK",
+              "colorVariant": "FIDELITY",
+              "customColor": "#0e84ff",
+              "font": "INTER",
+              "headlineFont": "INTER",
+              "headlineFontFamily": "Inter",
+              "labelFont": "PUBLIC_SANS",
+              "labelFontFamily": "Public Sans",
+              "namedColors": {
+                "background": "#10131a",
+                "error": "#ffb4ab",
+                "error_container": "#93000a",
+                "inverse_on_surface": "#2d3038",
+                "inverse_primary": "#005db8",
+                "inverse_surface": "#e0e2ec",
+                "on_background": "#e0e2ec",
+                "on_error": "#690005",
+                "on_error_container": "#ffdad6",
+                "on_primary": "#002f64",
+                "on_primary_container": "#002958",
+                "on_primary_fixed": "#001b3e",
+                "on_primary_fixed_variant": "#00458d",
+                "on_secondary": "#07305f",
+                "on_secondary_container": "#97b6ed",
+                "on_secondary_fixed": "#001b3d",
+                "on_secondary_fixed_variant": "#264777",
+                "on_surface": "#e0e2ec",
+                "on_surface_variant": "#c1c6d6",
+                "on_tertiary": "#552000",
+                "on_tertiary_container": "#4a1b00",
+                "on_tertiary_fixed": "#341100",
+                "on_tertiary_fixed_variant": "#793100",
+                "outline": "#8b91a0",
+                "outline_variant": "#414754",
+                "primary": "#aac7ff",
+                "primary_container": "#3e90ff",
+                "primary_fixed": "#d6e3ff",
+                "primary_fixed_dim": "#aac7ff",
+                "secondary": "#a9c8ff",
+                "secondary_container": "#264777",
+                "secondary_fixed": "#d6e3ff",
+                "secondary_fixed_dim": "#a9c8ff",
+                "surface": "#10131a",
+                "surface_bright": "#363941",
+                "surface_container": "#1c2027",
+                "surface_container_high": "#272a32",
+                "surface_container_highest": "#31353d",
+                "surface_container_low": "#181c23",
+                "surface_container_lowest": "#0b0e15",
+                "surface_dim": "#10131a",
+                "surface_tint": "#aac7ff",
+                "surface_variant": "#31353d",
+                "tertiary": "#ffb691",
+                "tertiary_container": "#eb6a12",
+                "tertiary_fixed": "#ffdbcb",
+                "tertiary_fixed_dim": "#ffb691"
+              },
+              "overrideNeutralColor": "#747780",
+              "overridePrimaryColor": "#0e84ff",
+              "overrideSecondaryColor": "#5978ab",
+              "overrideTertiaryColor": "#dd6001",
+              "roundness": "ROUND_EIGHT",
+              "spacing": {
+                "gutter": "1rem",
+                "margin": "1.5rem",
+                "space-lg": "1.5rem",
+                "space-md": "1rem",
+                "space-sm": "0.5rem",
+                "space-xl": "2rem",
+                "space-xs": "0.25rem"
+              },
+              "spacingScale": 2,
+              "typography": {
+                "body-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "16px",
+                  "fontWeight": "400",
+                  "lineHeight": "24px"
+                },
+                "body-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px"
+                },
+                "body-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "12px",
+                  "fontWeight": "400",
+                  "lineHeight": "16px"
+                },
+                "headline-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "36px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.02em",
+                  "lineHeight": "44px"
+                },
+                "headline-lg-mobile": {
+                  "fontFamily": "Inter",
+                  "fontSize": "28px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.015em",
+                  "lineHeight": "36px"
+                },
+                "headline-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "24px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "32px"
+                },
+                "headline-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "20px",
+                  "fontWeight": "600",
+                  "lineHeight": "28px"
+                },
+                "label-lg": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "14px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.01em",
+                  "lineHeight": "20px"
+                },
+                "label-md": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "12px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.02em",
+                  "lineHeight": "16px"
+                },
+                "label-sm": {
+                  "fontFamily": "Public Sans",
+                  "fontSize": "11px",
+                  "fontWeight": "500",
+                  "letterSpacing": "0.03em",
+                  "lineHeight": "14px"
+                }
+              }
+            },
+            "title": "22 设置 · 权限",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "已按照 openNook 系统的规范与 Obsidian Pulse 设计系统完成「22 设置 · 权限」屏幕的重构：\n\n### 关键架构与视觉细节：\n1. **macOS 原生设置窗口规范**：\n   - 在 1440×900 居中展示 880×640 的深色原生应用偏好设置窗口，左上角包含 macOS 红黄绿交通灯控制。\n   - 190px 固定宽度侧边栏，完整保留 openNook 品牌标识与 10 个系统导航项（小组件、通用、外观、系统状态、笔记与剪贴板、常用应用、**权限**、模块管理、自定义、关于），并精准高亮激活「权限」项。\n\n2. **核心权限列表与层级**：\n   - 严格仅展示要求的 3 项系统核心权限行，采用统一的卡片化分组及视网膜级别图标排版：\n     - **系统音频录制**：说明「根据正在播放的声音显示音量，不会录制或保存音频内容」，包含「已允许」状态与「打开系统设置」快捷操作。\n     - **定位服务**：说明「天气、世界时钟和国际空间站地图会使用你的位置，也可手动指定地点」，配备「已授权」状态与系统设置直达操作。\n     - **自动化**：说明「控制 Apple Music 和 Spotify」，配备「已允许」状态与对应管理入口。\n   - 底部辅以系统权限生效说明与重载提示，保持 openNook 一贯的精致工具质感。"
+    },
+    {
+      "suggestion": "调整某个权限条目的状态或交互按钮"
+    },
+    {
+      "suggestion": "生成同系列的「18 设置 · 外观」页面"
+    },
+    {
+      "suggestion": "生成同系列的「21 设置 · 常用应用」页面"
+    }
+  ],
+  "projectId": "7629676853865999007",
+  "sessionId": "14695498928643960963"
+}

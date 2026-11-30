@@ -83,35 +83,47 @@ fn main() {
     }
 }
 
-/// Mods' views reach the island on its own thread.
-struct OverlayHost(OverlayHandle<Island>, Arc<Store>);
+const MAX_DISPLAY_OVERLAYS: usize = 4;
+
+/// Mods' views reach every active island overlay on its UI thread.
+struct OverlayHost(Vec<OverlayHandle<Island>>, Arc<Store>);
 
 impl Host for OverlayHost {
     fn output(&self, out: Output) {
-        self.0.update(move |s, tx| s.apply(out, tx));
+        for handle in &self.0 {
+            let out = out.clone();
+            handle.update(move |s, tx| s.apply(out, tx));
+        }
     }
     fn removed(&self, name: &str) {
-        let name = name.to_owned();
-        self.0.update(move |s, _| s.remove(&name));
+        for handle in &self.0 {
+            let name = name.to_owned();
+            handle.update(move |s, _| s.remove(&name));
+        }
     }
     fn command(&self, from: &str, command: &str, args: Value) {
-        let (from, command) = (from.to_owned(), command.to_owned());
-        self.0
-            .update(move |s, tx| s.command(&from, &command, &args, tx));
+        for handle in &self.0 {
+            let (from, command, args) = (from.to_owned(), command.to_owned(), args.clone());
+            handle.update(move |s, tx| s.command(&from, &command, &args, tx));
+        }
     }
     fn wants(&self, topic: &str) {
         if matches!(topic, "agents" | "codexStatus") {
             services::start_agents(self.1.clone());
         }
         if topic == "location" {
-            // An update runs on the main thread, where CoreLocation must be asked.
-            let store = self.1.clone();
-            self.0.update(move |_, _| services::request_location(store));
+            if let Some(primary) = self.0.first() {
+                // An update runs on the main thread, where CoreLocation must be asked.
+                let store = self.1.clone();
+                primary.update(move |_, _| services::request_location(store));
+            }
         }
     }
     fn input(&self, name: &str, id: u64, op: Value) {
-        let name = name.to_owned();
-        self.0.update(move |s, tx| s.input(&name, id, &op, tx));
+        for handle in &self.0 {
+            let (name, op) = (name.to_owned(), op.clone());
+            handle.update(move |s, tx| s.input(&name, id, &op, tx));
+        }
     }
 }
 
@@ -161,78 +173,18 @@ fn run() {
         island.expanded = true;
         store.publish("island", island.state_json());
     }
-    let canvas = island
-        .launcher_fullscreen
-        .unwrap_or((island.canvas_w(), CANVAS_H));
+    let all_displays = platform::displays();
+    let initial_targets = island::pick_all(
+        island.layout.island.display,
+        &all_displays,
+        platform::pointer(),
+    );
+    let base_layout = island.layout.clone();
+    let base_theme = island.theme.clone();
+    let base_notes = island.notes.clone();
     rune::run_windows_with(RunOptions { accessory: true }, move |_| {
         let mut app =
             App::new(AppSpec::new("openNook", (1.0, 1.0), || (), |_, _| el())).windowless();
-        let start = island::pick(
-            island::display_mode(),
-            &platform::displays(),
-            platform::pointer(),
-        )
-        .map_or(DisplayTarget::Primary, |d| {
-            DisplayTarget::Native(rune::NativeDisplayId::MacOS(d.id))
-        });
-        // Keys on demand: a mod's focused text field asks for them; nothing else takes them.
-        let options = OverlayOptions {
-            placement: launch_apps.then_some(rune::OverlayPlacement::FullScreen),
-            display: start,
-            input: OverlayInput::Regions,
-            level: OverlayLevel::AboveStatus,
-            prewarm: true,
-            keys: KeyPolicy::OnDemand,
-            ..Default::default()
-        };
-        // Scroll and right-click input need a local panel monitor on macOS; the overlay host
-        // forwards primary presses but drops secondary mouse events.
-        let slot: Arc<std::sync::OnceLock<OverlayHandle<Island>>> = Arc::default();
-        let created = slot.clone();
-        let overlay = app.overlay(
-            OverlaySpec::new("openNook", canvas, island::view).options(options).poll(island::poll).setup(island_setup).on_focus(island::window_focus).on_key(island::key)
-                .compositor(shader::Shaders::default())
-                .on_created(move |c| {
-                    let Some(window) = c.window_number else { return };
-                    let destination = crate::file_drop::install(window);
-                    if let Some(handle) = created.get() {
-                        handle.update(move |s, _| s.file_drop_destination = destination);
-                    }
-                    platform::keys_only_on_request(window);
-                    platform::watch_island_input(window, move |input| {
-                        let Some(handle) = created.get() else { return };
-                        match input {
-                            platform::IslandInput::Scroll { dx, dy, phase, momentum, x, y } => handle.update(move |s, tx| {
-                                log::debug!("island scroll dx={dx:.1} dy={dy:.1} {phase:?} momentum={momentum} at {x:.0},{y:.0}");
-                                s.scroll(dx, dy, phase, momentum, Some((x, y)), tx);
-                            }),
-                            platform::IslandInput::SecondaryClick { x, y } => {
-                                handle.update(move |s, tx| s.menu((x, y), tx));
-                            }
-                        }
-                    });
-                }),
-            island,
-        );
-        let _ = slot.set(overlay.clone());
-        let presentation = overlay.clone();
-        let (ask, give) = (overlay.clone(), overlay.clone());
-        overlay.update(move |s, _| {
-            s.present_launcher = Some(Box::new(move |fullscreen, size| {
-                presentation
-                    .set_placement(fullscreen.then_some(rune::OverlayPlacement::FullScreen));
-                presentation.resize(size);
-                if fullscreen {
-                    presentation.request_keys();
-                }
-            }));
-            s.request_keys = Some(Box::new(move || ask.request_keys()));
-            s.release_keys = Some(Box::new(move || {
-                if let Some(window) = give.window_number() {
-                    platform::give_up_keys(window);
-                }
-            }));
-        });
         // Settings (and the first launch's onboarding), hidden until asked for.
         let spec = AppSpec {
             poll: Some(settings::poll),
@@ -255,25 +207,39 @@ fn run() {
                 ..Default::default()
             });
         let (settings_app, settings_window) = app.window(window);
-        let opener = settings_app.clone();
-        overlay.update(move |s, _| {
-            s.open_settings = Some(Box::new(move || {
-                opener.update(|s, _| s.refresh());
-                opener.open();
-            }));
-        });
-        let shelf_handle = overlay.clone();
-        overlay.update(move |s, _| {
-            s.add_shelf_files = Some(Box::new(move || {
-                let handle = shelf_handle.clone();
-                file_shelf::choose_files(move |paths| {
-                    handle.update(move |s, _| {
-                        s.file_shelf.add(&paths);
-                        s.show_file_shelf();
-                    });
-                });
-            }));
-        });
+
+        let mut overlays = Vec::with_capacity(MAX_DISPLAY_OVERLAYS);
+        let primary_target = initial_targets.first().copied();
+        overlays.push(spawn_island_overlay(
+            &mut app,
+            island,
+            primary_target,
+            launch_apps,
+            true,
+            &settings_app,
+        ));
+        for slot_idx in 1..MAX_DISPLAY_OVERLAYS {
+            let target = initial_targets.get(slot_idx).copied();
+            let notch = target.as_ref().map(Notch::of).unwrap_or_else(|| {
+                primary_target
+                    .as_ref()
+                    .map(Notch::of)
+                    .unwrap_or_else(|| Notch::detect(base_layout.island.display))
+            });
+            let mut mirrored = Island::new(notch, base_layout.clone());
+            mirrored.theme = base_theme.clone();
+            mirrored.notes = base_notes.clone();
+            mirrored.publishes_island = false;
+            overlays.push(spawn_island_overlay(
+                &mut app,
+                mirrored,
+                target,
+                false,
+                false,
+                &settings_app,
+            ));
+        }
+
         if settings::first_launch() {
             settings_app.update(|s, _| s.onboarding = Some(0));
             settings_window.open();
@@ -281,22 +247,29 @@ fn run() {
         let mods = Mods::start(
             home::config(),
             store.clone(),
-            OverlayHost(overlay.clone(), store.clone()),
+            OverlayHost(overlays.clone(), store.clone()),
         );
-        overlay.update(move |s, _| {
-            s.mods = Some(mods);
-            s.publish();
-        });
-        let store_for_layout = store.clone();
-        services::attach_island(overlay.clone(), store.clone());
-        services::start(store);
-        watch_layout(overlay.clone(), store_for_layout);
-        watch_displays(overlay.clone());
-        overlay.show();
-        if launch_apps {
-            overlay.request_keys();
+        for overlay in &overlays {
+            let mods = mods.clone();
+            overlay.update(move |s, _| {
+                s.mods = Some(mods);
+                s.publish();
+            });
         }
-        let probe = overlay.clone();
+        let store_for_layout = store.clone();
+        services::attach_islands(overlays.clone(), store.clone());
+        services::start(store);
+        watch_layout(overlays.clone(), store_for_layout);
+        watch_displays(overlays.clone());
+        for (idx, overlay) in overlays.iter().enumerate() {
+            if idx == 0 || initial_targets.get(idx).is_some() {
+                overlay.show();
+            }
+        }
+        if launch_apps {
+            overlays[0].request_keys();
+        }
+        let probe = overlays[0].clone();
         std::thread::spawn(move || {
             std::thread::sleep(Duration::from_millis(1500));
             log::info!(
@@ -310,8 +283,113 @@ fn run() {
     });
 }
 
+fn spawn_island_overlay(
+    app: &mut App<()>,
+    island: Island,
+    target: Option<platform::Display>,
+    fullscreen_apps: bool,
+    prewarm: bool,
+    settings_app: &rune::AppHandle<settings::Settings>,
+) -> OverlayHandle<Island> {
+    let canvas = island
+        .launcher_fullscreen
+        .unwrap_or((island.canvas_w(), CANVAS_H));
+    let display = target.map_or(DisplayTarget::Primary, |d| {
+        DisplayTarget::Native(rune::NativeDisplayId::MacOS(d.id))
+    });
+    // Keys on demand: a mod's focused text field asks for them; nothing else takes them.
+    let options = OverlayOptions {
+        placement: fullscreen_apps.then_some(rune::OverlayPlacement::FullScreen),
+        display,
+        input: OverlayInput::Regions,
+        level: OverlayLevel::AboveStatus,
+        prewarm,
+        keys: KeyPolicy::OnDemand,
+        ..Default::default()
+    };
+    let slot: Arc<std::sync::OnceLock<OverlayHandle<Island>>> = Arc::default();
+    let created = slot.clone();
+    let overlay = app.overlay(
+        OverlaySpec::new("openNook", canvas, island::view)
+            .options(options)
+            .poll(island::poll)
+            .setup(island_setup)
+            .on_focus(island::window_focus)
+            .on_key(island::key)
+            .compositor(shader::Shaders::default())
+            .on_created(move |c| {
+                let Some(window) = c.window_number else { return };
+                let destination = crate::file_drop::install(window);
+                if let Some(handle) = created.get() {
+                    handle.update(move |s, _| {
+                        s.file_drop_destination = destination;
+                        s.window_number = Some(window);
+                    });
+                }
+                platform::keys_only_on_request(window);
+                platform::watch_island_input(window, move |input| {
+                    let Some(handle) = created.get() else { return };
+                    match input {
+                        platform::IslandInput::Scroll { dx, dy, phase, momentum, x, y } => {
+                            handle.update(move |s, tx| {
+                                log::debug!("island scroll dx={dx:.1} dy={dy:.1} {phase:?} momentum={momentum} at {x:.0},{y:.0}");
+                                s.scroll(dx, dy, phase, momentum, Some((x, y)), tx);
+                            })
+                        }
+                        platform::IslandInput::SecondaryClick { x, y } => {
+                            handle.update(move |s, tx| s.menu((x, y), tx));
+                        }
+                    }
+                });
+            }),
+        island,
+    );
+    let _ = slot.set(overlay.clone());
+    let presentation = overlay.clone();
+    let (ask, give, wm_handle, shelf_handle) = (
+        overlay.clone(),
+        overlay.clone(),
+        overlay.clone(),
+        overlay.clone(),
+    );
+    let opener = settings_app.clone();
+    overlay.update(move |s, _| {
+        s.present_launcher = Some(Box::new(move |fullscreen, size| {
+            presentation.set_placement(fullscreen.then_some(rune::OverlayPlacement::FullScreen));
+            presentation.resize(size);
+            if fullscreen {
+                presentation.request_keys();
+            }
+        }));
+        s.request_keys = Some(Box::new(move || ask.request_keys()));
+        s.release_keys = Some(Box::new(move || {
+            if let Some(window) = give.window_number() {
+                platform::give_up_keys(window);
+            }
+        }));
+        s.watermark_dispatch = Some(std::rc::Rc::new(move |ev| {
+            let h = wm_handle.clone();
+            h.update(move |s, tx| crate::file_shelf::Shelf::handle_watermark_event(s, ev, tx));
+        }));
+        s.open_settings = Some(Box::new(move || {
+            opener.update(|s, _| s.refresh());
+            opener.open();
+        }));
+        s.add_shelf_files = Some(Box::new(move || {
+            let handle = shelf_handle.clone();
+            file_shelf::choose_files(move |paths| {
+                handle.update(move |s, _| {
+                    s.file_shelf.add(&paths);
+                    s.show_file_shelf();
+                });
+            });
+        }));
+    });
+    overlay
+}
+
 /// layout.json applies as it's saved; a broken edit keeps the last good layout.
-fn watch_layout(overlay: OverlayHandle<Island>, store: Arc<Store>) {
+fn watch_layout(overlays: Vec<OverlayHandle<Island>>, store: Arc<Store>) {
     std::thread::Builder::new()
         .name("nook-layout".into())
         .spawn(move || {
@@ -330,64 +408,99 @@ fn watch_layout(overlay: OverlayHandle<Island>, store: Arc<Store>) {
                 if let Ok((layout, raw)) = home::read_layout(&dir) {
                     if layout.location != location {
                         location = layout.location.clone();
-                        // On the main thread, where CoreLocation must be asked.
-                        let store = store.clone();
-                        overlay.update(move |_, _| services::location_setting_changed(store));
+                        if let Some(primary) = overlays.first() {
+                            // On the main thread, where CoreLocation must be asked.
+                            let store = store.clone();
+                            primary.update(move |_, _| services::location_setting_changed(store));
+                        }
                     }
-                    overlay.update(move |s, _| s.set_layout(layout, raw));
+                    for overlay in &overlays {
+                        let (layout, raw) = (layout.clone(), raw.clone());
+                        overlay.update(move |s, _| s.set_layout(layout, raw));
+                    }
                 }
             }
         })
         .expect("layout thread");
 }
 
-/// Keeps the island on the display its mode picks (following the pointer, or a display being
-/// plugged in), and out of the way of a full-screen app there.
-fn watch_displays(overlay: OverlayHandle<Island>) {
+#[derive(Default)]
+struct DisplaySlotState {
+    shown: bool,
+    on: Option<platform::Display>,
+    hidden: bool,
+    checked: Option<std::time::Instant>,
+}
+
+/// Keeps the island on the display(s) its mode picks (following the pointer, a display being
+/// plugged in, or mirroring across all screens), and out of the way of full-screen apps.
+fn watch_displays(overlays: Vec<OverlayHandle<Island>>) {
     std::thread::Builder::new()
         .name("nook-displays".into())
         .spawn(move || {
-            let mut on: Option<platform::Display> = None;
-            let mut hidden = false;
-            let mut checked = std::time::Instant::now() - Duration::from_secs(10);
+            let mut slots: Vec<DisplaySlotState> =
+                (0..overlays.len()).map(|_| DisplaySlotState::default()).collect();
+            if let Some(first) = slots.first_mut() {
+                first.shown = true;
+            }
             loop {
                 std::thread::sleep(Duration::from_millis(300));
                 let all = platform::displays();
-                let Some(target) =
-                    island::pick(island::display_mode(), &all, platform::pointer()).copied()
-                else {
-                    continue;
-                };
-                if on != Some(target) {
-                    if on.map(|d| d.id) != Some(target.id) {
-                        overlay.set_display(DisplayTarget::Native(rune::NativeDisplayId::MacOS(
-                            target.id,
-                        )));
+                let targets = island::pick_all(
+                    island::display_mode(),
+                    &all,
+                    platform::pointer(),
+                );
+                let hide_fullscreen =
+                    island::HIDE_IN_FULL_SCREEN.load(std::sync::atomic::Ordering::Relaxed);
+                for (idx, overlay) in overlays.iter().enumerate() {
+                    let slot = &mut slots[idx];
+                    let Some(&target) = targets.get(idx) else {
+                        if slot.shown {
+                            overlay.hide();
+                        }
+                        *slot = DisplaySlotState::default();
+                        continue;
+                    };
+                    if slot.on != Some(target) {
+                        if slot.on.map(|d| d.id) != Some(target.id) {
+                            overlay.set_display(DisplayTarget::Native(
+                                rune::NativeDisplayId::MacOS(target.id),
+                            ));
+                        }
+                        slot.on = Some(target);
+                        let notch = Notch::of(&target);
+                        overlay.update(move |s, _| s.set_notch(notch));
+                        // A move re-measures at once.
+                        slot.checked = None;
                     }
-                    on = Some(target);
-                    let notch = Notch::of(&target);
-                    overlay.update(move |s, _| s.set_notch(notch));
-                    // A move re-measures at once.
-                    checked = std::time::Instant::now() - Duration::from_secs(10);
-                }
-                // The window list costs about a millisecond: once a second is plenty.
-                if checked.elapsed() < Duration::from_secs(1) {
-                    continue;
-                }
-                checked = std::time::Instant::now();
-                let hide = island::HIDE_IN_FULL_SCREEN.load(std::sync::atomic::Ordering::Relaxed)
-                    && platform::fullscreen_on(&target);
-                if hide != hidden {
-                    hidden = hide;
-                    log::info!(
-                        "island: {} (full screen on display {})",
-                        if hide { "hidden" } else { "shown" },
-                        target.id
-                    );
-                    if hide {
-                        overlay.fade_out(Duration::from_millis(180));
-                    } else {
-                        overlay.fade_in(Duration::from_millis(180));
+                    if !slot.shown && !slot.hidden {
+                        overlay.show();
+                        slot.shown = true;
+                    }
+                    // The window list costs about a millisecond: once a second is plenty.
+                    if slot
+                        .checked
+                        .is_some_and(|t| t.elapsed() < Duration::from_secs(1))
+                    {
+                        continue;
+                    }
+                    slot.checked = Some(std::time::Instant::now());
+                    let hide = hide_fullscreen && platform::fullscreen_on(&target);
+                    if hide != slot.hidden {
+                        slot.hidden = hide;
+                        log::info!(
+                            "island[{idx}]: {} (full screen on display {})",
+                            if hide { "hidden" } else { "shown" },
+                            target.id
+                        );
+                        if hide {
+                            overlay.fade_out(Duration::from_millis(180));
+                            slot.shown = false;
+                        } else {
+                            overlay.fade_in(Duration::from_millis(180));
+                            slot.shown = true;
+                        }
                     }
                 }
             }

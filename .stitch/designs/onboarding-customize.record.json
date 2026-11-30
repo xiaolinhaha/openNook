@@ -1,0 +1,26 @@
+{
+  "slug": "onboarding-customize",
+  "title": "29 首次启动 · 自定义",
+  "sources": [
+    "crates/nook/src/settings.rs"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/b39e4ff7e10841118e8645253259c7b2",
+      "id": "b39e4ff7e10841118e8645253259c7b2",
+      "title": "29 首次启动 · 自定义",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/onboarding-customize.html",
+        ".stitch/designs/onboarding-customize.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已为您精确重构 openNook「29 首次启动 · 自定义」页面，严格遵循系统设计规范与 macOS 原生窗口布局：\n\n### 核心结构与视觉规范：\n1. **画布与窗口规格 (1440×900 / 880×640)**：\n   - 处于 1440×900 的宁静暗色原生桌面背景中，中央居中呈现 880×640 规格的 macOS 原生工具引导窗口。\n   - 窗口顶栏具备原生红黄绿三色控制灯（Traffic Lights）、`openNook` 应用标题、`2 / 2 步骤` 指示器及实时活跃的 `Daemon 正常运行` 遥测状态。\n   - 无侧边栏干扰，专注于首次启动阶段的核心引导流程。\n\n2. **560px 居中内容流**：\n   - **标题与说明**：主标题「自定义你的灵动岛」，副标注明 `Dynamic Island SDK v2.6.0`，并带有清晰自然的模块解释文案。\n   - **96px 任务提示输入框**：支持自然语言描述需求，提供 `例如：显示我未合并的 GitHub PR 和番茄钟` 动态光标、示例模版快捷标签以及 `⌘ + ↵` 快速提交提示。\n   - **助手与快捷操作条**：包含「Claude Code (Sonnet 3.7)」下拉选择器、「复制任务说明」按钮以及在 Herdr 中快速启动的联动入口。\n   - **配置编程助手与权限卡片**：集成本地环境检测行（Claude Code / Codex CLI，状态标记为「已就绪」），并配备模块沙盒与本地脚本权限的 Apple 原生风格开关。\n   - **底栏动作区**：左侧提供「上一步」返回导航，右下角配备醒目的品牌高亮蓝色「完成」确认按钮（附快捷键 `按 ↵ 确认`）。",
+    "调整编程助手下拉选项或默认状态",
+    "微调任务输入框内的模版提示词与快捷指令",
+    "查看第一步首次启动引导页面（1/2 步骤）"
+  ],
+  "canvasInstanceId": "dfdd8ac957275adfa601c94181521ae6"
+}

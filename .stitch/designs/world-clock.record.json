@@ -1,0 +1,27 @@
+{
+  "slug": "world-clock",
+  "title": "11 世界时钟",
+  "sources": [
+    "crates/nook/mods/world-clock/main.js",
+    "assets/screens/world-clock.png"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/7b0846b9110d464eaef38701e7391f94",
+      "id": "7b0846b9110d464eaef38701e7391f94",
+      "title": "11 世界时钟",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/world-clock.html",
+        ".stitch/designs/world-clock.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已按照要求精确重建 openNook 的「11 世界时钟」原生 macOS 灵动岛实用小组件页面：\n\n### 设计与实现要点：\n1. **原生刘海吸附式扩展岛（Expanded Island HUD）**：\n   - 顶部居中吸附展开，采用扁平顶边与大倒角底边（`rounded-b-[32px]`）轮廓。\n   - 顶栏保留左侧紧凑页面图标切换按钮（首页、应用抽屉，以及高亮选中的「世界时钟」药丸标签）；中央保留物理摄像头避让间隙（Notch hardware gap）；右侧带有「世界时钟 · 全球时刻」与设置齿轮图标。\n   - 桌面背景保持静谧深邃，所有控件与地图均收纳在灵动岛主体内部。\n\n2. **宽幅点阵世界地图与明暗交界线（Day/Night Terminator）**：\n   - 全幅高精度点阵（Dot-Matrix）各大洲分布，包含清晨日照区、渐变过渡与黑夜阴影区。\n   - 带有明显的太阳光照衰减曲线与明暗交界虚线指示。\n\n3. **五大城市定位气泡与精准时刻**：\n   - **San Francisco**：`12:35`（日行区，高亮天青蓝针点与胶囊）\n   - **New York**：`15:35`（日行区，高亮天青蓝针点与胶囊）\n   - **London**：`20:35`（黄昏/夜行区，微光针点与胶囊）\n   - **Berlin**：`21:35`（当前所在位置，配备高亮雷达脉冲光环、当前位置标记与「当前」徽章）\n   - **Tokyo**：`05:35`（黎明前夜间区域，微光针点与胶囊）\n   - 每个城市均采用自包含的小型悬浮胶囊卡片，没有任何多余的侧边栏、独立列表或底部卡片堆叠，保持极致的纯净与聚焦。",
+    "将世界时钟与顶部状态栏更紧密地吸附对齐",
+    "增加城市切换与时区换算交互展开弹窗",
+    "将白昼/黑夜区域随当前真实时间动态渲染"
+  ],
+  "canvasInstanceId": "7b0846b9110d464eaef38701e7391f94"
+}

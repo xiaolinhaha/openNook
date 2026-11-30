@@ -1,0 +1,26 @@
+{
+  "slug": "app-launcher",
+  "title": "04 应用 · 启动器",
+  "sources": [
+    "crates/nook/mods/app-launcher/main.js"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/0acad360f4e340c7a228044246c74daa",
+      "id": "0acad360f4e340c7a228044246c74daa",
+      "title": "04 应用 · 启动器",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/app-launcher.html",
+        ".stitch/designs/app-launcher.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "我已按照 openNook 系统的设计系统与视觉规范，精准复现并构建了 **“04 应用 · 启动器”** 屏幕（桌面端 macOS 灵动岛顶端展开态）。\n\n### 核心结构与设计细节：\n1. **macOS 沉浸式外层环境**：顶部标准系统菜单栏（openNook 标志、菜单项及电量、聚焦搜索、控制中心与时间），底部保留键盘快捷提示 `⌥ + 空格`。\n2. **顶吸式灵动岛面板 (Native Island)**：\n   - 顶部居中集成物理硬件刘海（摄像头镜头、绿色指示灯与光感传感器）与宽幅避让间隙；\n   - 采用 `Obsidian Pulse` 暗色磨砂玻璃材质与柔和圆角轮廓。\n3. **顶栏多标签导航与状态**：\n   - 左侧为小组件首页、**应用启动器（高亮选中态，品牌蓝底）**与抽屉工具导航；\n   - 右侧显示当前功能名“应用启动器”与设置齿轮按钮。\n4. **居中搜索与操作**：\n   - 带有搜索图标、`⌘ F` 快捷键徽标及筛选图标的“搜索应用”输入框；\n   - 右侧配置“展开全部”全屏/扩展视图按钮。\n5. **精准 7 列应用图标网格**：\n   - 第一排：Finder、Safari、App Store、Terminal、Code、Codex（AI 助手带在线指示灯）、MAP（多模型网关带状态灯）；\n   - 第二排：Music、Notes、Calendar（动态周三 16 日历面板）、System Settings、Chrome、Preview、Photos；\n   - 细致复现各经典 Mac 应用图标色彩、拟真渐变与微交互悬浮态。\n6. **分页指示器**：底部居中对齐的三联分页圆点（当前第 2 页处于长条形高亮）。",
+    "查看应用图标的悬浮详情弹窗或右键上下文菜单",
+    "补充“展开全部”后的分类聚合或全屏列表视图",
+    "切换到“03 抽屉 · 工具箱”屏幕设计"
+  ],
+  "canvasInstanceId": "9791b00f21fd59d1b6fc61b470deed6b"
+}

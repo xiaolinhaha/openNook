@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>03 首页 · 组件仓库</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#0b0e14] text-[#e0e3eb] min-h-[900px] w-[1440px] h-[900px] mx-auto overflow-hidden relative flex flex-col justify-start">
+
+  <!-- macOS Top Status Bar Mockup -->
+  <header class="w-full h-8 px-6 flex items-center justify-between text-xs text-[#8c919d] font-normal z-50 select-none bg-black/40 backdrop-blur-md border-b border-white/5">
+    <div class="flex items-center space-x-5">
+      <span class="text-white/90 text-sm font-semibold tracking-tight flex items-center gap-1.5">
+        <i class="fa-brands fa-apple text-sm"></i>
+        <span>openNook</span>
+      </span>
+      <span class="hover:text-white cursor-pointer transition">文件</span>
+      <span class="hover:text-white cursor-pointer transition">编辑</span>
+      <span class="hover:text-white cursor-pointer transition">视图</span>
+      <span class="hover:text-white cursor-pointer transition">窗口</span>
+      <span class="hover:text-white cursor-pointer transition">帮助</span>
+    </div>
+
+    <!-- Central Notch / Hardware Housing Area placeholder in menubar -->
+    <div class="h-full flex items-center justify-center">
+      <div class="w-48 h-full"></div>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <span class="flex items-center gap-1.5 text-xs text-white/80">
+        <i class="fa-solid fa-bolt text-[#0e84ff] text-[11px]"></i>
+        <span>82%</span>
+      </span>
+      <span class="hover:text-white cursor-pointer transition">
+        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+      </span>
+      <span class="text-xs font-mono tracking-tight text-white/90">周三 16:09</span>
+    </div>
+  </header>
+
+  <!-- Main Presentation Canvas with Expanded Island Panel -->
+  <main class="relative w-full flex-1 flex flex-col items-center pt-2">
+
+    <!-- Expanded Notch-Attached Island (Approx 1200px wide, attached to top) -->
+    <div class="w-[1200px] bg-[#12161f]/95 backdrop-blur-2xl rounded-b-[28px] border-x border-b border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.06)] px-7 pt-4 pb-7 flex flex-col transition-all">
+
+      <!-- Island Navigation & Camera Gap Header -->
+      <div class="flex items-center justify-between h-9 mb-4">
+        <!-- Compact Page Icon Tabs (Left) -->
+        <div class="flex items-center bg-[#191e29] p-1 rounded-xl border border-white/5 space-x-1">
+          <a href="#" class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium text-white/60 hover:text-white hover:bg-white/5 transition">
+            <i class="fa-solid fa-house text-xs"></i>
+            <span>首页</span>
+          </a>
+          <!-- Active Repo Tab -->
+          <a href="#" class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-white bg-[#0e84ff] shadow-sm shadow-[#0e84ff]/30 transition">
+            <i class="fa-solid fa-layer-group text-xs"></i>
+            <span>组件仓库</span>
+          </a>
+          <button class="p-1 px-2 rounded-lg text-xs text-white/40 hover:text-white hover:bg-white/5 transition" title="更多窗口">
+            <i class="fa-regular fa-folder text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Central Hardware Camera Exclusion Gap -->
+        <div class="flex items-center justify-center">
+          <div class="w-48 h-6 bg-black/60 rounded-full border border-white/5 flex items-center justify-center gap-2 px-3 shadow-inner">
+            <div class="w-2.5 h-2.5 rounded-full bg-[#151a24] border border-white/10 flex items-center justify-center">
+              <div class="w-1 h-1 rounded-full bg-[#0e84ff]/60"></div>
+            </div>
+            <div class="w-1.5 h-1.5 rounded-full bg-[#30d158] shadow-[0_0_6px_#30d158]"></div>
+            <div class="w-1.5 h-1.5 rounded-full bg-[#1b2230]"></div>
+          </div>
+        </div>
+
+        <!-- Right Side: Page Name, Back to Home & Settings -->
+        <div class="flex items-center space-x-3">
+          <button class="flex items-center gap-1.5 text-xs text-[#0e84ff] hover:text-[#42a1ff] bg-[#0e84ff]/10 hover:bg-[#0e84ff]/15 px-2.5 py-1 rounded-lg border border-[#0e84ff]/25 transition font-medium">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            <span>返回首页</span>
+          </button>
+          <div class="h-4 w-[1px] bg-white/10"></div>
+          <span class="text-xs font-medium text-white/70">组件仓库</span>
+          <button class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white transition border border-white/5" title="设置">
+            <i class="fa-solid fa-gear text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Title & Subtitle Banner -->
+      <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-2 h-2 rounded-full bg-[#0e84ff] shadow-[0_0_8px_#0e84ff]"></div>
+          <h2 class="text-sm font-semibold text-white tracking-wide">
+            组件仓库 · <span class="text-white/60 font-normal">选择要添加到顶排的组件</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-white/50">
+          <span class="bg-white/5 px-2 py-0.5 rounded text-[11px] border border-white/5">已收录 8 个原生组件</span>
+          <span class="text-white/20">|</span>
+          <span>点击「放入首页」即可固定至岛内</span>
+        </div>
+      </div>
+
+      <!-- Row of Compact Preview Cards for Available Widgets -->
+      <div class="grid grid-cols-4 gap-4 w-full">
+
+        <!-- 1. Music Widget Preview Card -->
+        <div class="bg-[#181c26] hover:bg-[#1c2230] rounded-2xl p-4 border border-white/10 flex flex-col justify-between transition-all duration-200 shadow-md group hover:border-[#0e84ff]/40">
+          <div>
+            <!-- Header & Badge -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-pink-500/20 to-purple-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                  <i class="fa-solid fa-music text-xs"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-white tracking-tight">NowPlaying 音乐</h3>
+                  <p class="text-[10px] text-white/40">Apple Music / Spotify</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/25">
+                黑胶霓虹
+              </span>
+            </div>
+
+            <!-- Mini Live Widget Content Simulation -->
+            <div class="bg-[#10131a] rounded-xl p-2.5 border border-white/5 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-lg bg-neutral-800 relative flex items-center justify-center overflow-hidden border border-white/10 shrink-0">
+                  <div class="w-full h-full bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center">
+                    <i class="fa-solid fa-compact-disc text-white/40 text-lg animate-spin" style="animation-duration: 6s;"></i>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[11px] font-semibold text-white/90 truncate">Midnight City</div>
+                  <div class="text-[10px] text-white/50 truncate">M83 · Hurry Up, We're Dreaming</div>
+                  <!-- Progress bar -->
+                  <div class="w-full bg-white/10 h-1 rounded-full mt-1.5 overflow-hidden">
+                    <div class="bg-pink-500 h-full w-[64%] rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[10px] text-white/60 px-1">
+                <span>02:18 / 04:03</span>
+                <div class="flex items-center gap-2.5 text-xs text-white/80">
+                  <i class="fa-solid fa-backward-step cursor-pointer hover:text-white text-[10px]"></i>
+                  <i class="fa-solid fa-pause cursor-pointer text-pink-400 hover:text-pink-300 text-xs"></i>
+                  <i class="fa-solid fa-forward-step cursor-pointer hover:text-white text-[10px]"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- One-line purpose -->
+            <p class="text-[11px] text-white/60 leading-relaxed mb-4">
+              流媒体播控胶囊，实时显示专辑封面、声波律动与进度条。
+            </p>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="pt-2 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[10px] text-white/40 flex items-center gap-1">
+              <i class="fa-solid fa-table-columns text-[9px]"></i> 1×1 规格
+            </span>
+            <button class="bg-[#0e84ff] hover:bg-[#2590ff] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm shadow-[#0e84ff]/30 transition flex items-center gap-1.5 active:scale-95">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>放入首页</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Notes & AI Agent Widget Preview Card -->
+        <div class="bg-[#181c26] hover:bg-[#1c2230] rounded-2xl p-4 border border-white/10 flex flex-col justify-between transition-all duration-200 shadow-md group hover:border-[#0e84ff]/40">
+          <div>
+            <!-- Header & Badge -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-[#0e84ff]/15 border border-[#0e84ff]/30 flex items-center justify-center text-[#0e84ff]">
+                  <i class="fa-solid fa-microchip text-xs"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-white tracking-tight">Codex 智能体</h3>
+                  <p class="text-[10px] text-white/40">OpenAI / Claude API</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#0e84ff]/10 text-[#0e84ff] border border-[#0e84ff]/25">
+                深邃脉冲
+              </span>
+            </div>
+
+            <!-- Mini Live Widget Content Simulation -->
+            <div class="bg-[#10131a] rounded-xl p-2.5 border border-white/5 mb-3">
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="text-white/80 font-mono flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                  GPT-6.2 Sol
+                </span>
+                <span class="text-[10px] text-[#30d158] font-medium bg-[#30d158]/10 px-1.5 py-0.5 rounded border border-[#30d158]/20">已就绪</span>
+              </div>
+              <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden mb-2">
+                <div class="bg-gradient-to-r from-[#0e84ff] to-[#00d2ff] h-full w-[37%] rounded-full"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-white/40 font-mono">
+                <span>配额: 37% 剩余</span>
+                <span>重置: 3h</span>
+              </div>
+            </div>
+
+            <!-- One-line purpose -->
+            <p class="text-[11px] text-white/60 leading-relaxed mb-4">
+              常驻大模型上下文快捷便签，随时唤起推理对话与代码生成。
+            </p>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="pt-2 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[10px] text-white/40 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-[10px] text-[#30d158]"></i> 首页已启用
+            </span>
+            <button class="bg-white/10 hover:bg-white/15 text-white/70 hover:text-white text-xs font-medium px-3 py-1.5 rounded-lg border border-white/10 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrows-rotate text-[10px]"></i>
+              <span>调整位置</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Clock & Weather Preview Card -->
+        <div class="bg-[#181c26] hover:bg-[#1c2230] rounded-2xl p-4 border border-white/10 flex flex-col justify-between transition-all duration-200 shadow-md group hover:border-[#0e84ff]/40">
+          <div>
+            <!-- Header & Badge -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <i class="fa-solid fa-cloud-sun text-xs"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-white tracking-tight">时钟与气象</h3>
+                  <p class="text-[10px] text-white/40">精准定位气象浮层</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/25">
+                极简光感
+              </span>
+            </div>
+
+            <!-- Mini Live Widget Content Simulation -->
+            <div class="bg-[#10131a] rounded-xl p-2.5 border border-white/5 mb-3 flex items-center justify-between">
+              <div>
+                <div class="text-base font-bold font-mono tracking-tight text-white">16:09 <span class="text-xs font-normal text-white/50">周三</span></div>
+                <div class="text-[10px] text-white/60 flex items-center gap-1.5 mt-0.5">
+                  <i class="fa-solid fa-cloud text-sky-400 text-[10px]"></i>
+                  <span>多云 · 12°C / 2°C</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-[#30d158] font-mono bg-[#30d158]/10 px-1.5 py-0.5 rounded border border-[#30d158]/20">AQI 28 优</div>
+                <div class="text-[9px] text-white/40 mt-1">湿度 45%</div>
+              </div>
+            </div>
+
+            <!-- One-line purpose -->
+            <p class="text-[11px] text-white/60 leading-relaxed mb-4">
+              轻量化动态时间与双周微气候预警，支持多时区世界时间对照。
+            </p>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="pt-2 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[10px] text-white/40 flex items-center gap-1">
+              <i class="fa-solid fa-table-columns text-[9px]"></i> 1×1 规格
+            </span>
+            <button class="bg-[#0e84ff] hover:bg-[#2590ff] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm shadow-[#0e84ff]/30 transition flex items-center gap-1.5 active:scale-95">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>放入首页</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Telemetry & Hardware Monitor Preview Card -->
+        <div class="bg-[#181c26] hover:bg-[#1c2230] rounded-2xl p-4 border border-white/10 flex flex-col justify-between transition-all duration-200 shadow-md group hover:border-[#0e84ff]/40">
+          <div>
+            <!-- Header & Badge -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                  <i class="fa-solid fa-gauge-high text-xs"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold text-white tracking-tight">系统遥测环</h3>
+                  <p class="text-[10px] text-white/40">Apple Silicon 传感器</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/25">
+                高刷圆环
+              </span>
+            </div>
+
+            <!-- Mini Live Widget Content Simulation -->
+            <div class="bg-[#10131a] rounded-xl p-2.5 border border-white/5 mb-3 flex items-center justify-around">
+              <!-- CPU Ring -->
+              <div class="flex flex-col items-center">
+                <div class="relative w-8 h-8 flex items-center justify-center">
+                  <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#ff453a" stroke-width="3" stroke-dasharray="88" stroke-dashoffset="18" stroke-linecap="round"></circle>
+                  </svg>
+                  <span class="absolute text-[8px] font-mono font-bold text-white">93%</span>
+                </div>
+                <span class="text-[9px] text-white/50 mt-1">CPU</span>
+              </div>
+              <!-- GPU Ring -->
+              <div class="flex flex-col items-center">
+                <div class="relative w-8 h-8 flex items-center justify-center">
+                  <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#0e84ff" stroke-width="3" stroke-dasharray="88" stroke-dashoffset="46" stroke-linecap="round"></circle>
+                  </svg>
+                  <span class="absolute text-[8px] font-mono font-bold text-white">47%</span>
+                </div>
+                <span class="text-[9px] text-white/50 mt-1">GPU</span>
+              </div>
+              <!-- RAM Ring -->
+              <div class="flex flex-col items-center">
+                <div class="relative w-8 h-8 flex items-center justify-center">
+                  <svg class="w-8 h-8 -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#ff9f0a" stroke-width="3" stroke-dasharray="88" stroke-dashoffset="12" stroke-linecap="round"></circle>
+                  </svg>
+                  <span class="absolute text-[8px] font-mono font-bold text-white">94%</span>
+                </div>
+                <span class="text-[9px] text-white/50 mt-1">内存</span>
+              </div>
+            </div>
+
+            <!-- One-line purpose -->
+            <p class="text-[11px] text-white/60 leading-relaxed mb-4">
+              实时监测 SOC 负载、功耗温度及存储读写，超限提供色彩警示。
+            </p>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="pt-2 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[10px] text-white/40 flex items-center gap-1">
+              <i class="fa-solid fa-circle-check text-[10px] text-[#30d158]"></i> 首页已启用
+            </span>
+            <button class="bg-white/10 hover:bg-white/15 text-white/70 hover:text-white text-xs font-medium px-3 py-1.5 rounded-lg border border-white/10 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrows-rotate text-[10px]"></i>
+              <span>调整位置</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Secondary Info / Quick Tip Footer inside the panel -->
+      <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-white/40">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-[10px] text-[#0e84ff]"></i>
+          <span>按住组件卡片并拖动，可直接重新排列顶排小组件次序</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="hover:text-white/70 cursor-pointer transition">查看自定义小组件开发文档</span>
+          <span class="text-white/20">|</span>
+          <span class="hover:text-white/70 cursor-pointer transition">重置为出厂排布</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quiet Surrounding macOS Desktop Space -->
+    <div class="mt-8 text-center text-xs text-white/20 tracking-wider font-normal select-none pointer-events-none">
+      openNook Native Island · 按下 ⌥ + 空格 切换常驻收起状态
+    </div>
+
+  </main>
+</body>
+</html>

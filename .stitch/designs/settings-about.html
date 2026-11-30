@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>25 设置 · 关于</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0b0e15;
+      color: #e1e2ec;
+      overflow: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="w-[1440px] h-[900px] flex items-center justify-center bg-[#0b0e15] antialiased select-none">
+
+  <!-- macOS Native Settings Window (880x640) -->
+  <div class="w-[880px] h-[640px] bg-[#10131a] border border-[#222733] rounded-[16px] shadow-2xl flex overflow-hidden relative">
+
+    <!-- Left Sidebar (190px) -->
+    <aside class="w-[190px] h-full bg-[#0d1017] border-r border-[#1b202c] flex flex-col justify-between p-4 box-border shrink-0">
+      <div class="flex flex-col">
+        <!-- macOS Window Traffic Lights -->
+        <div class="flex items-center space-x-2 pt-1 pb-5 px-1">
+          <div class="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e]"></div>
+          <div class="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123]"></div>
+          <div class="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29]"></div>
+        </div>
+
+        <!-- App Brand -->
+        <div class="px-2 pb-5">
+          <span class="text-[17px] font-bold tracking-tight text-white flex items-center gap-1.5">
+            openNook
+          </span>
+        </div>
+
+        <!-- Navigation Items -->
+        <nav class="flex flex-col space-y-1">
+          <!-- 小组件 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>小组件</span>
+          </div>
+
+          <!-- 通用 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span>通用</span>
+          </div>
+
+          <!-- 外观 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 0 18z"></path>
+            </svg>
+            <span>外观</span>
+          </div>
+
+          <!-- 系统状态 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>系统状态</span>
+          </div>
+
+          <!-- 笔记与剪贴板 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            <span>笔记与剪贴板</span>
+          </div>
+
+          <!-- 常用应用 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>常用应用</span>
+          </div>
+
+          <!-- 权限 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>权限</span>
+          </div>
+
+          <!-- 模块管理 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>模块管理</span>
+          </div>
+
+          <!-- 自定义 -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#8f96a3] hover:text-[#c4c9d4] hover:bg-[#181c26] text-[13px] font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            <span>自定义</span>
+          </div>
+
+          <!-- 关于 (Active: Highlighted) -->
+          <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#0e84ff] text-white text-[13px] font-semibold shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>关于</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="px-2 pt-2 border-t border-[#181c26] flex items-center justify-between text-[#555d6e] text-[11px]">
+        <span>v2.0-alpha</span>
+        <div class="w-4 h-4 rounded-full bg-[#181c26] flex items-center justify-center text-[#7a8292]">
+          <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 h-full bg-[#10131a] p-8 flex flex-col justify-start overflow-y-auto custom-scrollbar box-border">
+      
+      <!-- Top Category Heading -->
+      <div class="flex items-center justify-between mb-8 pb-1">
+        <div class="flex items-center gap-3">
+          <h1 class="text-[22px] font-bold text-white tracking-tight">关于</h1>
+          <span class="px-2 py-0.5 rounded-[4px] bg-[#1a202c] text-[#717b8f] text-[11px] font-medium border border-[#273042]">
+            openNook
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#30d158] inline-block"></span>
+          <span class="text-[12px] text-[#8690a2]">常驻后台激活</span>
+        </div>
+      </div>
+
+      <!-- Compact Grouped List Section -->
+      <div class="w-full max-w-[620px] bg-[#151922] border border-[#232938] rounded-xl overflow-hidden shadow-sm divide-y divide-[#1e2432]">
+        
+        <!-- Row 1: openNook Version -->
+        <div class="flex items-center justify-between px-4 py-3.5 hover:bg-[#181d28] transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#0e84ff]/10 border border-[#0e84ff]/20 flex items-center justify-center text-[#0e84ff]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-medium text-white">openNook</div>
+              <div class="text-[12px] text-[#788296] mt-0.5">原生灵动岛桌面增强工具</div>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <span class="px-2.5 py-1 rounded-md bg-[#1d2330] text-[#9ba5b7] text-[12px] font-mono font-medium border border-[#2b3345]">
+              2.0 alpha
+            </span>
+          </div>
+        </div>
+
+        <!-- Row 2: 源代码 -->
+        <div class="flex items-center justify-between px-4 py-3.5 hover:bg-[#181d28] transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#273042]/50 border border-[#343e54] flex items-center justify-center text-[#9ba5b7]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-medium text-white">源代码</div>
+              <div class="text-[12px] text-[#788296] font-mono mt-0.5">github.com/prodBirdy/openNook</div>
+            </div>
+          </div>
+          <div>
+            <button class="px-3 py-1.5 rounded-lg bg-[#222836] hover:bg-[#2b3345] active:bg-[#1a1f2b] text-white text-[12px] font-medium border border-[#313a4d] transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span>打开</span>
+              <svg class="w-3 h-3 text-[#8f98a8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 3: openNook 数据目录 -->
+        <div class="flex items-center justify-between px-4 py-3.5 hover:bg-[#181d28] transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#273042]/50 border border-[#343e54] flex items-center justify-center text-[#9ba5b7]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[14px] font-medium text-white">openNook 数据目录</div>
+              <div class="text-[12px] text-[#788296] font-mono mt-0.5">~/.config/opennook</div>
+            </div>
+          </div>
+          <div>
+            <button class="px-3 py-1.5 rounded-lg bg-[#222836] hover:bg-[#2b3345] active:bg-[#1a1f2b] text-white text-[12px] font-medium border border-[#313a4d] transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span>显示</span>
+              <svg class="w-3 h-3 text-[#8f98a8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Restrained clean unused space beneath -->
+      <div class="mt-8 text-[12px] text-[#4d5668] max-w-[620px] flex items-center gap-2">
+        <svg class="w-3.5 h-3.5 text-[#556075] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>配置文件与用户数据存储在本地，不上传任何云端服务器</span>
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

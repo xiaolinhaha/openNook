@@ -1,0 +1,27 @@
+{
+  "slug": "island-compact",
+  "title": "26 灵动岛 · 收起状态",
+  "sources": [
+    "crates/nook/src/island.rs",
+    "assets/screens/closed.png"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/e6939240d3514cbf83d378cdf3b62d8c",
+      "id": "e6939240d3514cbf83d378cdf3b62d8c",
+      "title": "26 灵动岛 · 收起状态",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/island-compact.html",
+        ".stitch/designs/island-compact.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已忠实重构 openNook 原生收起状态屏幕「**26 灵动岛 · 收起状态**」（`26 灵动岛 · 收起状态`）：\n\n### 设计与规格实现细节：\n1. **尺寸与物理形态**：\n   - 严格贴合 macOS 物理显示屏顶部正中央（`y = 0`，水平居中），尺寸规格设定为精准的 `342px × 39px`。\n   - 顶缘与屏幕外壳边框平齐直接（`border-t: 0`），底部双角保持原生优雅的 `20px` 物理大圆角收口，辅以极细腻的暗色微晶边缘与投影。\n\n2. **内部结构与硬件刘海避让**：\n   - **中央硬件刘海区**：准确划出宽阔的物理硬件摄像头/传感器黑区，具备镜头微光反射与硬件边界。\n   - **左侧引导区 (Leading)**：展示 Codex 机器人微标与当前活跃状态，伴随绿色就绪呼吸指示点（`#30d158`）。\n   - **右侧状态区 (Trailing)**：展示多模态遥测音波与当前并发活动队列胶囊（`2 运行中`）。\n\n3. **纯净收起状态 (Closed State)**：\n   - 严格遵循收起微交互态规范，完全不包含展开的大卡片面板或多态拼贴，呈现深邃、沉静的 1440×900 macOS 桌面展示基底。",
+    "查看展开状态下的悬浮 HUD 控制面板",
+    "调整右侧活动的遥测类型（如切换为网络/电量指示）",
+    "查看与其他模式（如全屏启动器）的呼出过渡效果"
+  ],
+  "canvasInstanceId": "ed6d82fe94775076b015f5d3dca6b2b9"
+}

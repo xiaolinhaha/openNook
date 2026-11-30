@@ -1,0 +1,27 @@
+{
+  "slug": "timer",
+  "title": "13 计时器",
+  "sources": [
+    "crates/nook/mods/timer/main.js",
+    "assets/screens/timer.png"
+  ],
+  "screens": [
+    {
+      "name": "projects/7629676853865999007/screens/f21cd108840f4ce5bbafec06a06b4da4",
+      "id": "f21cd108840f4ce5bbafec06a06b4da4",
+      "title": "13 计时器",
+      "status": "COMPLETE",
+      "files": [
+        ".stitch/designs/timer.html",
+        ".stitch/designs/timer.png"
+      ]
+    }
+  ],
+  "feedback": [
+    "已精确重建 openNook 系统的「13 计时器」灵动岛面板界面：\n\n### 核心结构与设计实现：\n1. **原生刘海贴顶扩展岛（Notch-Attached Expanded Island）**：\n   - 处于 `1440×900` 桌面画布正中央顶端贴顶（`y=0`），宽度精确设为 `1200px`，顶部平直，底部呈现细腻大圆角（`rounded-b-[32px]`），四周桌面环境保持静谧纯净。\n   - 顶栏左侧设置快捷页面标签组（首页、应用网格、文件暂存，以及高亮激活的「计时器 · Timer」药丸徽标）；中央带有硬件摄像头遮挡排他区；右侧为「就绪 · Idle」状态绿点、页面标题「13 计时器」及设置齿轮。\n\n2. **左侧大倒计时环形进度区（Left Ring Area）**：\n   - 内置高质量矢量环形倒计时进度圈，具有暖橙色发光进度弧（`#ff9f0a`）与背景轨道；\n   - 居中显示高密度等宽数字 `05:00`，下方辅以「5 min · 准备就绪」胶囊标签，底部备注到达提示音设置。\n\n3. **右侧 2 行 3 列胶囊预设矩阵（Preset Grid）**：\n   - 完整收录 `1 min`（速记/提醒）、`3 min`（快速休息）、`5 min`（高亮选中激活态，带高光橙色边框与光晕）、`10 min`（短会/伸展）、`25 min`（番茄工作法）、`1 h`（深度聚焦）；\n   - 预设卡片右侧带有快捷时长角标与平滑微交互响应。\n\n4. **底部时长微调与启动控制（Action Row）**：\n   - 左侧提供 `−1 min` 和 `+1 min` 快捷微调按键以及重置项；\n   - 右侧配备醒目的「开始计时 (Start)」主操作按钮（openNook 经典主题蓝 `#0e84ff`，附带回车快捷键指示）。",
+    "为计时器添加动态倒计时与声音动效交互",
+    "生成计时进行中（Active Running）状态的灵动岛紧凑胶囊视图",
+    "切换预设至 25 min 番茄钟模式并更新专属标签"
+  ],
+  "canvasInstanceId": "904917e22c4d5ca19b156dda1f96f6e3"
+}

@@ -11,34 +11,36 @@ use serde_json::{Value, json};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, SystemTime};
 
-static ISLAND_OVERLAY: OnceLock<Mutex<Option<OverlayHandle<crate::island::Island>>>> =
+static ISLAND_OVERLAYS: OnceLock<Mutex<Vec<OverlayHandle<crate::island::Island>>>> =
     OnceLock::new();
 static AGENTS_STARTED: OnceLock<()> = OnceLock::new();
 
-pub fn attach_island(overlay: OverlayHandle<crate::island::Island>, store: Arc<Store>) {
-    let slot = ISLAND_OVERLAY.get_or_init(|| Mutex::new(None));
-    *slot.lock().unwrap() = Some(overlay);
+pub fn attach_islands(overlays: Vec<OverlayHandle<crate::island::Island>>, store: Arc<Store>) {
+    let slot = ISLAND_OVERLAYS.get_or_init(|| Mutex::new(Vec::new()));
+    *slot.lock().unwrap() = overlays;
     start_agents(store);
 }
 
 fn push_map_to_island(map: Value) {
-    let Some(handle) = ISLAND_OVERLAY
+    let handles = ISLAND_OVERLAYS
         .get()
-        .and_then(|m| m.lock().unwrap().clone())
-    else {
-        return;
-    };
-    handle.update(move |s, tx| s.dolls.apply_map(&map, tx));
+        .map(|m| m.lock().unwrap().clone())
+        .unwrap_or_default();
+    for handle in handles {
+        let map = map.clone();
+        handle.update(move |s, tx| s.dolls.apply_map(&map, tx));
+    }
 }
 
 fn push_codex_to_island(codex: Value, agents: Value) {
-    let Some(handle) = ISLAND_OVERLAY
+    let handles = ISLAND_OVERLAYS
         .get()
-        .and_then(|m| m.lock().unwrap().clone())
-    else {
-        return;
-    };
-    handle.update(move |s, tx| s.dolls.apply_codex(&codex, &agents, tx));
+        .map(|m| m.lock().unwrap().clone())
+        .unwrap_or_default();
+    for handle in handles {
+        let (codex, agents) = (codex.clone(), agents.clone());
+        handle.update(move |s, tx| s.dolls.apply_codex(&codex, &agents, tx));
+    }
 }
 
 /// Starts the parts of nook-core mods read. Not `nook_core::init`: that also installs the

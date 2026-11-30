@@ -314,14 +314,7 @@ pub fn app_icon_light(bundle_id: &str, px: u32) -> Option<(u32, u32, Vec<u8>)> {
         let data: *const u8 = msg_send![rep, bitmapData];
         let out = (!data.is_null()).then(|| {
             let mut rgba = std::slice::from_raw_parts(data, (px * px * 4) as usize).to_vec();
-            for p in rgba.as_chunks_mut::<4>().0 {
-                let a = p[3] as u32;
-                if a > 0 && a < 255 {
-                    for c in &mut p[..3] {
-                        *c = ((*c as u32 * 255 + a / 2) / a).min(255) as u8;
-                    }
-                }
-            }
+            unpremultiply_rgba(&mut rgba);
             rgba
         });
         let _: () = msg_send![rep, release];
@@ -331,6 +324,109 @@ pub fn app_icon_light(bundle_id: &str, px: u32) -> Option<(u32, u32, Vec<u8>)> {
     #[cfg(not(target_os = "macos"))]
     {
         let _ = (bundle_id, px);
+        None
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn unpremultiply_rgba(rgba: &mut [u8]) {
+    for p in rgba.as_chunks_mut::<4>().0 {
+        let a = p[3] as u32;
+        if a > 0 && a < 255 {
+            for c in &mut p[..3] {
+                *c = ((*c as u32 * 255 + a / 2) / a).min(255) as u8;
+            }
+        }
+    }
+}
+
+/// Renders one tilted translucent watermark stamp tile (straight-alpha RGBA) using AppKit font shaping.
+pub fn render_watermark_tile(label: &str, font_px: f32) -> Option<(u32, u32, Vec<u8>)> {
+    #[cfg(target_os = "macos")]
+    unsafe {
+        use objc2::runtime::AnyObject;
+        use objc2::{class, msg_send};
+        #[repr(C)]
+        #[derive(Clone, Copy)]
+        struct Point { x: f64, y: f64 }
+        #[repr(C)]
+        #[derive(Clone, Copy)]
+        struct Size { w: f64, h: f64 }
+        unsafe impl objc2::Encode for Point {
+            const ENCODING: objc2::Encoding = objc2::Encoding::Struct("CGPoint", &[f64::ENCODING, f64::ENCODING]);
+        }
+        unsafe impl objc2::Encode for Size {
+            const ENCODING: objc2::Encoding = objc2::Encoding::Struct("CGSize", &[f64::ENCODING, f64::ENCODING]);
+        }
+
+        let trimmed = label.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        let pool: *mut AnyObject = msg_send![class!(NSAutoreleasePool), new];
+        let font: *mut AnyObject = msg_send![class!(NSFont), boldSystemFontOfSize: font_px.max(12.0) as f64];
+        let make_attr_str = |r: f64, g: f64, b: f64, a: f64| -> *mut AnyObject {
+            let color: *mut AnyObject = msg_send![class!(NSColor), colorWithSRGBRed: r, green: g, blue: b, alpha: a];
+            let attrs: *mut AnyObject = msg_send![class!(NSMutableDictionary), dictionary];
+            let _: () = msg_send![attrs, setObject: font, forKey: mac::ns_string("NSFont")];
+            let _: () = msg_send![attrs, setObject: color, forKey: mac::ns_string("NSColor")];
+            let alloc: *mut AnyObject = msg_send![class!(NSAttributedString), alloc];
+            let s: *mut AnyObject = msg_send![alloc, initWithString: mac::ns_string(trimmed), attributes: attrs];
+            let _: *mut AnyObject = msg_send![s, autorelease];
+            s
+        };
+        let sh_str = make_attr_str(0.0, 0.0, 0.0, 0.34);
+        let fg_str = make_attr_str(1.0, 1.0, 1.0, 0.46);
+        let sz: Size = msg_send![fg_str, size];
+        let deg = 26.0_f64;
+        let rad = deg.to_radians();
+        let (cos, sin) = (rad.cos(), rad.sin());
+        let rot_w = (sz.w * cos + sz.h * sin).ceil().max(48.0) as u32 + 44;
+        let rot_h = (sz.w * sin + sz.h * cos).ceil().max(48.0) as u32 + 44;
+        let (tile_w, tile_h) = (rot_w.min(1600), rot_h.min(1600));
+
+        let rep: *mut AnyObject = msg_send![class!(NSBitmapImageRep), alloc];
+        let rep: *mut AnyObject = msg_send![rep,
+            initWithBitmapDataPlanes: std::ptr::null_mut::<*mut u8>(),
+            pixelsWide: tile_w as isize, pixelsHigh: tile_h as isize,
+            bitsPerSample: 8isize, samplesPerPixel: 4isize,
+            hasAlpha: true, isPlanar: false,
+            colorSpaceName: mac::ns_string("NSDeviceRGBColorSpace"),
+            bitmapFormat: 0usize,
+            bytesPerRow: (tile_w * 4) as isize, bitsPerPixel: 32isize];
+        if rep.is_null() {
+            let _: () = msg_send![pool, drain];
+            return None;
+        }
+        let ctx: *mut AnyObject = msg_send![class!(NSGraphicsContext), graphicsContextWithBitmapImageRep: rep];
+        if ctx.is_null() {
+            let _: () = msg_send![rep, release];
+            let _: () = msg_send![pool, drain];
+            return None;
+        }
+        let _: () = msg_send![class!(NSGraphicsContext), saveGraphicsState];
+        let _: () = msg_send![class!(NSGraphicsContext), setCurrentContext: ctx];
+        let xform: *mut AnyObject = msg_send![class!(NSAffineTransform), transform];
+        let _: () = msg_send![xform, translateXBy: tile_w as f64 * 0.5, yBy: tile_h as f64 * 0.5];
+        let _: () = msg_send![xform, rotateByDegrees: deg];
+        let _: () = msg_send![xform, concat];
+        let _: () = msg_send![sh_str, drawAtPoint: Point { x: -sz.w * 0.5 + 1.5, y: -sz.h * 0.5 - 1.5 }];
+        let _: () = msg_send![fg_str, drawAtPoint: Point { x: -sz.w * 0.5, y: -sz.h * 0.5 }];
+        let _: () = msg_send![class!(NSGraphicsContext), restoreGraphicsState];
+
+        let data: *const u8 = msg_send![rep, bitmapData];
+        let out = (!data.is_null()).then(|| {
+            let mut rgba = std::slice::from_raw_parts(data, (tile_w * tile_h * 4) as usize).to_vec();
+            unpremultiply_rgba(&mut rgba);
+            rgba
+        });
+        let _: () = msg_send![rep, release];
+        let _: () = msg_send![pool, drain];
+        out.map(|rgba| (tile_w, tile_h, rgba))
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (label, font_px);
         None
     }
 }
@@ -390,6 +486,8 @@ pub struct Display {
     pub h: f64,
     /// The camera housing's size, when the display has one.
     pub notch: Option<(f64, f64)>,
+    /// Menu bar height on this display, in points (measured from `visibleFrame`).
+    pub menu_bar: f64,
     pub builtin: bool,
     /// Holds the menu bar's origin (the primary display).
     pub main: bool,
@@ -478,6 +576,11 @@ pub fn displays() -> Vec<Display> {
         for i in 0..count {
             let screen: *mut AnyObject = msg_send![screens, objectAtIndex: i];
             let frame: NsRect = msg_send![screen, frame];
+            let visible: NsRect = msg_send![screen, visibleFrame];
+            let top_inset = (frame.y + frame.h) - (visible.y + visible.h);
+            let status_bar: *mut AnyObject = msg_send![class!(NSStatusBar), systemStatusBar];
+            let sys_bar: f64 = if status_bar.is_null() { 22.0 } else { msg_send![status_bar, thickness] };
+            let menu_bar = if top_inset >= 16.0 { top_inset.min(48.0) } else { sys_bar.clamp(18.0, 32.0) };
             let desc: *mut AnyObject = msg_send![screen, deviceDescription];
             let number: *mut AnyObject = msg_send![desc, objectForKey: mac::ns_string("NSScreenNumber")];
             let id: u32 = if number.is_null() { 0 } else { msg_send![number, unsignedIntValue] };
@@ -487,11 +590,11 @@ pub fn displays() -> Vec<Display> {
                 let left: NsRect = msg_send![screen, auxiliaryTopLeftArea];
                 let right: NsRect = msg_send![screen, auxiliaryTopRightArea];
                 let gap = right.x - (left.x + left.w);
-                (insets.top > 0.0 && gap > 80.0).then(|| (gap.clamp(160.0, 280.0), insets.top.max(32.0)))
+                (insets.top > 0.0 && gap > 80.0).then(|| (gap.clamp(160.0, 280.0), insets.top.max(menu_bar).max(32.0)))
             } else {
                 None
             };
-            out.push(Display { id, x: frame.x, y: frame.y, w: frame.w, h: frame.h, notch, builtin: CGDisplayIsBuiltin(id) != 0, main: id == main_id });
+            out.push(Display { id, x: frame.x, y: frame.y, w: frame.w, h: frame.h, notch, menu_bar, builtin: CGDisplayIsBuiltin(id) != 0, main: id == main_id });
         }
         let _: () = msg_send![pool, drain];
         out
@@ -571,4 +674,329 @@ pub fn fullscreen_on(display: &Display) -> bool {
         let _ = display;
         false
     }
+}
+
+#[derive(Clone, Debug)]
+pub enum WatermarkInputEvent {
+    Changed(String),
+    Submit(String),
+    Cancel,
+}
+
+#[cfg(target_os = "macos")]
+mod mac_watermark_field {
+    use super::{WatermarkInputEvent, mac};
+    use objc2::runtime::{AnyClass, AnyObject, Bool, ClassBuilder, Sel};
+    use objc2::{class, msg_send, sel};
+    use std::cell::RefCell;
+    use std::ffi::CString;
+    use std::rc::Rc;
+
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    struct Point {
+        x: f64,
+        y: f64,
+    }
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    struct Size {
+        w: f64,
+        h: f64,
+    }
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    struct Rect {
+        origin: Point,
+        size: Size,
+    }
+    unsafe impl objc2::Encode for Point {
+        const ENCODING: objc2::Encoding =
+            objc2::Encoding::Struct("CGPoint", &[f64::ENCODING, f64::ENCODING]);
+    }
+    unsafe impl objc2::Encode for Size {
+        const ENCODING: objc2::Encoding =
+            objc2::Encoding::Struct("CGSize", &[f64::ENCODING, f64::ENCODING]);
+    }
+    unsafe impl objc2::Encode for Rect {
+        const ENCODING: objc2::Encoding =
+            objc2::Encoding::Struct("CGRect", &[Point::ENCODING, Size::ENCODING]);
+    }
+
+    struct ActiveField {
+        window: u32,
+        field: *mut AnyObject,
+        delegate: *mut AnyObject,
+        last_rect: [f32; 4],
+        callback: Rc<dyn Fn(WatermarkInputEvent)>,
+    }
+
+    thread_local! {
+        static ACTIVE: RefCell<Option<ActiveField>> = const { RefCell::new(None) };
+    }
+
+    fn delegate_class() -> Option<&'static AnyClass> {
+        let name = CString::new("OpenNookWatermarkFieldDelegate").ok()?;
+        if let Some(cls) = AnyClass::get(&name) {
+            return Some(cls);
+        }
+        let base = AnyClass::get(&CString::new("NSObject").ok()?)?;
+        let mut builder = ClassBuilder::new(&name, base)?;
+        unsafe {
+            builder.add_method(
+                sel!(controlTextDidChange:),
+                did_change as unsafe extern "C" fn(_, _, _),
+            );
+            builder.add_method(
+                sel!(control:textView:doCommandBySelector:),
+                do_command as unsafe extern "C" fn(_, _, _, _, _) -> Bool,
+            );
+        }
+        Some(builder.register())
+    }
+
+    unsafe extern "C" fn did_change(_this: *mut AnyObject, _sel: Sel, note: *mut AnyObject) {
+        let obj: *mut AnyObject = unsafe { msg_send![note, object] };
+        if obj.is_null() {
+            return;
+        }
+        let str_obj: *mut AnyObject = unsafe { msg_send![obj, stringValue] };
+        let value = unsafe { mac::string(str_obj) }.unwrap_or_default();
+        let cb = ACTIVE.with(|cell| {
+            cell.borrow()
+                .as_ref()
+                .filter(|a| a.field == obj)
+                .map(|a| a.callback.clone())
+        });
+        if let Some(cb) = cb {
+            cb(WatermarkInputEvent::Changed(value));
+        }
+    }
+
+    unsafe extern "C" fn do_command(
+        _this: *mut AnyObject,
+        _sel: Sel,
+        control: *mut AnyObject,
+        _text_view: *mut AnyObject,
+        command: Sel,
+    ) -> Bool {
+        let is_enter = command == sel!(insertNewline:);
+        let is_escape = command == sel!(cancelOperation:);
+        if !is_enter && !is_escape {
+            return Bool::NO;
+        }
+        let str_obj: *mut AnyObject = if control.is_null() {
+            std::ptr::null_mut()
+        } else {
+            unsafe { msg_send![control, stringValue] }
+        };
+        let value = unsafe { mac::string(str_obj) }.unwrap_or_default();
+        let cb = ACTIVE.with(|cell| {
+            cell.borrow()
+                .as_ref()
+                .filter(|a| a.field == control)
+                .map(|a| a.callback.clone())
+        });
+        if let Some(cb) = cb {
+            cb(if is_enter {
+                WatermarkInputEvent::Submit(value)
+            } else {
+                WatermarkInputEvent::Cancel
+            });
+            Bool::YES
+        } else {
+            Bool::NO
+        }
+    }
+
+    pub fn sync(
+        window: u32,
+        rect: Option<[f32; 4]>,
+        initial_text: &str,
+        callback: Rc<dyn Fn(WatermarkInputEvent)>,
+    ) {
+        unsafe {
+            let pool: *mut AnyObject = msg_send![class!(NSAutoreleasePool), new];
+            let app: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication];
+            let panel: *mut AnyObject = msg_send![app, windowWithWindowNumber: window as isize];
+            if panel.is_null() {
+                let _: () = msg_send![pool, drain];
+                return;
+            }
+            let content_view: *mut AnyObject = msg_send![panel, contentView];
+
+            let Some([x, y, w, h]) = rect else {
+                let removed = ACTIVE.with(|cell| cell.borrow_mut().take());
+                if let Some(old) = removed {
+                    let _: () = msg_send![old.field, setDelegate: std::ptr::null_mut::<AnyObject>()];
+                    let _: () = msg_send![old.field, removeFromSuperview];
+                    let _: () = msg_send![old.field, release];
+                    let _: () = msg_send![old.delegate, release];
+                    if !content_view.is_null() {
+                        let _: bool = msg_send![panel, makeFirstResponder: content_view];
+                    }
+                }
+                let _: () = msg_send![pool, drain];
+                return;
+            };
+
+            if content_view.is_null() || w <= 8.0 || h <= 8.0 {
+                let _: () = msg_send![pool, drain];
+                return;
+            }
+
+            let bounds: Rect = msg_send![content_view, bounds];
+            let flipped: bool = msg_send![content_view, isFlipped];
+            let inner_h = 18.0_f64.min(h as f64);
+            let top_y = y as f64 + ((h as f64 - inner_h) * 0.5).max(0.0);
+            let cocoa_y = if flipped {
+                top_y
+            } else {
+                bounds.size.h - top_y - inner_h
+            };
+            let frame = Rect {
+                origin: Point {
+                    x: x as f64 + 8.0,
+                    y: cocoa_y,
+                },
+                size: Size {
+                    w: (w as f64 - 16.0).max(8.0),
+                    h: inner_h,
+                },
+            };
+
+            let need_create = ACTIVE.with(|cell| {
+                let borrow = cell.borrow();
+                borrow.as_ref().is_none_or(|a| a.window != window)
+            });
+
+            if need_create {
+                let old = ACTIVE.with(|cell| cell.borrow_mut().take());
+                if let Some(old) = old {
+                    let _: () = msg_send![old.field, setDelegate: std::ptr::null_mut::<AnyObject>()];
+                    let _: () = msg_send![old.field, removeFromSuperview];
+                    let _: () = msg_send![old.field, release];
+                    let _: () = msg_send![old.delegate, release];
+                }
+                let Some(del_cls) = delegate_class() else {
+                    let _: () = msg_send![pool, drain];
+                    return;
+                };
+                let del_alloc: *mut AnyObject = msg_send![del_cls, alloc];
+                let delegate: *mut AnyObject = msg_send![del_alloc, init];
+                let fld_alloc: *mut AnyObject = msg_send![class!(NSTextField), alloc];
+                let field: *mut AnyObject = msg_send![fld_alloc, initWithFrame: frame];
+                let _: () = msg_send![field, setBezeled: false];
+                let _: () = msg_send![field, setBordered: false];
+                let _: () = msg_send![field, setDrawsBackground: false];
+                let _: () = msg_send![field, setFocusRingType: 1usize];
+                let white: *mut AnyObject = msg_send![class!(NSColor), whiteColor];
+                let _: () = msg_send![field, setTextColor: white];
+                let font: *mut AnyObject = msg_send![class!(NSFont), systemFontOfSize: 12.0f64];
+                let _: () = msg_send![field, setFont: font];
+                let cell_obj: *mut AnyObject = msg_send![field, cell];
+                if !cell_obj.is_null() {
+                    let _: () = msg_send![cell_obj, setUsesSingleLineMode: true];
+                    let _: () = msg_send![cell_obj, setScrollable: true];
+                }
+                let ph_color: *mut AnyObject = msg_send![
+                    class!(NSColor),
+                    colorWithSRGBRed: 0.65f64,
+                    green: 0.68f64,
+                    blue: 0.74f64,
+                    alpha: 0.65f64
+                ];
+                let attrs: *mut AnyObject = msg_send![class!(NSMutableDictionary), dictionary];
+                let _: () = msg_send![attrs, setObject: font, forKey: mac::ns_string("NSFont")];
+                let _: () = msg_send![attrs, setObject: ph_color, forKey: mac::ns_string("NSColor")];
+                let attr_alloc: *mut AnyObject = msg_send![class!(NSAttributedString), alloc];
+                let ph: *mut AnyObject = msg_send![
+                    attr_alloc,
+                    initWithString: mac::ns_string("输入水印文案（留空带当天日期）"),
+                    attributes: attrs
+                ];
+                let _: *mut AnyObject = msg_send![ph, autorelease];
+                let _: () = msg_send![field, setPlaceholderAttributedString: ph];
+                let _: () = msg_send![field, setStringValue: mac::ns_string(initial_text)];
+                let _: () = msg_send![field, setDelegate: delegate];
+                let _: () = msg_send![field, setWantsLayer: true];
+                let _: () = msg_send![content_view, addSubview: field];
+                let fld_layer: *mut AnyObject = msg_send![field, layer];
+                if !fld_layer.is_null() {
+                    let _: () = msg_send![fld_layer, setZPosition: 100.0f64];
+                }
+
+                let is_key: bool = msg_send![panel, isKeyWindow];
+                if !is_key {
+                    let _: () = msg_send![panel, makeKeyWindow];
+                }
+                let _: bool = msg_send![panel, makeFirstResponder: field];
+
+                ACTIVE.with(|cell| {
+                    *cell.borrow_mut() = Some(ActiveField {
+                        window,
+                        field,
+                        delegate,
+                        last_rect: [x, y, w, h],
+                        callback,
+                    });
+                });
+            } else {
+                ACTIVE.with(|cell| {
+                    let mut borrow = cell.borrow_mut();
+                    if let Some(active) = borrow.as_mut() {
+                        active.callback = callback;
+                        if active.last_rect != [x, y, w, h] {
+                            active.last_rect = [x, y, w, h];
+                            let _: () = msg_send![active.field, setFrame: frame];
+                        }
+                    }
+                });
+            }
+            let _: () = msg_send![pool, drain];
+        }
+    }
+
+    pub fn focus(window: u32) {
+        unsafe {
+            let pool: *mut AnyObject = msg_send![class!(NSAutoreleasePool), new];
+            let app: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication];
+            let panel: *mut AnyObject = msg_send![app, windowWithWindowNumber: window as isize];
+            let field = ACTIVE.with(|cell| {
+                cell.borrow()
+                    .as_ref()
+                    .filter(|a| a.window == window)
+                    .map(|a| a.field)
+            });
+            if !panel.is_null() && let Some(field) = field {
+                let is_key: bool = msg_send![panel, isKeyWindow];
+                if !is_key {
+                    let _: () = msg_send![panel, makeKeyWindow];
+                }
+                let _: bool = msg_send![panel, makeFirstResponder: field];
+            }
+            let _: () = msg_send![pool, drain];
+        }
+    }
+}
+
+/// Syncs a native AppKit `NSTextField` over the notch's watermark field so macOS Chinese/IME
+/// candidate bars and preedit work inside the non-activating overlay panel.
+pub fn sync_watermark_field(
+    window: u32,
+    rect: Option<[f32; 4]>,
+    initial_text: &str,
+    callback: std::rc::Rc<dyn Fn(WatermarkInputEvent)>,
+) {
+    #[cfg(target_os = "macos")]
+    mac_watermark_field::sync(window, rect, initial_text, callback);
+    #[cfg(not(target_os = "macos"))]
+    let _ = (window, rect, initial_text, callback);
+}
+
+pub fn focus_watermark_field(window: u32) {
+    #[cfg(target_os = "macos")]
+    mac_watermark_field::focus(window);
+    #[cfg(not(target_os = "macos"))]
+    let _ = window;
 }

@@ -1,0 +1,475 @@
+{
+  "createTime": "2026-11-25T08:08:02.392218Z",
+  "dataBoundary": "CONSUMER_3P",
+  "designTheme": {
+    "bodyFont": "INTER",
+    "bodyFontFamily": "Inter",
+    "colorMode": "DARK",
+    "colorVariant": "FIDELITY",
+    "customColor": "#0e84ff",
+    "designMd": "---\nname: Obsidian Pulse\ncolors:\n  surface: '#10131a'\n  surface-dim: '#10131a'\n  surface-bright: '#363941'\n  surface-container-lowest: '#0b0e15'\n  surface-container-low: '#181c23'\n  surface-container: '#1c2027'\n  surface-container-high: '#272a32'\n  surface-container-highest: '#31353d'\n  on-surface: '#e0e2ec'\n  on-surface-variant: '#c1c6d6'\n  inverse-surface: '#e0e2ec'\n  inverse-on-surface: '#2d3038'\n  outline: '#8b91a0'\n  outline-variant: '#414754'\n  surface-tint: '#aac7ff'\n  primary: '#aac7ff'\n  on-primary: '#002f64'\n  primary-container: '#3e90ff'\n  on-primary-container: '#002958'\n  inverse-primary: '#005db8'\n  secondary: '#a9c8ff'\n  on-secondary: '#07305f'\n  secondary-container: '#264777'\n  on-secondary-container: '#97b6ed'\n  tertiary: '#ffb691'\n  on-tertiary: '#552000'\n  tertiary-container: '#eb6a12'\n  on-tertiary-container: '#4a1b00'\n  error: '#ffb4ab'\n  on-error: '#690005'\n  error-container: '#93000a'\n  on-error-container: '#ffdad6'\n  primary-fixed: '#d6e3ff'\n  primary-fixed-dim: '#aac7ff'\n  on-primary-fixed: '#001b3e'\n  on-primary-fixed-variant: '#00458d'\n  secondary-fixed: '#d6e3ff'\n  secondary-fixed-dim: '#a9c8ff'\n  on-secondary-fixed: '#001b3d'\n  on-secondary-fixed-variant: '#264777'\n  tertiary-fixed: '#ffdbcb'\n  tertiary-fixed-dim: '#ffb691'\n  on-tertiary-fixed: '#341100'\n  on-tertiary-fixed-variant: '#793100'\n  background: '#10131a'\n  on-background: '#e0e2ec'\n  surface-variant: '#31353d'\ntypography:\n  headline-lg:\n    fontFamily: Inter\n    fontSize: 36px\n    fontWeight: '700'\n    lineHeight: 44px\n    letterSpacing: -0.02em\n  headline-lg-mobile:\n    fontFamily: Inter\n    fontSize: 28px\n    fontWeight: '700'\n    lineHeight: 36px\n    letterSpacing: -0.015em\n  headline-md:\n    fontFamily: Inter\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n    letterSpacing: -0.01em\n  headline-sm:\n    fontFamily: Inter\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  body-lg:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '400'\n    lineHeight: 16px\n  label-lg:\n    fontFamily: Public Sans\n    fontSize: 14px\n    fontWeight: '600'\n    lineHeight: 20px\n    letterSpacing: 0.01em\n  label-md:\n    fontFamily: Public Sans\n    fontSize: 12px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.02em\n  label-sm:\n    fontFamily: Public Sans\n    fontSize: 11px\n    fontWeight: '500'\n    lineHeight: 14px\n    letterSpacing: 0.03em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1rem\n  margin: 1.5rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2rem\n---\n\n## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Colors\nThe palette is anchored in a `dark` color mode, using cool slate neutrals (`#747780`) for surfaces, borders, and secondary text to minimize eye strain.\n- **Primary (`#0e84ff`)**: Reserved for primary actions, active states, and key interactive focal points.\n- **Secondary (`#5978ab`)**: Used for supporting UI elements, subtle highlights, and secondary navigation.\n- **Tertiary (`#dd6001`)**: Applied sparingly for high-priority alerts, badges, and warm accentuation.\n- **Neutral (`#747780`)**: Forms the backbone of the dark surface hierarchy and muted typography.\n\n## Typography\nThe typographic system pairs **Inter** for headlines and body copy with **Public Sans** for UI labels, buttons, and metadata.\n- **Headlines & Body (`Inter`)**: Provides clean geometric legibility and balanced proportions across dense dark-mode layouts. On mobile viewports, `headline-lg` scales down to `headline-lg-mobile` (28px) to preserve hierarchy without crowding.\n- **Labels (`Public Sans`)**: Offers distinct, slightly condensed letterforms that keep micro-copy, tags, and form labels sharp at small sizes.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Shapes\nThe system uses a **Rounded (`2`)** shape language, giving interactive elements a friendly yet structured feel.\n- **Standard (`0.5rem`)**: Applied to buttons, inputs, and small chips.\n- **Large (`1rem`)**: Used for cards, panels, and dropdown menus.\n- **Extra Large (`1.5rem`)**: Reserved for modals and major layout containers.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+    "font": "INTER",
+    "headlineFont": "INTER",
+    "headlineFontFamily": "Inter",
+    "labelFont": "PUBLIC_SANS",
+    "labelFontFamily": "Public Sans",
+    "namedColors": {
+      "background": "#10131a",
+      "error": "#ffb4ab",
+      "error_container": "#93000a",
+      "inverse_on_surface": "#2d3038",
+      "inverse_primary": "#005db8",
+      "inverse_surface": "#e0e2ec",
+      "on_background": "#e0e2ec",
+      "on_error": "#690005",
+      "on_error_container": "#ffdad6",
+      "on_primary": "#002f64",
+      "on_primary_container": "#002958",
+      "on_primary_fixed": "#001b3e",
+      "on_primary_fixed_variant": "#00458d",
+      "on_secondary": "#07305f",
+      "on_secondary_container": "#97b6ed",
+      "on_secondary_fixed": "#001b3d",
+      "on_secondary_fixed_variant": "#264777",
+      "on_surface": "#e0e2ec",
+      "on_surface_variant": "#c1c6d6",
+      "on_tertiary": "#552000",
+      "on_tertiary_container": "#4a1b00",
+      "on_tertiary_fixed": "#341100",
+      "on_tertiary_fixed_variant": "#793100",
+      "outline": "#8b91a0",
+      "outline_variant": "#414754",
+      "primary": "#aac7ff",
+      "primary_container": "#3e90ff",
+      "primary_fixed": "#d6e3ff",
+      "primary_fixed_dim": "#aac7ff",
+      "secondary": "#a9c8ff",
+      "secondary_container": "#264777",
+      "secondary_fixed": "#d6e3ff",
+      "secondary_fixed_dim": "#a9c8ff",
+      "surface": "#10131a",
+      "surface_bright": "#363941",
+      "surface_container": "#1c2027",
+      "surface_container_high": "#272a32",
+      "surface_container_highest": "#31353d",
+      "surface_container_low": "#181c23",
+      "surface_container_lowest": "#0b0e15",
+      "surface_dim": "#10131a",
+      "surface_tint": "#aac7ff",
+      "surface_variant": "#31353d",
+      "tertiary": "#ffb691",
+      "tertiary_container": "#eb6a12",
+      "tertiary_fixed": "#ffdbcb",
+      "tertiary_fixed_dim": "#ffb691"
+    },
+    "overrideNeutralColor": "#747780",
+    "overridePrimaryColor": "#0e84ff",
+    "overrideSecondaryColor": "#5978ab",
+    "overrideTertiaryColor": "#dd6001",
+    "roundness": "ROUND_EIGHT",
+    "spacing": {
+      "gutter": "1rem",
+      "margin": "1.5rem",
+      "space-lg": "1.5rem",
+      "space-md": "1rem",
+      "space-sm": "0.5rem",
+      "space-xl": "2rem",
+      "space-xs": "0.25rem"
+    },
+    "spacingScale": 2,
+    "typography": {
+      "body-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+      },
+      "body-md": {
+        "fontFamily": "Inter",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "body-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "16px"
+      },
+      "headline-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "letterSpacing": "-0.02em",
+        "lineHeight": "44px"
+      },
+      "headline-lg-mobile": {
+        "fontFamily": "Inter",
+        "fontSize": "28px",
+        "fontWeight": "700",
+        "letterSpacing": "-0.015em",
+        "lineHeight": "36px"
+      },
+      "headline-md": {
+        "fontFamily": "Inter",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "letterSpacing": "-0.01em",
+        "lineHeight": "32px"
+      },
+      "headline-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px"
+      },
+      "label-lg": {
+        "fontFamily": "Public Sans",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "letterSpacing": "0.01em",
+        "lineHeight": "20px"
+      },
+      "label-md": {
+        "fontFamily": "Public Sans",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "letterSpacing": "0.02em",
+        "lineHeight": "16px"
+      },
+      "label-sm": {
+        "fontFamily": "Public Sans",
+        "fontSize": "11px",
+        "fontWeight": "500",
+        "letterSpacing": "0.03em",
+        "lineHeight": "14px"
+      }
+    }
+  },
+  "deviceType": "DESKTOP",
+  "metadata": {
+    "userRole": "OWNER"
+  },
+  "name": "projects/7629676853865999007",
+  "origin": "MCP",
+  "projectType": "PROJECT_DESIGN",
+  "screenInstances": [
+    {
+      "height": 2272,
+      "id": "0312c11709eb5ac8917763e334ea9bbc",
+      "label": "07 Codex · 状态与额度",
+      "sourceScreen": "projects/7629676853865999007/screens/aa1525e5b2db4927b423849317c2124b",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 6880,
+      "y": 2452
+    },
+    {
+      "height": 2048,
+      "id": "040d9bc1b7a45634b88f8c36d12f9a43",
+      "label": "24 设置 · 自定义",
+      "sourceScreen": "projects/7629676853865999007/screens/0819df48f380419ba8b325cfb0d475bc",
+      "type": "SCREEN_INSTANCE",
+      "width": 2880,
+      "x": 9920,
+      "y": 12260
+    },
+    {
+      "height": 1024,
+      "id": "08b2717de066454f93a82eafad073198",
+      "label": "17 设置 · 通用",
+      "sourceScreen": "projects/7629676853865999007/screens/08b2717de066454f93a82eafad073198",
+      "width": 1280,
+      "y": 13482
+    },
+    {
+      "height": 2048,
+      "id": "0b7115fe74e455d0999e59d02d39256b",
+      "label": "14 Herdr · Agent 会话",
+      "sourceScreen": "projects/7629676853865999007/screens/1b29df8f3d0146daa2c55a4571647512",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 3840,
+      "y": 7356
+    },
+    {
+      "height": 1024,
+      "id": "131067028dd74a45af2a6ebe64e930e8",
+      "label": "12 国际空间站",
+      "sourceScreen": "projects/7629676853865999007/screens/131067028dd74a45af2a6ebe64e930e8",
+      "width": 1280,
+      "y": 18488
+    },
+    {
+      "height": 2048,
+      "id": "1d551d616e455597a9f749f70967b611",
+      "label": "27 灵动岛 · 悬停预览",
+      "sourceScreen": "projects/7629676853865999007/screens/54bc873682ec4de59779d292bd7c76ce",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 6880,
+      "y": 14712
+    },
+    {
+      "height": 1024,
+      "id": "1e71e9a7e66144f3bfa9df620d95a2c9",
+      "label": "06 文件暂存",
+      "sourceScreen": "projects/7629676853865999007/screens/1e71e9a7e66144f3bfa9df620d95a2c9",
+      "width": 1280,
+      "y": 3242
+    },
+    {
+      "height": 2048,
+      "id": "1fd6f83dfba752e2971b07152b6d4907",
+      "label": "03 首页 · 组件仓库",
+      "sourceScreen": "projects/7629676853865999007/screens/ad31ce9f4dae45e6bc268a5121f0e98d",
+      "type": "SCREEN_INSTANCE",
+      "width": 2880,
+      "x": 6880
+    },
+    {
+      "height": 2048,
+      "id": "2b8228f240255adebb6ea83a360c3434",
+      "label": "28 首次启动 · 欢迎",
+      "sourceScreen": "projects/7629676853865999007/screens/1be8a88108eb4662a2a2801f2c27f13b",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 9920,
+      "y": 14712
+    },
+    {
+      "height": 512,
+      "id": "4f05773f165248528cb5fa81f534db0b",
+      "label": "Vibrant album cover artwork for indie rock song The Brightest Star in the Night Sky (夜空中最亮的星) by Escape Plan (逃跑计划), deep midnight blue starry night sky, glowing cosmic dust, vinyl record aesthetic, high fidelity, polished album art",
+      "sourceScreen": "projects/7629676853865999007/screens/4f05773f165248528cb5fa81f534db0b",
+      "width": 512,
+      "y": 5802
+    },
+    {
+      "height": 2048,
+      "id": "504e1bb242d55f1da73bfcb72cddeb5f",
+      "label": "23 设置 · 模块管理",
+      "sourceScreen": "projects/7629676853865999007/screens/19d296cecb364816a48ee07f3abd95c6",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 6880,
+      "y": 12260
+    },
+    {
+      "height": 2048,
+      "id": "579578889a1a55dfb34ae5417121f8a6",
+      "label": "20 设置 · 笔记与剪贴板",
+      "sourceScreen": "projects/7629676853865999007/screens/5e3ea9db6bc742549de76a5c3a4107ac",
+      "type": "SCREEN_INSTANCE",
+      "width": 2880,
+      "x": 9920,
+      "y": 9808
+    },
+    {
+      "height": 1024,
+      "id": "59e5fe1b5f8244aba38feb9b45622506",
+      "label": "01 首页 · 小组件总览",
+      "sourceScreen": "projects/7629676853865999007/screens/59e5fe1b5f8244aba38feb9b45622506",
+      "width": 1280
+    },
+    {
+      "height": 1024,
+      "id": "5cc77a01e8934c4d94d16fa9c7b46f7a",
+      "label": "19 设置 · 系统状态",
+      "sourceScreen": "projects/7629676853865999007/screens/5cc77a01e8934c4d94d16fa9c7b46f7a",
+      "width": 1280,
+      "y": 14762
+    },
+    {
+      "height": 1024,
+      "id": "6444767430c544f5a663ee0f59d336c6",
+      "label": "21 设置 · 常用应用",
+      "sourceScreen": "projects/7629676853865999007/screens/6444767430c544f5a663ee0f59d336c6",
+      "width": 1280,
+      "y": 15928
+    },
+    {
+      "height": 1024,
+      "id": "6759fb9731394df2be768b85987a0320",
+      "label": "05 应用 · 全屏启动器",
+      "sourceScreen": "projects/7629676853865999007/screens/6759fb9731394df2be768b85987a0320",
+      "width": 1280,
+      "y": 2076
+    },
+    {
+      "height": 2048,
+      "id": "67f41fd180d85d89aa61723c829987db",
+      "label": "18 设置 · 外观",
+      "sourceScreen": "projects/7629676853865999007/screens/54d34fcfc37c46779d8e0d83faa56396",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 3840,
+      "y": 9808
+    },
+    {
+      "height": 1024,
+      "id": "73cc42590df846da8888f5fbaf76fbe4",
+      "label": "02 首页 · 编辑布局",
+      "sourceScreen": "projects/7629676853865999007/screens/73cc42590df846da8888f5fbaf76fbe4",
+      "width": 1280,
+      "y": 12202
+    },
+    {
+      "height": 1024,
+      "id": "7b0846b9110d464eaef38701e7391f94",
+      "label": "11 世界时钟",
+      "sourceScreen": "projects/7629676853865999007/screens/7b0846b9110d464eaef38701e7391f94",
+      "width": 1280,
+      "y": 8362
+    },
+    {
+      "height": 1024,
+      "id": "86ab07ec3b8d4c0996b614f9bdcddb5b",
+      "label": "06 文件暂存",
+      "sourceScreen": "projects/7629676853865999007/screens/86ab07ec3b8d4c0996b614f9bdcddb5b",
+      "width": 1280,
+      "x": 1344,
+      "y": 3242
+    },
+    {
+      "height": 2048,
+      "id": "904917e22c4d5ca19b156dda1f96f6e3",
+      "label": "13 计时器",
+      "sourceScreen": "projects/7629676853865999007/screens/f21cd108840f4ce5bbafec06a06b4da4",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 800,
+      "y": 7356
+    },
+    {
+      "height": 2048,
+      "id": "91c41e88e10e5670a52397d60a54586d",
+      "label": "25 设置 · 关于",
+      "sourceScreen": "projects/7629676853865999007/screens/f9f804f8ae6241f486fd6fe9cfc32748",
+      "type": "SCREEN_INSTANCE",
+      "width": 2880,
+      "x": 800,
+      "y": 14712
+    },
+    {
+      "height": 2048,
+      "id": "9791b00f21fd59d1b6fc61b470deed6b",
+      "label": "04 应用 · 启动器",
+      "sourceScreen": "projects/7629676853865999007/screens/0acad360f4e340c7a228044246c74daa",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 9920
+    },
+    {
+      "height": 1024,
+      "id": "a2149b8a14414d688deb37d148b7f3f2",
+      "label": "15 Containers · 容器管理",
+      "sourceScreen": "projects/7629676853865999007/screens/a2149b8a14414d688deb37d148b7f3f2",
+      "width": 1280,
+      "x": 1344,
+      "y": 9642
+    },
+    {
+      "height": 540,
+      "id": "assets_18023689317531435698",
+      "sourceAsset": "assets/18023689317531435698",
+      "type": "DESIGN_SYSTEM_INSTANCE",
+      "width": 960,
+      "y": 1280
+    },
+    {
+      "height": 1024,
+      "id": "b05e4d6ea2394594894894e3bfbbe4b9",
+      "label": "08 系统 · 状态监控",
+      "sourceScreen": "projects/7629676853865999007/screens/b05e4d6ea2394594894894e3bfbbe4b9",
+      "width": 1280,
+      "y": 4522
+    },
+    {
+      "height": 1024,
+      "id": "b78a138edc58445a85f086dd5cb20523",
+      "label": "22 设置 · 权限",
+      "sourceScreen": "projects/7629676853865999007/screens/b78a138edc58445a85f086dd5cb20523",
+      "width": 1280,
+      "y": 17208
+    },
+    {
+      "height": 1024,
+      "id": "c38cb65b92fb4a9485f183d0f75322dd",
+      "label": "09 正在播放",
+      "sourceScreen": "projects/7629676853865999007/screens/c38cb65b92fb4a9485f183d0f75322dd",
+      "width": 1280,
+      "x": 576,
+      "y": 5802
+    },
+    {
+      "height": 1024,
+      "id": "cce0a1697cd24eab95c791577e170c8d",
+      "label": "15 Containers · 容器管理",
+      "sourceScreen": "projects/7629676853865999007/screens/cce0a1697cd24eab95c791577e170c8d",
+      "width": 1280,
+      "y": 9642
+    },
+    {
+      "height": 2048,
+      "id": "dfdd8ac957275adfa601c94181521ae6",
+      "label": "29 首次启动 · 自定义",
+      "sourceScreen": "projects/7629676853865999007/screens/b39e4ff7e10841118e8645253259c7b2",
+      "type": "SCREEN_INSTANCE",
+      "width": 2880,
+      "x": 800,
+      "y": 17164
+    },
+    {
+      "height": 1024,
+      "id": "dff7cd60b4634684812d426d993a84de",
+      "label": "01 首页 · 小组件总览",
+      "sourceScreen": "projects/7629676853865999007/screens/dff7cd60b4634684812d426d993a84de",
+      "width": 1280,
+      "x": 1344
+    },
+    {
+      "height": 1024,
+      "id": "e1ee00ac31ee4e8bbec3a6c1ce370d2b",
+      "label": "16 设置 · 小组件",
+      "sourceScreen": "projects/7629676853865999007/screens/e1ee00ac31ee4e8bbec3a6c1ce370d2b",
+      "width": 1280,
+      "y": 10922
+    },
+    {
+      "height": 2048,
+      "id": "ed6d82fe94775076b015f5d3dca6b2b9",
+      "label": "26 灵动岛 · 收起状态",
+      "sourceScreen": "projects/7629676853865999007/screens/e6939240d3514cbf83d378cdf3b62d8c",
+      "type": "SCREEN_INSTANCE",
+      "width": 2560,
+      "x": 3840,
+      "y": 14712
+    },
+    {
+      "height": 1024,
+      "id": "edce118480704a4980e3429eecb936dc",
+      "label": "10 天气",
+      "sourceScreen": "projects/7629676853865999007/screens/edce118480704a4980e3429eecb936dc",
+      "width": 1280,
+      "y": 7082
+    }
+  ],
+  "sharingSettings": {
+    "accessType": "RESTRICTED",
+    "permissions": [
+      {
+        "email": "zhangjialin1343234917@gmail.com",
+        "id": "320560386580",
+        "role": "OWNER"
+      }
+    ]
+  },
+  "thumbnailScreenshot": {
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDKqajSZX1JpLAjhwayo5dLXXhF4gBkjm23BZ2UwcEC--S_uIWlwRJrWnlIqsDe5-1iJLV3Z482TzYN7ubKJ7rETKAT7kWjvScwDy3u_6zM0eqYyfTRBddEdswEx39lj5kcSiRfCIxUIeKLPFdEhI81WDP5QMMmcx4OIsB20TVwQOTQ8ziC17PTt68eb0cjdzZfL7yLaltzcIkc84WPdR5l716QG6E-iTv6pbXg2og",
+    "name": "projects/7629676853865999007/files/0ad7557d273c4e7799a8c7feacd5aec4"
+  },
+  "title": "openNook",
+  "updateTime": "2026-11-25T08:34:38.727375Z",
+  "visibility": "PRIVATE"
+}

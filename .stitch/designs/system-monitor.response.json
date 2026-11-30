@@ -1,0 +1,202 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Obsidian Pulse",
+                "styleGuidelines": "## Brand & Style\nA modern, high-precision dark-mode interface designed for clarity and focus. Blending **Corporate / Modern** structure with **Minimalism**, it pairs deep neutral surfaces with crisp electric blue accents (`#0e84ff`) and warm amber highlights (`#dd6001`) to guide user attention effortlessly.\n\n## Layout & Spacing\nA **12-column fluid grid** governs the layout, using `1rem` gutters and `1.5rem` outer margins on desktop.\n- **Responsive Adaptation**: On tablet viewports, the grid condenses to 8 columns while maintaining `1rem` gutters. On mobile, it shifts to 4 columns with `1rem` outer margins.\n- **Spacing Rhythm**: Component padding and element gaps follow a `0.25rem` base unit (`space-xs` through `space-xl`), ensuring consistent breathing room between cards, form controls, and section headers.\n\n## Elevation & Depth\nHierarchy in the dark theme is established through **tonal layers** and **low-contrast outlines** rather than heavy drop shadows.\n- **Tonal Surfaces**: Elevated containers step up subtly in lightness from the base canvas, creating clear separation between background, cards, and modals.\n- **Ghost Borders**: Hairline borders at low opacity (`rgba(116, 119, 128, 0.2)`) define boundaries without visual clutter.\n\n## Components\n- **Buttons**: Primary buttons use `#0e84ff` fills with `0.5rem` roundedness and `Public Sans` (`label-lg`) text. Secondary buttons use ghost borders (`#747780` at 30% opacity) with transparent backgrounds.\n- **Chips & Badges**: Compact `0.5rem` roundedness with `label-sm` typography; tertiary `#dd6001` accents highlight active filters or status indicators.\n- **Input Fields**: Dark tonal fill with subtle `#747780` borders, `0.5rem` radius, and `#0e84ff` focus rings.\n- **Checkboxes & Radio Buttons**: `0.25rem` radius for checkboxes and full circle for radios, filling with `#0e84ff` when selected.\n- **Cards & Lists**: Elevated tonal surface containers with `1rem` radius (`rounded-lg`), `1rem` (`space-md`) internal padding, and `1px` low-contrast dividers between list items.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#0e84ff",
+                  "font": "INTER",
+                  "headlineFont": "INTER",
+                  "headlineFontFamily": "Inter",
+                  "labelFont": "PUBLIC_SANS",
+                  "labelFontFamily": "Public Sans",
+                  "namedColors": {
+                    "background": "#10131a",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2d3038",
+                    "inverse_primary": "#005db8",
+                    "inverse_surface": "#e0e2ec",
+                    "on_background": "#e0e2ec",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#002f64",
+                    "on_primary_container": "#002958",
+                    "on_primary_fixed": "#001b3e",
+                    "on_primary_fixed_variant": "#00458d",
+                    "on_secondary": "#07305f",
+                    "on_secondary_container": "#97b6ed",
+                    "on_secondary_fixed": "#001b3d",
+                    "on_secondary_fixed_variant": "#264777",
+                    "on_surface": "#e0e2ec",
+                    "on_surface_variant": "#c1c6d6",
+                    "on_tertiary": "#552000",
+                    "on_tertiary_container": "#4a1b00",
+                    "on_tertiary_fixed": "#341100",
+                    "on_tertiary_fixed_variant": "#793100",
+                    "outline": "#8b91a0",
+                    "outline_variant": "#414754",
+                    "primary": "#aac7ff",
+                    "primary_container": "#3e90ff",
+                    "primary_fixed": "#d6e3ff",
+                    "primary_fixed_dim": "#aac7ff",
+                    "secondary": "#a9c8ff",
+                    "secondary_container": "#264777",
+                    "secondary_fixed": "#d6e3ff",
+                    "secondary_fixed_dim": "#a9c8ff",
+                    "surface": "#10131a",
+                    "surface_bright": "#363941",
+                    "surface_container": "#1c2027",
+                    "surface_container_high": "#272a32",
+                    "surface_container_highest": "#31353d",
+                    "surface_container_low": "#181c23",
+                    "surface_container_lowest": "#0b0e15",
+                    "surface_dim": "#10131a",
+                    "surface_tint": "#aac7ff",
+                    "surface_variant": "#31353d",
+                    "tertiary": "#ffb691",
+                    "tertiary_container": "#eb6a12",
+                    "tertiary_fixed": "#ffdbcb",
+                    "tertiary_fixed_dim": "#ffb691"
+                  },
+                  "overrideNeutralColor": "#747780",
+                  "overridePrimaryColor": "#0e84ff",
+                  "overrideSecondaryColor": "#5978ab",
+                  "overrideTertiaryColor": "#dd6001",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "1rem",
+                    "margin": "1.5rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "16px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Inter",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "lineHeight": "28px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "14px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "12px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Public Sans",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.03em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/18023689317531435698",
+              "version": "2"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "HatterAgent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/72a80300ac3f470eb9e1ed4087f731a1:download",
+              "mimeType": "text/html",
+              "name": "projects/7629676853865999007/files/72a80300ac3f470eb9e1ed4087f731a1"
+            },
+            "id": "b05e4d6ea2394594894894e3bfbbe4b9",
+            "name": "projects/7629676853865999007/screens/b05e4d6ea2394594894894e3bfbbe4b9",
+            "prompt": "Create a 1440x900 native macOS desktop utility screen titled \"08 系统 · 状态监控\" for openNook, perfectly matching the design system and visual style of {{DATA:SCREEN:SCREEN_8}}.\n\nVisual & Layout Specs:\n1. Environment: macOS desktop screen (1440x900 aspect ratio, dark deep obsidian background #0b0e15 / #10131a). Top native macOS menubar with Apple logo, \"openNook\", 文件, 编辑, 视图, 窗口, 帮助, and status icons on the right (charging 82%, search icon, control center, Wed 16:09 周三 16:09).\n2. The Notch Island Container:\n   - Attached to the top center of the screen right below / encompassing the notch area.\n   - Panel dimensions: approximately 1200px wide (or max-w-5xl/6xl centered at top), flat top flush with top / notch contour, rounded bottom corners (rounded-b-3xl or rounded-3xl), rich frosted dark glass styling (`bg-[#12161f]/90` or `bg-[#181c23]/90 backdrop-blur-2xl border border-white/10 shadow-2xl`).\n   - Integrated Notch / Camera exclusion zone: A central top dark pill exclusion area (camera housing notch with tiny green indicator dot and lenses), cleanly bridging the top edge.\n   - Header inside the island:\n     * Left: compact navigation tabs pill / bar: icon tabs (Home icon, App grid icon, Folder/Library icon, etc. or active indicator).\n     * Center: camera exclusion gap.\n     * Right: Page name \"系统状态监控\" or \"状态监控\", and a settings gear icon button (`lucide-settings` or SVG gear).\n3. Main Content inside the island utility panel:\n   - Header row:\n     * Left: Body heading \"系统状态\" (font-semibold text-lg text-white tracking-tight flex items-center gap-2).\n     * Right: Subtle badge or text \"每 5 秒更新\" (text-xs text-white/50 flex items-center gap-1.5, with tiny pulsating green dot).\n   - Three stacked horizontal gauge rows (sparse native macOS Activity Monitor style, distinct from home circular gauges):\n     * Row 1 (Processor):\n       - Label: \"处理器\" (text-sm font-medium text-white/80)\n       - Detail: \"31% 用户 · 12% 系统\" (text-xs text-white/50 font-mono)\n       - Tabular percentage: \"43%\" (text-base font-semibold text-white font-mono)\n       - Horizontal progress meter: sleek, modern progress bar track (`h-2 rounded-full bg-white/10 overflow-hidden`), filled to 43% with vibrant cyan/blue accent gradient (`bg-gradient-to-r from-blue-500 to-cyan-400` or `#0e84ff`).\n     * Row 2 (Memory):\n       - Label: \"内存\" (text-sm font-medium text-white/80)\n       - Detail: \"21.8 GB / 32 GB\" (text-xs text-white/50 font-mono)\n       - Tabular percentage: \"68%\" (text-base font-semibold text-white font-mono)\n       - Horizontal progress meter: sleek progress bar filled to 68% with vibrant purple/indigo accent gradient (`bg-gradient-to-r from-purple-500 to-indigo-400`).\n     * Row 3 (Disk):\n       - Label: \"磁盘\" (text-sm font-medium text-white/80)\n       - Detail: \"230 GB 可用 / 1 TB 总量\" (text-xs text-white/50 font-mono)\n       - Tabular percentage: \"77% 已用\" (text-base font-semibold text-white font-mono)\n       - Horizontal progress meter: sleek progress bar filled to 77% with vibrant amber/orange accent gradient (`bg-gradient-to-r from-amber-500 to-orange-400`).\n   - Bottom sub-bar / footer inside or just below island:\n     * Subtle native shortcut hint: \"openNook Native Island · 按下 ⌥ + 空格 切换常驻收起状态\" in muted text centered below or at bottom.\n4. Typography & Aesthetics:\n   - Deep obsidian theme (Obsidian Pulse), Inter / SF Pro system font styling, crisp SF-like icon SVGs, high contrast clean gauges, ultra-refined borders (`border-white/10` and subtle inner rim highlights).\n   - Desktop presentation background is clean, quiet, and atmospheric.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/7629676853865999007/files/f3ddcb48b1924ecfb547a246091e9c6f:download",
+              "name": "projects/7629676853865999007/files/f3ddcb48b1924ecfb547a246091e9c6f"
+            },
+            "theme": {},
+            "title": "08 系统 · 状态监控",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "已严格按照需求与项目设计系统（Obsidian Pulse）重建 openNook 桌面原生刘海岛展开态监控界面：**「08 系统 · 状态监控」**。\n\n### 设计与排版实现细节：\n1. **macOS 沉浸式桌面与刘海集成**：\n   - 采用标准 1440×900 桌面画布，顶部带有原生 macOS 菜单栏（openNook 品牌、状态指示器及时间显示）。\n   - 顶部中央刘海灵动岛以平顶贴边、底部大圆角（rounded-b-3xl）与微质感暗黑毛玻璃边框呈现，居中预留了摄像头硬件避让区域与指示灯。\n2. **灵动岛头部导航与控制栏**：\n   - 左侧为小巧的原生切换标签组（包含首页、监控等图标）；\n   - 右侧标识当前模块名称「系统 · 状态监控」及快捷设置齿轮。\n3. **系统状态核心监控面板**：\n   - 顶部主标题「系统状态」并列展示「每 5 秒更新」动态状态标签与芯片规格标识（Apple M3 Max）。\n   - **三大横向层叠监控条**（区分于首页环形仪表，采用类似原生监控器的条状数据架构）：\n     - **处理器**：43% 负载（明亮科技青蓝渐变条），细分「31% 用户 · 12% 系统」；\n     - **内存**：68% 压力（霓虹紫罗兰渐变条），指标「21.8 GB / 32 GB」；\n     - **磁盘**：77% 已用（琥珀暖橙渐变条），指标「230 GB 可用 / 1 TB 总量」。\n   - 底部提供紧凑的运行时长、温度、风扇转速信息以及活动监视器快速入口，并在外部配有 `⌥ + 空格` 快捷键呼出说明。"
+    },
+    {
+      "suggestion": "添加温度与网络速率实时折线图展开项"
+    },
+    {
+      "suggestion": "调整各硬件监控条的报警色彩阈值"
+    },
+    {
+      "suggestion": "添加快捷释放内存或终止高占用进程功能"
+    }
+  ],
+  "projectId": "7629676853865999007",
+  "sessionId": "8585513353935468782"
+}

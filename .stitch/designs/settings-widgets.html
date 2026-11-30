@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Public+Sans:wght@500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Public+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary-fixed":"#d6e3ff","surface-container":"#1c2027","primary-container":"#3e90ff","tertiary":"#ffb691","secondary-container":"#264777","on-secondary-container":"#97b6ed","on-background":"#e0e2ec","on-tertiary-container":"#4a1b00","surface-container-low":"#181c23","on-surface-variant":"#c1c6d6","tertiary-fixed-dim":"#ffb691","inverse-on-surface":"#2d3038","inverse-surface":"#e0e2ec","error-container":"#93000a","primary-fixed-dim":"#aac7ff","secondary-fixed-dim":"#a9c8ff","on-error":"#690005","on-primary-fixed":"#001b3e","on-surface":"#e0e2ec","primary":"#aac7ff","on-primary":"#002f64","on-tertiary":"#552000","on-error-container":"#ffdad6","secondary-fixed":"#d6e3ff","outline":"#8b91a0","tertiary-container":"#eb6a12","surface-variant":"#31353d","surface-dim":"#10131a","on-secondary-fixed":"#001b3d","on-tertiary-fixed":"#341100","surface-container-highest":"#31353d","on-secondary":"#07305f","on-primary-container":"#002958","error":"#ffb4ab","background":"#10131a","outline-variant":"#414754","surface":"#10131a","secondary":"#a9c8ff","surface-bright":"#363941","surface-container-high":"#272a32","surface-tint":"#aac7ff","inverse-primary":"#005db8","on-tertiary-fixed-variant":"#793100","surface-container-lowest":"#0b0e15","on-secondary-fixed-variant":"#264777","on-primary-fixed-variant":"#00458d","tertiary-fixed":"#ffdbcb"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","margin":"1.5rem","space-md":"1rem","gutter":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","space-xl":"2rem"},"fontFamily":{"body-lg":["Inter"],"body-md":["Inter"],"label-md":["Public Sans"],"headline-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Public Sans"],"label-lg":["Public Sans"],"headline-lg-mobile":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"]},"fontSize":{"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-[190px] bg-surface-container-low z-40 flex flex-col pt-14 pb-space-lg"><div class="px-space-md mb-space-md font-headline-sm text-headline-sm text-on-surface">openNook</div><nav class="flex-1 px-space-sm flex flex-col gap-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-label-lg rounded-lg"><a aria-current="page" class="flex items-center px-space-sm py-space-sm transition-colors bg-primary-container text-on-primary-container font-label-lg rounded-lg" data-path="小组件" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">widgets</span><span class="font-label-lg text-label-lg">小组件</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="通用" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">tune</span><span class="font-label-lg text-label-lg">通用</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="外观" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">palette</span><span class="font-label-lg text-label-lg">外观</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="系统状态" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">monitoring</span><span class="font-label-lg text-label-lg">系统状态</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="笔记与剪贴板" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">content_paste</span><span class="font-label-lg text-label-lg">笔记与剪贴板</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="常用应用" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">apps</span><span class="font-label-lg text-label-lg">常用应用</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="权限" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">verified_user</span><span class="font-label-lg text-label-lg">权限</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="模块管理" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">extension</span><span class="font-label-lg text-label-lg">模块管理</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="自定义" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">handyman</span><span class="font-label-lg text-label-lg">自定义</span></a><a class="flex items-center px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="关于" href="#"><span class="material-symbols-outlined mr-space-sm text-[18px]">info</span><span class="font-label-lg text-label-lg">关于</span></a></nav></aside><header class="fixed top-0 left-0 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-md"><div class="flex items-center gap-space-sm"><span class="w-3 h-3 rounded-full bg-error-container inline-block"></span><span class="w-3 h-3 rounded-full bg-tertiary-container inline-block"></span><span class="w-3 h-3 rounded-full bg-primary-container inline-block"></span></div><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><div class="pl-[190px]"><main class="relative pt-14 bg-surface w-full px-8"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">小组件</h2>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-high font-label-sm text-label-sm text-primary">Dynamic Island</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">管理灵动岛小组件、切换皮肤样式并实时预览状态</p>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-lowest rounded-full px-space-lg py-space-sm shadow-xl self-start lg:self-auto">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">灵动岛实时预览</span>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-low rounded-full px-space-md py-space-xs">
+<span class="font-label-md text-label-md text-on-surface">16:<span class="text-tertiary">09</span></span>
+<span class="font-label-sm text-label-sm text-primary-container">CPU 93%</span>
+<span class="font-label-sm text-label-sm text-tertiary">↓1420K</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-space-sm bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">当前已启用</span>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container-high font-label-sm text-label-sm text-primary" id="active-count-badge">6</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">点击 × 可从灵动岛移除</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm" id="active-tags-container">
+<div class="flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]" data-widget-tag="codex">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md">Codex · 极简进度</span>
+<button aria-label="移除 Codex" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" onclick="removeWidgetTag('codex')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]" data-widget-tag="map">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md">MAP · 调度监控</span>
+<button aria-label="移除 MAP" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" onclick="removeWidgetTag('map')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]" data-widget-tag="clock">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md">时钟/天气 · 极简光感</span>
+<button aria-label="移除 时钟/天气" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" onclick="removeWidgetTag('clock')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]" data-widget-tag="telemetry">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md">系统遥测 · 四环监控</span>
+<button aria-label="移除 系统遥测" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" onclick="removeWidgetTag('telemetry')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]" data-widget-tag="battery">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md">电池 · 能量条</span>
+<button aria-label="移除 电池" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" onclick="removeWidgetTag('battery')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]" data-widget-tag="network">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span class="font-label-md text-label-md">网络 · 霓虹紫</span>
+<button aria-label="移除 网络" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" onclick="removeWidgetTag('network')" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+</section>
+<section class="flex flex-wrap items-center gap-space-sm" id="category-filters">
+<button class="px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg transition-colors" data-filter="all" onclick="filterWidgets('all', this)" type="button">全部小组件</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-lg text-label-lg transition-colors" data-filter="music" onclick="filterWidgets('music', this)" type="button">音乐 (汽水音乐)</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-lg text-label-lg transition-colors" data-filter="notes-ai" onclick="filterWidgets('notes-ai', this)" type="button">笔记与 AI</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-lg text-label-lg transition-colors" data-filter="clock-weather" onclick="filterWidgets('clock-weather', this)" type="button">时钟与天气</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-lg text-label-lg transition-colors" data-filter="system" onclick="filterWidgets('system', this)" type="button">系统状态与电量</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-lg text-label-lg transition-colors" data-filter="apps" onclick="filterWidgets('apps', this)" type="button">常用应用</button>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md" id="widget-catalog-grid">
+<article class="flex flex-col justify-between gap-space-md bg-surface-container rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full" data-category="notes-ai" data-widget-card="codex">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">code_blocks</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">Codex</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI 配额与模型状态</span>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-primary">GPT-6.2 Sol</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">今日剩余配额</span>
+<span class="font-label-lg text-label-lg text-primary-container">37%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-[37%] transition-all duration-500"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<select aria-label="Codex 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="极简进度">皮肤：极简进度</option>
+<option value="数据胶囊">皮肤：数据胶囊</option>
+<option value="暗夜卡片">皮肤：暗夜卡片</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" data-added="true" onclick="toggleWidgetState('codex', this)" type="button">已添加 · 移除</button>
+</div>
+</article>
+<article class="flex flex-col justify-between gap-space-md bg-surface-container rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full" data-category="notes-ai" data-widget-card="map">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">MAP</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">多模型调度监控</span>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-tertiary">运行中</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">GPT 6.1 Sol</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">正常 · 18ms</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface">Gemini 3.8 Flash High</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">高负载</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<select aria-label="MAP 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="调度监控">皮肤：调度监控</option>
+<option value="紧凑状态">皮肤：紧凑状态</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" data-added="true" onclick="toggleWidgetState('map', this)" type="button">已添加 · 移除</button>
+</div>
+</article>
+<article class="flex flex-col justify-between gap-space-md bg-surface-container rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full" data-category="music" data-widget-card="music">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">汽水音乐</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">实时歌词与播放控制</span>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant">未添加</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-space-md">
+<img class="w-12 h-12 rounded-lg object-cover shrink-0" data-alt="Minimalist nocturnal album cover art featuring a glowing starry night sky over a silhouette mountain ridge, deep obsidian blue and warm amber starlight accents, sleek modern indie rock aesthetic, high contrast dark mode" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBALSbeN3hiaWnFP3McZVkCmAub9P2lUx6acrFRw5hGJiDtg7QOnTXXc5GS59u3ctOICwUuratsJNGcHrEfdbD9MRuqAjl_8_PIxpqCMSlj-HZtIhSN21mzWTMNT_TN0zbg5R_lFyHwDxQ0Q6TraQjs7xN3zRDTzl1v-lJTshjZSCBacFCKdlEOdqlvM9ZQy7ayZac7GSJj4RUVpW34gD1BASRSIUN-OuDp97VSTjSFl8znHNXLUM4b3iif_88CHw"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface truncate">夜空中最亮的星</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">逃跑计划</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface">
+<button aria-label="播放" class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button aria-label="下一首" class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">skip_next</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<select aria-label="汽水音乐 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="黑胶唱片">皮肤：黑胶唱片</option>
+<option value="极简歌词">皮肤：极简歌词</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-90 font-label-md text-label-md transition-opacity" data-added="false" onclick="toggleWidgetState('music', this)" type="button">添加到灵动岛</button>
+</div>
+</article>
+<article class="flex flex-col justify-between gap-space-md bg-surface-container rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full" data-category="clock-weather" data-widget-card="clock">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">partly_cloudy_day</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">时钟/天气</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">时间与实时气象</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex items-center justify-between">
+<div class="font-headline-lg text-headline-lg text-on-surface tracking-tight">16:<span class="text-tertiary">09</span></div>
+<div class="flex flex-col items-end">
+<span class="font-label-md text-label-md text-on-surface">多云</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">▼2° ▲12°</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<select aria-label="时钟/天气 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="极简光感">皮肤：极简光感</option>
+<option value="经典数字">皮肤：经典数字</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" data-added="true" onclick="toggleWidgetState('clock', this)" type="button">已添加 · 移除</button>
+</div>
+</article>
+<article class="flex flex-col justify-between gap-space-md bg-surface-container rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full" data-category="system" data-widget-card="battery">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">电池</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">MacBook Pro 电源状态</span>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-primary-container">100%</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">已充满 · 电源适配器</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container">bolt</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container w-full"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<select aria-label="电池 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="能量条">皮肤：能量条</option>
+<option value="百分比环">皮肤：百分比环</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" data-added="true" onclick="toggleWidgetState('battery', this)" type="button">已添加 · 移除</button>
+</div>
+</article>
+<article class="flex flex-col justify-between gap-space-md bg-gradient-to-br from-secondary-container/40 via-surface-container to-tertiary-container/20 rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full" data-category="system" data-widget-card="network">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">网络</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">上下行吞吐量监控</span>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest font-label-sm text-label-sm text-tertiary">68%</span>
+</div>
+<div class="bg-surface-container-lowest/90 rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container w-[68%]"></div>
+</div>
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface">
+<span class="text-primary">↓1420 KB/s</span>
+<span class="text-tertiary">↑4600 KB/s</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<select aria-label="网络 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="霓虹紫">皮肤：霓虹紫</option>
+<option value="极简速率">皮肤：极简速率</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" data-added="true" onclick="toggleWidgetState('network', this)" type="button">已添加 · 移除</button>
+</div>
+</article>
+<article class="flex flex-col justify-between gap-space-md bg-surface-container rounded-xl p-space-md shadow-md hover:bg-surface-container-high transition-colors w-full md:col-span-2 lg:col-span-3" data-category="system" data-widget-card="telemetry">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">monitoring</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-label-lg text-label-lg text-on-surface">系统遥测</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CPU、GPU、内存与存储四环实时监控</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md flex-1 max-w-2xl">
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-space-sm">
+<svg class="w-10 h-10 -rotate-90 text-primary-container shrink-0" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-opacity="0.2" stroke-width="3.5"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="6" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">CPU</span>
+<span class="font-label-lg text-label-lg text-on-surface">93%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-space-sm">
+<svg class="w-10 h-10 -rotate-90 text-secondary shrink-0" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-opacity="0.2" stroke-width="3.5"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="46" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">GPU</span>
+<span class="font-label-lg text-label-lg text-on-surface">47%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-space-sm">
+<svg class="w-10 h-10 -rotate-90 text-tertiary shrink-0" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-opacity="0.2" stroke-width="3.5"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="5" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">内存</span>
+<span class="font-label-lg text-label-lg text-on-surface">94%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex items-center gap-space-sm">
+<svg class="w-10 h-10 -rotate-90 text-primary shrink-0" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-opacity="0.2" stroke-width="3.5"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="20" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">存储</span>
+<span class="font-label-lg text-label-lg text-on-surface">77%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<select aria-label="系统遥测 皮肤" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-space-sm py-space-xs focus:outline-none">
+<option value="四环监控">皮肤：四环监控</option>
+<option value="双列仪表">皮肤：双列仪表</option>
+</select>
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" data-added="true" onclick="toggleWidgetState('telemetry', this)" type="button">已添加 · 移除</button>
+</div>
+</div>
+</article>
+</section>
+</div>
+<script>
+  function updateActiveCount() {
+    const container = document.getElementById('active-tags-container');
+    const badge = document.getElementById('active-count-badge');
+    if (container && badge) {
+      badge.textContent = container.children.length;
+    }
+  }
+
+  function removeWidgetTag(id) {
+    const tag = document.querySelector(`[data-widget-tag="${id}"]`);
+    if (tag) {
+      tag.remove();
+      updateActiveCount();
+    }
+    const cardBtn = document.querySelector(`[data-widget-card="${id}"] button[data-added]`);
+    if (cardBtn) {
+      cardBtn.setAttribute('data-added', 'false');
+      cardBtn.textContent = '添加到灵动岛';
+      cardBtn.className = 'px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container hover:opacity-90 font-label-md text-label-md transition-opacity';
+    }
+  }
+
+  function toggleWidgetState(id, btn) {
+    const isAdded = btn.getAttribute('data-added') === 'true';
+    if (isAdded) {
+      removeWidgetTag(id);
+    } else {
+      btn.setAttribute('data-added', 'true');
+      btn.textContent = '已添加 · 移除';
+      btn.className = 'px-space-md py-space-xs rounded-lg bg-surface-container-highest text-on-surface hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors';
+      const container = document.getElementById('active-tags-container');
+      if (container && !document.querySelector(`[data-widget-tag="${id}"]`)) {
+        const title = document.querySelector(`[data-widget-card="${id}"] h3`)?.textContent || id;
+        const tag = document.createElement('div');
+        tag.setAttribute('data-widget-tag', id);
+        tag.className = 'flex items-center gap-space-sm bg-surface-container-high text-on-surface rounded-full px-space-md py-space-xs shadow-sm transition-transform hover:scale-[1.02]';
+        tag.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span><span class="font-label-md text-label-md">${title} · 默认</span><button type="button" onclick="removeWidgetTag('${id}')" class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">close</span></button>`;
+        container.appendChild(tag);
+        updateActiveCount();
+      }
+    }
+  }
+
+  function filterWidgets(category, btn) {
+    const filterButtons = document.querySelectorAll('#category-filters button');
+    filterButtons.forEach(b => {
+      b.className = 'px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-lg text-label-lg transition-colors';
+    });
+    btn.className = 'px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg transition-colors';
+
+    const cards = document.querySelectorAll('#widget-catalog-grid article');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-category') === category) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script></main></div></body></html>

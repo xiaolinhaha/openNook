@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Public+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-lowest":"#0b0e15","primary-container":"#3e90ff","outline-variant":"#414754","inverse-surface":"#e0e2ec","surface-bright":"#363941","inverse-on-surface":"#2d3038","on-primary":"#002f64","on-surface":"#e0e2ec","on-primary-container":"#002958","on-tertiary-fixed":"#341100","on-secondary-fixed-variant":"#264777","on-secondary-fixed":"#001b3d","surface-variant":"#31353d","surface-container-low":"#181c23","on-secondary-container":"#97b6ed","secondary":"#a9c8ff","on-tertiary":"#552000","tertiary-fixed":"#ffdbcb","secondary-container":"#264777","on-error":"#690005","background":"#10131a","on-primary-fixed-variant":"#00458d","surface-container":"#1c2027","on-error-container":"#ffdad6","surface-dim":"#10131a","primary-fixed-dim":"#aac7ff","surface-container-highest":"#31353d","error-container":"#93000a","inverse-primary":"#005db8","primary-fixed":"#d6e3ff","on-tertiary-container":"#4a1b00","on-secondary":"#07305f","on-tertiary-fixed-variant":"#793100","error":"#ffb4ab","tertiary":"#ffb691","surface":"#10131a","on-background":"#e0e2ec","secondary-fixed":"#d6e3ff","secondary-fixed-dim":"#a9c8ff","outline":"#8b91a0","surface-tint":"#aac7ff","on-surface-variant":"#c1c6d6","tertiary-container":"#eb6a12","surface-container-high":"#272a32","primary":"#aac7ff","tertiary-fixed-dim":"#ffb691","on-primary-fixed":"#001b3e"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-md":"1rem","space-sm":"0.5rem",gutter:"1rem","space-xs":"0.25rem","space-lg":"1.5rem",margin:"1.5rem","space-xl":"2rem"},fontFamily:{"label-lg":["Public Sans"],"body-sm":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"label-md":["Public Sans"],"headline-sm":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"headline-md":["Inter"],"label-sm":["Public Sans"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.03em",fontWeight:"500"}]}}}};</script></head><body class="bg-surface text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-container"><main class="relative w-full min-h-screen bg-surface-container-lowest overflow-hidden flex flex-col items-center justify-start"><div class="flex flex-col w-full items-center justify-start select-none">
+<!-- macOS Top Flush Notch Island Surface (Width ~1180px, Flush to Top y=0, Rounded-b-[32px]) -->
+<div class="relative w-full max-w-[1180px] bg-surface-container-low/95 backdrop-blur-2xl rounded-b-[32px] shadow-2xl overflow-hidden p-6 pt-3 flex flex-col gap-5">
+<!-- Top Ambient Glow Aura inside notch enclosure -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-96 h-20 bg-primary-container/10 blur-3xl pointer-events-none rounded-full"></div>
+<!-- HEADER BAR WITH MAC NOTCH PROFILE -->
+<header class="relative w-full flex items-center justify-between z-10">
+<!-- Left: Navigation Tab Pills -->
+<nav class="flex items-center gap-1.5 bg-surface-container-lowest/80 p-1 rounded-xl shadow-inner">
+<button class="flex items-center justify-center w-8 h-8 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-all" title="Dashboard" type="button">
+<span class="material-symbols-outlined text-[18px]">home</span>
+</button>
+<button class="flex items-center justify-center w-8 h-8 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-all" title="Apps" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="flex items-center justify-center w-8 h-8 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-all" title="Archive / Stash" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+</button>
+<div class="w-px h-4 bg-surface-variant mx-1"></div>
+<!-- Active ISS Station Pill -->
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-container/20 text-secondary hover:bg-primary-container/30 transition-all" type="button">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="material-symbols-outlined text-[17px] text-primary" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+<span class="font-label-md text-label-md text-on-surface tracking-wide">国际空间站 · ISS</span>
+</button>
+</nav>
+<!-- Center: Simulated Physical MacBook Notch Gap -->
+<div class="absolute left-1/2 -translate-x-1/2 -top-3 w-52 h-8 bg-surface-container-lowest rounded-b-2xl flex items-center justify-center px-4 shadow-md">
+<div class="flex items-center gap-4">
+<!-- Ambient Light / TrueTone Sensor -->
+<span class="w-1.5 h-1.5 rounded-full bg-surface-variant"></span>
+<!-- Camera Aperture lens -->
+<div class="w-3.5 h-3.5 rounded-full bg-[#05070a] ring-2 ring-surface-variant/40 flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/30"></span>
+</div>
+<!-- Status Indicator LED (Micro dot) -->
+<span class="w-1.5 h-1.5 rounded-full bg-[#30d158] shadow-[0_0_6px_#30d158]"></span>
+</div>
+</div>
+<!-- Right: Sub-Header Section & Actions -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-lowest/60 px-3 py-1.5 rounded-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">ORBIT #14881</span>
+<span class="text-surface-variant">•</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+            12 国际空间站
+          </span>
+</div>
+<button class="w-8 h-8 rounded-xl bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:bg-surface-container flex items-center justify-center transition-all" title="设置" type="button">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</header>
+<!-- BODY: PANORAMIC DOT-MATRIX WORLD MAP MODULE -->
+<div class="relative w-full h-[360px] bg-surface-container-lowest rounded-2xl overflow-hidden shadow-inner flex flex-col justify-between">
+<!-- Vector World Map Matrix Canvas with Terminator & Orbit Paths -->
+<svg class="absolute inset-0 w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 1132 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- Dot Grid Definition -->
+<pattern height="12" id="dot-matrix" patternunits="userSpaceOnUse" width="12">
+<circle cx="2" cy="2" fill="#414754" fill-opacity="0.25" r="1.15"></circle>
+</pattern>
+<!-- Daylight Hemisphere Linear Gradient mask -->
+<lineargradient id="terminatorGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#3e90ff" stop-opacity="0.12"></stop>
+<stop offset="42%" stop-color="#3e90ff" stop-opacity="0.04"></stop>
+<stop offset="68%" stop-color="#0b0e15" stop-opacity="0.75"></stop>
+<stop offset="100%" stop-color="#0b0e15" stop-opacity="0.92"></stop>
+</lineargradient>
+<!-- Orbit Curve Gradient -->
+<lineargradient id="orbitGlowGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3e90ff" stop-opacity="0.15"></stop>
+<stop offset="45%" stop-color="#3e90ff" stop-opacity="0.95"></stop>
+<stop offset="70%" stop-color="#aac7ff" stop-opacity="0.9"></stop>
+<stop offset="100%" stop-color="#3e90ff" stop-opacity="0.2"></stop>
+</lineargradient>
+<!-- ISS Pulse Halo Filter -->
+<filter height="200%" id="cyanGlow" width="200%" x="-50%" y="-50%">
+<fegaussianblur in="SourceGraphic" result="blur" stddeviation="4"></fegaussianblur>
+<femerge>
+<femergenode in="blur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Base Matrix Grid Covering Canvas -->
+<rect fill="url(#dot-matrix)" height="360" width="1132"></rect>
+<!-- High-Density Continents Silhouette Layer -->
+<!-- North America -->
+<path d="M120 70 C160 55 220 50 270 70 C310 90 320 140 280 180 C260 200 240 215 225 240 C210 220 185 190 160 180 C130 170 110 130 100 110 Z" fill="#414754" fill-opacity="0.45"></path>
+<!-- Greenland -->
+<path d="M340 45 C380 40 400 55 390 75 C370 90 330 85 340 45 Z" fill="#414754" fill-opacity="0.38"></path>
+<!-- South America -->
+<path d="M255 210 C290 220 320 250 315 295 C310 325 285 350 260 350 C245 320 235 270 240 240 Z" fill="#414754" fill-opacity="0.45"></path>
+<!-- Europe -->
+<path d="M510 65 C550 55 580 70 590 105 C570 120 535 130 505 110 C490 95 495 75 510 65 Z" fill="#414754" fill-opacity="0.48"></path>
+<!-- Africa -->
+<path d="M500 135 C550 130 590 150 610 200 C600 260 570 295 535 305 C510 280 480 220 485 170 Z" fill="#414754" fill-opacity="0.42"></path>
+<!-- Asia / Eurasia -->
+<path d="M605 60 C700 50 820 65 890 110 C860 145 810 160 760 175 C720 190 690 175 660 150 C625 125 595 110 605 60 Z" fill="#414754" fill-opacity="0.5"></path>
+<!-- East Asia Coastline / Japan Arc -->
+<path d="M790 135 C830 140 850 170 825 200 C800 210 780 185 790 135 Z" fill="#414754" fill-opacity="0.48"></path>
+<!-- Australia -->
+<path d="M840 245 C895 240 930 260 925 300 C890 325 845 315 825 285 Z" fill="#414754" fill-opacity="0.45"></path>
+<!-- High-Density Matrix Dots on Continents -->
+<g fill="#a9c8ff" fill-opacity="0.25">
+<!-- Asia & Pacific Matrix Accents -->
+<circle cx="780" cy="120" r="1.5"></circle><circle cx="792" cy="120" r="1.5"></circle><circle cx="804" cy="120" r="1.5"></circle><circle cx="816" cy="120" r="1.5"></circle>
+<circle cx="768" cy="132" r="1.5"></circle><circle cx="780" cy="132" r="1.5"></circle><circle cx="792" cy="132" r="1.5"></circle><circle cx="804" cy="132" r="1.5"></circle><circle cx="816" cy="132" r="1.5"></circle><circle cx="828" cy="132" r="1.5"></circle>
+<circle cx="756" cy="144" r="1.5"></circle><circle cx="768" cy="144" r="1.5"></circle><circle cx="780" cy="144" r="1.5"></circle><circle cx="792" cy="144" r="1.5"></circle><circle cx="804" cy="144" r="1.5"></circle><circle cx="816" cy="144" r="1.5"></circle><circle cx="828" cy="144" r="1.5"></circle>
+<circle cx="744" cy="156" r="1.5"></circle><circle cx="756" cy="156" r="1.5"></circle><circle cx="768" cy="156" r="1.5"></circle><circle cx="780" cy="156" r="1.5"></circle><circle cx="792" cy="156" r="1.5"></circle><circle cx="804" cy="156" r="1.5"></circle>
+<circle cx="732" cy="168" r="1.5"></circle><circle cx="744" cy="168" r="1.5"></circle><circle cx="756" cy="168" r="1.5"></circle><circle cx="768" cy="168" r="1.5"></circle><circle cx="780" cy="168" r="1.5"></circle>
+<!-- Europe / Africa Accent Dots -->
+<circle cx="530" cy="90" r="1.5"></circle><circle cx="542" cy="90" r="1.5"></circle><circle cx="554" cy="90" r="1.5"></circle>
+<circle cx="518" cy="150" r="1.5"></circle><circle cx="530" cy="150" r="1.5"></circle><circle cx="542" cy="150" r="1.5"></circle><circle cx="554" cy="150" r="1.5"></circle>
+<circle cx="530" cy="220" r="1.5"></circle><circle cx="542" cy="220" r="1.5"></circle><circle cx="554" cy="220" r="1.5"></circle><circle cx="566" cy="220" r="1.5"></circle>
+</g>
+<!-- Day/Night Terminator (Curved Shadow Realm) -->
+<path d="M0 0 H450 C410 90 440 180 500 240 C570 310 680 340 760 360 H0 Z" fill="url(#terminatorGlow)"></path>
+<path d="M450 0 C410 90 440 180 500 240 C570 310 680 340 760 360" stroke="#aac7ff" stroke-dasharray="4 4" stroke-opacity="0.25" stroke-width="1.2"></path>
+<!-- Sinusoidal ISS Ground Track (Orbital Path) -->
+<!-- Historical/Upcoming Orbital Ground Path 1 -->
+<path d="M -40 260 Q 180 30 430 180 T 890 220 Q 1020 90 1170 140" fill="none" opacity="0.45" stroke="#264777" stroke-dasharray="3 5" stroke-width="1.5"></path>
+<!-- Active ISS Ground Track Sine Wave (Glowing Accent) -->
+<path d="M 0 190 Q 230 40 490 200 T 960 210 Q 1060 90 1150 120" fill="none" filter="url(#cyanGlow)" id="orbitPath" stroke="url(#orbitGlowGrad)" stroke-dasharray="6 4" stroke-width="2.5"></path>
+<!-- User Location Marker (YOU) -> approx East Coast / Shanghai (coord 31°N, 121°E -> SVG X:782, Y:152) -->
+<g transform="translate(780, 154)">
+<circle cx="0" cy="0" fill="#eb6a12" fill-opacity="0.15" r="8"></circle>
+<circle cx="0" cy="0" fill="none" r="4.5" stroke="#eb6a12" stroke-dasharray="2 2" stroke-width="1.2"></circle>
+<circle cx="0" cy="0" fill="#eb6a12" r="2.2"></circle>
+</g>
+<!-- ISS Live Position Marker at 31.2° N, 125.6° E (SVG X:814, Y:142) -->
+<g transform="translate(814, 142)">
+<!-- Pulsing Rings -->
+<circle class="animate-ping" cx="0" cy="0" fill="#3e90ff" fill-opacity="0.12" r="20" style="animation-duration: 3s;"></circle>
+<circle cx="0" cy="0" fill="none" r="13" stroke="#3e90ff" stroke-opacity="0.4" stroke-width="1.5"></circle>
+<circle cx="0" cy="0" fill="#3e90ff" fill-opacity="0.75" r="6"></circle>
+<circle cx="0" cy="0" fill="#ffffff" r="2.5"></circle>
+<!-- Distance range radius linking to User -->
+<line stroke="#eb6a12" stroke-dasharray="2 3" stroke-opacity="0.6" stroke-width="1" x1="-34" x2="0" y1="12" y2="0"></line>
+</g>
+</svg>
+<!-- OVERLAY ELEMENTS (HTML on Map) -->
+<!-- Top Map Overlay Badges -->
+<div class="relative z-10 flex items-center justify-between p-4 pointer-events-none">
+<!-- Coordinate & Telemetry Status Pill -->
+<div class="flex items-center gap-2 bg-surface-container-lowest/80 backdrop-blur-md px-3 py-1.5 rounded-lg border-0 shadow-sm pointer-events-auto">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">地面投影轨迹 (Ground Track)</span>
+<span class="text-outline text-[11px] font-mono">INC 51.64°</span>
+</div>
+<!-- Next Pass Countdown Badge -->
+<div class="flex items-center gap-2 bg-surface-container-lowest/80 backdrop-blur-md px-3 py-1.5 rounded-lg border-0 shadow-sm pointer-events-auto">
+<span class="material-symbols-outlined text-tertiary text-[15px]">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">本地下次过境: <span class="text-tertiary font-semibold">~48 分钟后</span></span>
+</div>
+</div>
+<!-- Live Floating Target Pill for ISS Station -->
+<div class="absolute left-[72%] top-[24%] z-20 flex flex-col items-start gap-1 pointer-events-auto group">
+<div class="flex items-center gap-2 px-2.5 py-1 bg-surface-container-high/90 backdrop-blur-md rounded-lg shadow-xl cursor-default transition-transform transform hover:scale-105">
+<span class="material-symbols-outlined text-primary text-[15px]">satellite_alt</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface tracking-tight">ISS (Zarya)</span>
+<span class="text-outline text-[11px] font-mono">31.2° N, 125.6° E</span>
+</div>
+</div>
+<!-- Local Location Tag Pill -->
+<div class="absolute left-[66%] top-[45%] z-10 pointer-events-auto">
+<div class="flex items-center gap-1.5 px-2 py-0.5 bg-surface-container-low/85 backdrop-blur-md rounded shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">YOU (本地位置)</span>
+</div>
+</div>
+<!-- Bottom Map Overlay Controls & Legend -->
+<div class="relative z-10 flex items-center justify-between p-4 pointer-events-none">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-lowest/80 backdrop-blur-md px-2.5 py-1 rounded text-outline font-label-sm text-label-sm">
+<span class="w-3 h-0.5 bg-primary-container inline-block"></span>
+<span>当前轨道周期</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/80 backdrop-blur-md px-2.5 py-1 rounded text-outline font-label-sm text-label-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#181c23] border border-outline-variant/40 inline-block"></span>
+<span>夜半球区域 (Shadow)</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md p-1 rounded-lg pointer-events-auto">
+<button class="px-2.5 py-1 rounded text-[11px] font-label-sm text-on-surface bg-surface-container hover:bg-surface-bright transition-all" type="button">2D 投影</button>
+<button class="px-2.5 py-1 rounded text-[11px] font-label-sm text-outline hover:text-on-surface transition-all" type="button">3D 视界</button>
+</div>
+</div>
+</div>
+<!-- METRICS ROW: DEDICATED 4-COLUMN TELEMETRY GRID -->
+<div class="w-full grid grid-cols-4 gap-4">
+<!-- Metric 1: OVER / 经纬度位置 -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-surface-container-high/80">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">OVER / 经纬度位置</span>
+<span class="material-symbols-outlined text-outline text-[16px]">explore</span>
+</div>
+<div class="my-2">
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight text-secondary">
+            31.2° N, 125.6° E
+          </div>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>东海海域 · 轨道倾角 51.6°</span>
+</div>
+</div>
+<!-- Metric 2: ALTITUDE / 轨道高度 -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-surface-container-high/80">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">ALTITUDE / 轨道高度</span>
+<span class="material-symbols-outlined text-outline text-[16px]">height</span>
+</div>
+<div class="my-2">
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight flex items-baseline gap-1">
+            420 <span class="font-body-md text-body-md text-outline font-normal">km</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>近地点 418 km · 远地点 422 km</span>
+</div>
+</div>
+<!-- Metric 3: SPEED / 地速 -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-surface-container-high/80">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">SPEED / 地速</span>
+<span class="material-symbols-outlined text-outline text-[16px]">speed</span>
+</div>
+<div class="my-2">
+<div class="font-headline-sm text-headline-sm text-[#30d158] font-semibold tracking-tight flex items-baseline gap-1">
+            27,580 <span class="font-body-md text-body-md text-outline font-normal">km/h</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+<span>7.66 km/s · 周期 92.8 min</span>
+</div>
+</div>
+<!-- Metric 4: FROM YOU / 视距 -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col justify-between transition-all hover:bg-surface-container-high/80">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">FROM YOU / 视距</span>
+<span class="material-symbols-outlined text-outline text-[16px]">radar</span>
+</div>
+<div class="my-2">
+<div class="font-headline-sm text-headline-sm text-tertiary font-semibold tracking-tight flex items-baseline gap-1">
+            1,230 <span class="font-body-md text-body-md text-outline font-normal">km</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>仰角 14.2° · 下次可见 21:44</span>
+</div>
+</div>
+</div>
+<!-- Live Telemetry Sub-ribbon Footer inside Island -->
+<footer class="w-full flex items-center justify-between pt-1 pb-1 px-1 text-outline font-body-sm text-body-sm">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+<span class="text-on-surface-variant">TLE 载入正常 (Ephemeris Epoch 24089.41)</span>
+</div>
+<span class="text-surface-variant">/</span>
+<span class="text-outline">载人组员: 7 名宇航员 (Expedition 71)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-mono text-outline">UTC 13:42:09</span>
+<span class="text-surface-variant">|</span>
+<button class="text-primary hover:text-on-surface flex items-center gap-1 text-[12px] font-label-md transition-colors" type="button">
+<span>空间站视景相机 (Live HD)</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</footer>
+</div>
+</div></main></body></html>
