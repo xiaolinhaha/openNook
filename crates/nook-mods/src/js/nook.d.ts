@@ -83,6 +83,27 @@ export function mapStatus(): {
   models: { family: "GPT" | "Gemini"; model: string; status: CodexPhase; at: number }[];
   completions: { id: string; at: number; model: string }[];
 } | null;
+export interface UsagePeriodSummary {
+  total: number;
+  input?: number;
+  output?: number;
+  cacheRead?: number;
+  requests?: number;
+  costUsd: number;
+  codex: number;
+  map: number;
+  antigravity: number;
+  topModels?: { model: string; source: string; total: number }[];
+}
+export function usageStats(): {
+  generation: number;
+  updatedAt: number;
+  today: UsagePeriodSummary;
+  week: UsagePeriodSummary;
+  month: UsagePeriodSummary;
+  codexQuota: { fiveHourRemainingPct: number | null; weeklyRemainingPct: number | null } | null;
+  antigravityPlan: { tierName: string; promptAvailable: number | null; flowAvailable: number | null; monthCostUsd: number } | null;
+} | null;
 /** Where the person is: the place they set in Settings › General › Location, else the Mac's
  *  location (reduced accuracy). null until it's found, `{ error }` when it can't be. The
  *  first read of the Mac's location asks the person for permission. */

@@ -19,6 +19,8 @@ mod services;
 mod settings;
 mod shader;
 mod theme;
+mod usage_dashboard;
+mod usage_stats;
 
 use island::{CANVAS_H, Island, Notch};
 use nook_mods::{Host, Mods, Output, Store};
@@ -110,6 +112,9 @@ impl Host for OverlayHost {
     fn wants(&self, topic: &str) {
         if matches!(topic, "agents" | "codexStatus") {
             services::start_agents(self.1.clone());
+        }
+        if topic == "usageStats" {
+            services::start_usage(self.1.clone());
         }
         if topic == "location" {
             if let Some(primary) = self.0.first() {
@@ -208,6 +213,28 @@ fn run() {
             });
         let (settings_app, settings_window) = app.window(window);
 
+        let usage_spec = AppSpec {
+            poll: Some(usage_dashboard::poll),
+            ..AppSpec::new(
+                "AI 使用量看板",
+                usage_dashboard::SIZE,
+                usage_dashboard::UsageDashboard::new,
+                usage_dashboard::view,
+            )
+        };
+        let usage_window = WindowSpec::new("usage-dashboard", usage_spec)
+            .chrome(rune::Chrome {
+                full_size_content: true,
+                traffic_lights: Some((18.0, 18.0)),
+                drag_regions: false,
+            })
+            .options(rune::WindowOptions {
+                visible: false,
+                min_size: Some((740.0, 520.0)),
+                ..Default::default()
+            });
+        let (usage_app, _usage_window) = app.window(usage_window);
+
         let mut overlays = Vec::with_capacity(MAX_DISPLAY_OVERLAYS);
         let primary_target = initial_targets.first().copied();
         overlays.push(spawn_island_overlay(
@@ -217,6 +244,7 @@ fn run() {
             launch_apps,
             true,
             &settings_app,
+            &usage_app,
         ));
         for slot_idx in 1..MAX_DISPLAY_OVERLAYS {
             let target = initial_targets.get(slot_idx).copied();
@@ -237,6 +265,7 @@ fn run() {
                 false,
                 false,
                 &settings_app,
+                &usage_app,
             ));
         }
 
@@ -290,6 +319,7 @@ fn spawn_island_overlay(
     fullscreen_apps: bool,
     prewarm: bool,
     settings_app: &rune::AppHandle<settings::Settings>,
+    usage_app: &rune::AppHandle<usage_dashboard::UsageDashboard>,
 ) -> OverlayHandle<Island> {
     let canvas = island
         .launcher_fullscreen
@@ -353,6 +383,7 @@ fn spawn_island_overlay(
         overlay.clone(),
     );
     let opener = settings_app.clone();
+    let usage_opener = usage_app.clone();
     overlay.update(move |s, _| {
         s.present_launcher = Some(Box::new(move |fullscreen, size| {
             presentation.set_placement(fullscreen.then_some(rune::OverlayPlacement::FullScreen));
@@ -374,6 +405,10 @@ fn spawn_island_overlay(
         s.open_settings = Some(Box::new(move || {
             opener.update(|s, _| s.refresh());
             opener.open();
+        }));
+        s.open_usage_dashboard = Some(Box::new(move || {
+            usage_opener.update(|s, _| s.refresh_from_service());
+            usage_opener.open();
         }));
         s.add_shelf_files = Some(Box::new(move || {
             let handle = shelf_handle.clone();
@@ -563,6 +598,7 @@ fn check(args: &[String]) -> i32 {
     store.publish("layout", raw);
     services::start(store.clone());
     services::start_agents(store.clone());
+    services::start_usage(store.clone());
     no_location(&store);
     let notch = Notch::detect(island::display_mode());
     store.publish("island", serde_json::json!({ "expanded": false, "selected": null, "active": null,

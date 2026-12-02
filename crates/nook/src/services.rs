@@ -14,6 +14,11 @@ use std::time::{Duration, SystemTime};
 static ISLAND_OVERLAYS: OnceLock<Mutex<Vec<OverlayHandle<crate::island::Island>>>> =
     OnceLock::new();
 static AGENTS_STARTED: OnceLock<()> = OnceLock::new();
+static USAGE_STARTED: OnceLock<()> = OnceLock::new();
+static USAGE_SNAPSHOT: OnceLock<Mutex<crate::usage_stats::UsageSnapshot>> = OnceLock::new();
+static USAGE_COLLECTOR: OnceLock<
+    Mutex<(crate::usage_stats::UsageCollector, Option<Arc<Store>>)>,
+> = OnceLock::new();
 
 pub fn attach_islands(overlays: Vec<OverlayHandle<crate::island::Island>>, store: Arc<Store>) {
     let slot = ISLAND_OVERLAYS.get_or_init(|| Mutex::new(Vec::new()));
@@ -151,6 +156,72 @@ pub fn start_agents(store: Arc<Store>) {
             let cadence = codex_started.map_or_else(nook_core::agents::poll_interval, |_| Duration::from_secs(2));
             std::thread::sleep(cadence);
         }
+    });
+}
+
+/// Starts background incremental collection for Codex, MAP, and Antigravity usage.
+pub fn start_usage(store: Arc<Store>) {
+    let collector = USAGE_COLLECTOR.get_or_init(|| {
+        Mutex::new((
+            crate::usage_stats::UsageCollector::new(
+                crate::usage_stats::CollectorPaths::default_system(),
+            ),
+            Some(store.clone()),
+        ))
+    });
+    if let Ok(mut guard) = collector.lock() && guard.1.is_none() {
+        guard.1 = Some(store.clone());
+    }
+    if USAGE_STARTED.set(()).is_err() {
+        return;
+    }
+    let snapshot_slot = USAGE_SNAPSHOT.get_or_init(Default::default);
+    spawn("nook-usage", move || loop {
+        let snap = {
+            let mut guard = collector.lock().unwrap();
+            let snap = guard.0.collect(false);
+            let summary = snap.to_summary_json(chrono::Local::now().date_naive());
+            if let Some(st) = &guard.1 {
+                st.publish("usageStats", summary);
+            }
+            snap
+        };
+        *snapshot_slot.lock().unwrap() = snap;
+        std::thread::sleep(Duration::from_secs(15));
+    });
+}
+
+/// Returns the latest collected usage snapshot without blocking on disk scans.
+pub fn latest_usage_snapshot() -> crate::usage_stats::UsageSnapshot {
+    let slot = USAGE_SNAPSHOT.get_or_init(Default::default);
+    let current = slot.lock().unwrap().clone();
+    if current.generation == 0 && USAGE_STARTED.get().is_none() {
+        refresh_usage_now();
+    }
+    current
+}
+
+/// Triggers an asynchronous usage refresh on a background worker thread.
+pub fn refresh_usage_now() {
+    let collector = USAGE_COLLECTOR.get_or_init(|| {
+        Mutex::new((
+            crate::usage_stats::UsageCollector::new(
+                crate::usage_stats::CollectorPaths::default_system(),
+            ),
+            None,
+        ))
+    });
+    let snapshot_slot = USAGE_SNAPSHOT.get_or_init(Default::default);
+    spawn("nook-usage-refresh", move || {
+        let Ok(mut guard) = collector.try_lock() else {
+            return;
+        };
+        let snap = guard.0.collect(true);
+        let summary = snap.to_summary_json(chrono::Local::now().date_naive());
+        if let Some(st) = &guard.1 {
+            st.publish("usageStats", summary);
+        }
+        *snapshot_slot.lock().unwrap() = snap;
     });
 }
 

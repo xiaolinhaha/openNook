@@ -1,0 +1,5 @@
+{
+  "title": "AI 用量",
+  "icon": "chart-column",
+  "description": "按天、周、月汇总 Codex、MAP 与 Antigravity 用量并打开详细看板。"
+}

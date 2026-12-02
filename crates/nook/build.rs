@@ -56,6 +56,7 @@ fn main() {
         let mut found = Vec::new();
         files(&root.join(dir), "", &mut found);
         for (name, path) in found {
+            println!("cargo:rerun-if-changed={path}");
             if let Some(stem) = name.strip_suffix(".svg") {
                 writeln!(icons, "    ({:?}, include_str!({:?})),", format!("{prefix}{stem}"), path).unwrap();
             }
@@ -68,6 +69,7 @@ fn main() {
     let mut found = Vec::new();
     files(&root.join("mods"), "", &mut found);
     for (name, path) in found {
+        println!("cargo:rerun-if-changed={path}");
         if name == "app-manager/probe" {
             continue;
         }

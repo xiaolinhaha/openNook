@@ -13,6 +13,8 @@ export const agents = () => read("agents") ?? [];
 export const codexStatus = () => read("codexStatus");
 /** Recent GPT and Gemini activity from the local MAP app. */
 export const mapStatus = () => read("mapStatus");
+/** Aggregated daily/weekly/monthly token usage summary across Codex, MAP, and Antigravity. */
+export const usageStats = () => read("usageStats");
 /** Running GUI apps: [{ bundleId, name, pid }]. */
 export const apps = () => read("apps") ?? [];
 /** Whether an app with this bundle id is running (e.g. "anomaly.hex"). */

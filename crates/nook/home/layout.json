@@ -18,6 +18,7 @@
     "dashboard",
     "app-launcher",
     "ai-workbench",
+    "ai-usage",
     "app-manager"
   ],
   "hidden": [

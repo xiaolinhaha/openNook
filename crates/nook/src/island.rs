@@ -222,6 +222,8 @@ pub struct Island {
     pub quit: bool,
     /// Opens the settings window (set once it exists).
     pub open_settings: Option<Box<dyn Fn()>>,
+    /// Opens the native AI usage dashboard window (set once it exists).
+    pub open_usage_dashboard: Option<Box<dyn Fn()>>,
     pub add_shelf_files: Option<Box<dyn Fn()>>,
     pub file_shelf: crate::file_shelf::Shelf,
     pub file_drop_destination: Option<usize>,
@@ -304,6 +306,7 @@ impl Island {
             notes: problem.into_iter().collect(),
             quit: false,
             open_settings: None,
+            open_usage_dashboard: None,
             add_shelf_files: None,
             file_shelf: crate::file_shelf::load(),
             file_drop_destination: None,
@@ -656,15 +659,20 @@ impl Island {
     /// Scrolls the tab strip just far enough to show the open page's tab clear of the fades.
     fn reveal_tab(&mut self) {
         let pages = self.pages();
+        let is_fixed_right = |name: &str| matches!(name, "ai-workbench" | "ai-usage");
+        let base_count = pages.iter().filter(|o| !is_fixed_right(&o.name)).count();
+        let has_workbench = pages.iter().any(|o| o.name == "ai-workbench");
         let at = if self.selected.as_deref() == Some("file-shelf") {
-            pages.iter().filter(|o| o.name != "ai-workbench").count()
+            base_count
         } else if self.selected.as_deref() == Some("ai-workbench") {
-            pages.iter().filter(|o| o.name != "ai-workbench").count() + 1
+            base_count + 1
+        } else if self.selected.as_deref() == Some("ai-usage") {
+            base_count + 1 + usize::from(has_workbench)
         } else {
             let Some(p) = self.page() else { return };
             let Some(idx) = pages
                 .iter()
-                .filter(|o| o.name != "ai-workbench")
+                .filter(|o| !is_fixed_right(&o.name))
                 .position(|o| o.name == p.name)
             else {
                 return;
@@ -982,6 +990,14 @@ impl Island {
                 self.set_expanded(false);
                 if self.publishes_island
                     && let Some(open) = &self.open_settings
+                {
+                    open();
+                }
+            }
+            "usage.open" => {
+                self.set_expanded(false);
+                if self.publishes_island
+                    && let Some(open) = &self.open_usage_dashboard
                 {
                     open();
                 }
@@ -1757,11 +1773,41 @@ fn settings_button(s: &Island) -> El {
     b
 }
 
+fn fixed_tab(s: &Island, mod_name: &'static str, title: &'static str, glyph_name: &'static str) -> El {
+    let selected = s.selected.as_deref() == Some(mod_name);
+    let color = s.theme.color(if selected { "fg" } else { "muted" });
+    let mut item = row()
+        .key(format!("{mod_name}/tab"))
+        .label(title)
+        .help(title)
+        .size(TAB_W, 24.0)
+        .radius(7.0)
+        .items_center()
+        .justify_center()
+        .hover(s.theme.color("raised"))
+        .fill(if selected {
+            s.theme.color("surface")
+        } else {
+            Color::BLACK.alpha(0.0)
+        })
+        .on_press(move |s: &mut Island| {
+            s.select(mod_name);
+        });
+    if let Some(g) = crate::icons::get(glyph_name, std::path::Path::new("/")) {
+        item = item.child(icon(g, 15.0).color(color));
+    }
+    item
+}
+
 fn expanded(s: &Island, look: &Look) -> El {
     let n = s.notch;
     let w = s.open_w();
     let all_pages = s.pages();
-    let pages: Vec<_> = all_pages.iter().filter(|o| o.name != "ai-workbench").cloned().collect();
+    let pages: Vec<_> = all_pages
+        .iter()
+        .filter(|o| !matches!(o.name.as_str(), "ai-workbench" | "ai-usage"))
+        .cloned()
+        .collect();
     let page = s.page();
     let shoulder = s.tabs_w();
     // More tabs than fit beside the camera slide under a clip; an edge fades while tabs hide
@@ -1777,7 +1823,7 @@ fn expanded(s: &Island, look: &Look) -> El {
             .offset(-offset, 0.0),
         |r, o| r.child(tab(s, o, page.is_some_and(|p| p.name == o.name))),
     );
-    let tabs = tabs.child(
+    let mut tabs = tabs.child(
         row()
             .key("file-shelf/tab")
             .label("文件暂存")
@@ -1798,35 +1844,12 @@ fn expanded(s: &Island, look: &Look) -> El {
             })
             .child(crate::file_shelf::tab_icon(s, shelf_selected)),
     );
-    let has_workbench = all_pages.iter().any(|o| o.name == "ai-workbench");
-    let tabs = if has_workbench {
-        let workbench_selected = s.selected.as_deref() == Some("ai-workbench");
-        let bot_glyph = crate::icons::get("bot", std::path::Path::new("/"));
-        let workbench_color = s.theme.color(if workbench_selected { "fg" } else { "muted" });
-        let mut workbench_tab = row()
-            .key("ai-workbench/tab")
-            .label("AI 工作台")
-            .help("AI 工作台")
-            .size(TAB_W, 24.0)
-            .radius(7.0)
-            .items_center()
-            .justify_center()
-            .hover(s.theme.color("raised"))
-            .fill(if workbench_selected {
-                s.theme.color("surface")
-            } else {
-                Color::BLACK.alpha(0.0)
-            })
-            .on_press(|s: &mut Island| {
-                s.select("ai-workbench");
-            });
-        if let Some(g) = bot_glyph {
-            workbench_tab = workbench_tab.child(icon(g, 15.0).color(workbench_color));
-        }
-        tabs.child(workbench_tab)
-    } else {
-        tabs
-    };
+    if all_pages.iter().any(|o| o.name == "ai-workbench") {
+        tabs = tabs.child(fixed_tab(s, "ai-workbench", "AI 工作台", "bot"));
+    }
+    if all_pages.iter().any(|o| o.name == "ai-usage") {
+        tabs = tabs.child(fixed_tab(s, "ai-usage", "AI 用量", "chart-column"));
+    }
     let fade = |hidden: bool| if hidden { TABS_FADE } else { 0.0 };
     let strip = row()
         .key("topbar/tabs")
@@ -1854,7 +1877,7 @@ fn expanded(s: &Island, look: &Look) -> El {
     if let Some(badge) = badge {
         controls = controls.child(badge);
     }
-    if !page.is_some_and(|p| p.name.starts_with("dashboard") || p.name == "app-launcher" || p.name == "ai-workbench" || p.name == "app-manager") {
+    if !page.is_some_and(|p| p.name.starts_with("dashboard") || p.name == "app-launcher" || p.name == "ai-workbench" || p.name == "ai-usage" || p.name == "app-manager") {
         controls = controls.child(
             text(title)
                 .font(TextStyle::new(12.0, 600.0))
@@ -1899,7 +1922,7 @@ fn expanded(s: &Island, look: &Look) -> El {
             None => empty(s),
         }
     };
-    let bottom_padding = if page.is_some_and(|p| p.name == "dashboard" || p.name == "ai-workbench") {
+    let bottom_padding = if page.is_some_and(|p| p.name == "dashboard" || p.name == "ai-workbench" || p.name == "ai-usage") {
         6.0
     } else {
         16.0
